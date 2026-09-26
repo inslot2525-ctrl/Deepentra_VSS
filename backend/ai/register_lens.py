@@ -116,9 +116,12 @@ def normalise_month(m: Optional[str]) -> Optional[str]:
 
 
 def normalise_id(s: str) -> str:
-    """'s 12', 'S-012', 'स१२' -> 'S012'. Returns the input unchanged if there are no digits."""
-    digits = re.sub(r"\D", "", (s or "").translate(_DEVANAGARI))
-    return f"S{int(digits):03d}" if digits else (s or "").strip()
+    """'s 12', 'S-012', 'स१२' -> 'S012'; 'P051', 'प५१' -> 'P051' (previous cohort). No letter -> 'S'.
+    Returns the input unchanged if there are no digits."""
+    t = (s or "").strip().translate(_DEVANAGARI)
+    digits = re.sub(r"\D", "", t)
+    prefix = "P" if re.match(r"^\s*([pP]|प)", t) else "S"
+    return f"{prefix}{int(digits):03d}" if digits else (s or "").strip()
 
 
 def parse_number(raw: str) -> Optional[float]:
@@ -126,14 +129,14 @@ def parse_number(raw: str) -> Optional[float]:
     return float(m.group()) if m else None
 
 
-def _map_columns(columns: list[dict]) -> list[dict]:
+def _map_columns(columns: list[dict], use_synonyms: bool = True) -> list[dict]:
     """Validate the model's mapping; returns one entry per column: {index, header, maps_to, month, in_dataset, note}."""
     out, used = [], set()
     for i, c in enumerate(columns):
         header = (c.get("header") or "").strip()
         target = c.get("maps_to") if c.get("maps_to") in TARGETS else "none"
         note = ""
-        if target == "none":
+        if target == "none" and use_synonyms:
             for pat, t in _SYNONYMS:
                 if re.search(pat, header, re.IGNORECASE):
                     target, note = t, "matched by header name"
@@ -154,8 +157,10 @@ def _match_student(id_text: str, name_text: str, students: dict[str, str]) -> tu
     reasons = []
     by_id = None
     raw_id = (id_text or "").strip()
+    if not raw_id and re.fullmatch(r"\s*([sSpP]|स|प)[\s\-]?[\d०-९]{1,4}\s*", name_text or ""):
+        raw_id, name_text = name_text, ""  # an ID written in the name column
     if raw_id:
-        has_prefix = bool(re.match(r"^\s*([sSपp]|स)", raw_id))
+        has_prefix = bool(re.match(r"^\s*([sSpP]|स|प)", raw_id))
         cand = normalise_id(raw_id)
         if cand in students and has_prefix:
             by_id = cand
@@ -166,7 +171,7 @@ def _match_student(id_text: str, name_text: str, students: dict[str, str]) -> tu
             reasons.append(f"ID '{raw_id}' is not in the dataset")
 
     by_name = None
-    name = (name_text or "").strip().lower()
+    name = re.sub(r"\(dummy\)", "", (name_text or "").lower()).strip()
     if name:
         parts = name.split()
         hits = [sid for sid, alias in students.items()
@@ -194,7 +199,7 @@ def _match_student(id_text: str, name_text: str, students: dict[str, str]) -> tu
 def validate(table: dict, students: dict[str, str], month_hint: Optional[str] = None) -> dict:
     """Pure function (no DB, no AI). students: {id: alias}. Returns the preview the Capture grid renders."""
     maxes = _field_max()
-    cols = _map_columns(table.get("columns", []))
+    cols = _map_columns(table.get("columns", []), use_synonyms=not table.get("mapped_by_code"))
     col_of = {c["maps_to"]: c for c in cols if c["maps_to"] in ID_TARGETS}
     default_month = normalise_month(month_hint) or normalise_month(table.get("month_hint"))
 
@@ -249,6 +254,12 @@ def validate(table: dict, students: dict[str, str], month_hint: Optional[str] = 
                 reasons.append(f"out of range 0-{maxes[c['maps_to']]}")
             if raw and conf < AMBER_CONFIDENCE:
                 reasons.append(f"low confidence {conf:.2f}")
+            prev = rows[key]["cells"].get(c["maps_to"])
+            if prev is not None and prev["raw_text"]:  # the same student + month + field appears twice
+                if not raw or raw == prev["raw_text"]:
+                    continue  # a blank or identical repeat adds nothing: keep the first value
+                reasons.append(f"conflict: another row for this student and month says '{prev['raw_text']}' "
+                               f"(row {n + 1} says '{raw}')")
             rows[key]["cells"][c["maps_to"]] = {"value": v, "raw_text": raw, "confidence": conf,
                                                 "amber": bool(reasons), "reasons": reasons}
 
@@ -288,3 +299,98 @@ def extract(image_bytes: bytes, mime_type: str = "image/jpeg") -> dict:
 
 def read_register(image_bytes: bytes, mime_type: str, students: dict[str, str], month_hint: Optional[str] = None) -> dict:
     return validate(extract(image_bytes, mime_type), students, month_hint)
+
+
+# ---------------------------------------------------------------- CSV / spreadsheet upload (no AI)
+MAX_CSV_ROWS = 5000
+_MONTH_WORDS = {m.lower(): m for m in MONTHS} | {
+    "july": "Jul", "august": "Aug", "september": "Sep", "sept": "Sep", "october": "Oct", "november": "Nov",
+    "december": "Dec"} | {mr: en for mr, en in _MARATHI_MONTHS.items()}
+_FIELD_LABELS = {  # the app's own column labels (e.g. from data/dataset or timing_test exports)
+    "academics %": "academics_pct", "class attendance %": "class_attendance_pct", "yoga days": "yoga_days",
+    "earn & learn hours": "earn_learn_hrs", "volunteering": "volunteering_count", "hostel duty %": "duty_completion_pct",
+    "conduct incidents": CONDUCT, "conduct note": "conduct_note", "name": "student_name", "alias": "student_name",
+}
+
+
+def _month_in_header(header: str) -> Optional[str]:
+    """'Yoga Oct' -> 'Oct'. Only whole words that are month names ('Decline' is not December)."""
+    for tok in re.split(r"[\s_\-/()]+", header.strip().lower()):
+        if tok in _MONTH_WORDS:
+            return _MONTH_WORDS[tok]
+    return None
+
+
+def map_headers(headers: list[str]) -> list[dict]:
+    """Deterministic column mapping for typed files: exact field names first, then the app's labels,
+    then the Marathi/English synonyms. A target already taken by an exact match isn't reused by a synonym,
+    so a CSV with both 'id' (row number) and 'student_id' maps student_id correctly."""
+    cols = [{"header": h, "maps_to": "none", "month": None} for h in headers]
+    taken = set()
+
+    def assign(i, target):
+        month = _month_in_header(headers[i]) if target in VALUE_TARGETS else None
+        if (target, month) not in taken:
+            cols[i].update(maps_to=target, month=month)
+            taken.add((target, month))
+
+    for i, h in enumerate(headers):
+        key = re.sub(r"\s+", "_", h.strip().lower())
+        if key in TARGETS:
+            assign(i, key)
+    for i, h in enumerate(headers):
+        if cols[i]["maps_to"] == "none" and h.strip().lower() in _FIELD_LABELS:
+            assign(i, _FIELD_LABELS[h.strip().lower()])
+    for i, h in enumerate(headers):
+        if cols[i]["maps_to"] != "none":
+            continue
+        for pat, target in _SYNONYMS:
+            if re.search(pat, h, re.IGNORECASE):
+                assign(i, target)
+                break
+    return cols
+
+
+def parse_csv(data: bytes) -> tuple[list[str], list[list[str]], list[str]]:
+    """Returns (headers, rows, notes). Handles Excel's UTF-8 BOM and cp1252, and comma / semicolon / tab."""
+    import csv
+    import io
+    notes = []
+    for enc in ("utf-8-sig", "cp1252"):
+        try:
+            text = data.decode(enc)
+            break
+        except UnicodeDecodeError:
+            continue
+    if enc != "utf-8-sig":
+        notes.append("file was not UTF-8; read as Windows-1252 (Marathi text may not survive: save as CSV UTF-8)")
+    try:
+        dialect = csv.Sniffer().sniff(text[:4096], delimiters=",;\t|")
+    except csv.Error:
+        dialect = csv.excel
+    all_rows = [r for r in csv.reader(io.StringIO(text), dialect)]
+    all_rows = [r for r in all_rows if any(c.strip() for c in r)]           # drop blank lines
+    if not all_rows:
+        return [], [], ["the file is empty"]
+    headers, body = [h.strip() for h in all_rows[0]], all_rows[1:]
+    if len(body) > MAX_CSV_ROWS:
+        notes.append(f"only the first {MAX_CSV_ROWS} of {len(body)} rows were read")
+        body = body[:MAX_CSV_ROWS]
+    width = len(headers)
+    ragged = sum(len(r) != width for r in body)
+    if ragged:
+        notes.append(f"{ragged} row(s) had a different number of cells than the header; padded or trimmed")
+    body = [(r + [""] * width)[:width] for r in body]
+    return headers, body, notes
+
+
+def read_csv(data: bytes, filename: str, students: dict[str, str], month_hint: Optional[str] = None) -> dict:
+    """Typed data has no reading uncertainty, so confidence is 1.0 and no AI is used; everything else
+    (mapping, student matching, ranges, months, duplicates, extra columns) is the same validate() as photos."""
+    headers, body, notes = parse_csv(data)
+    table = {
+        "title": filename, "month_hint": None, "columns": map_headers(headers), "mapped_by_code": True,
+        "rows": [{"cells": [{"text": v.strip(), "confidence": 1.0} for v in r]} for r in body],
+        "unreadable_notes": notes,
+    }
+    return validate(table, students, month_hint)

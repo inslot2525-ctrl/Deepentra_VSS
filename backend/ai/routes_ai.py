@@ -42,6 +42,20 @@ async def capture_register(image: UploadFile, month: str = Form(""), session: Se
         raise HTTPException(503, f"Register Lens unavailable, try again: {e}")
 
 
+@router.post("/capture/csv")
+async def capture_csv(file: UploadFile, month: str = Form(""), session: Session = Depends(get_session)):
+    """CSV upload (Excel: File > Save As > CSV UTF-8). No AI: columns are mapped by name, then the same validation
+    as Register Lens. Same response shape as /capture/register, so the same confirm grid is used."""
+    name = file.filename or "upload.csv"
+    if not name.lower().endswith((".csv", ".tsv", ".txt")):
+        raise HTTPException(415, "Upload a .csv file (in Excel: File > Save As > CSV UTF-8)")
+    data = await file.read()
+    if not data.strip():
+        raise HTTPException(422, "The file is empty")
+    students = {s.id: s.alias for s in session.exec(select(Student)).all()}
+    return register_lens.read_csv(data, name, students, month or None)
+
+
 @router.post("/capture/confirm")
 def capture_confirm(payload: dict, session: Session = Depends(get_session)):
     """Save mentor-confirmed rows into the Avlokan table (source='register_lens').

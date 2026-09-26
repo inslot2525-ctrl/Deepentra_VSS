@@ -2,7 +2,26 @@
 
 Update this at every phase gate: what's done, what's in progress, what's next, and how to run it.
 
-## Status: Frontend built (Aditya) in the Pulse-AI style, wired to the real API · Om P6: offline demo ready (python -m ai.prewarm) · Register Lens reads any table layout (Om)
+## Status: Frontend built (Aditya) in the Pulse-AI style, wired to the real API · Om P6: offline demo ready (python -m ai.prewarm) · Register Lens reads any table layout + CSV upload (Om)
+
+### Om: CSV upload (new `POST /capture/csv`) + docs/TOOLS_AND_DATA_PIPELINE.md
+- **`POST /capture/csv`** (multipart `file`, optional form `month`): **no AI**. It returns the **same response as `/capture/register`**, so the Capture page's confirm grid and `/capture/confirm` are shared.
+  - **Parsing:** auto-detects the delimiter (`,` `;` tab `|`) and the encoding (UTF-8/BOM or cp1252, with a warning); blank lines are dropped; ragged rows are padded; max 5,000 rows.
+  - **Column mapping:** exact field names → the app's labels → Marathi/English synonyms. Month words in headers ("Yoga Oct") give wide layouts. `.xlsx` is rejected ("save as CSV UTF-8").
+- **Validation fixes** (photo and CSV):
+  - IDs keep their S/P prefix (`P051` was being read as `S001`);
+  - names match with or without "(DUMMY)";
+  - an ID in the name column is accepted;
+  - a blank or identical repeat is ignored;
+  - a **conflicting** repeat (same student/month/field, different value) turns the cell amber, showing both values.
+- **Tested:**
+  - `data/dataset/avlokan.csv`: 1,078/1,078 rows matched, 0 amber;
+  - `data/timing_test/register_20.csv`: 119/119;
+  - a messy Marathi `;` file: a conflict, an out-of-range value, a non-number and an unknown student all caught;
+  - a wide file.
+  - `tsc -b` is clean.
+- **Frontend** (`Capture.tsx`): a new "Or upload a CSV file" button (separate from the camera input, so it works on phones); the file name is shown instead of a preview.
+- **Docs:** `docs/TOOLS_AND_DATA_PIPELINE.md` covers every tool, and how data is collected, validated and cleaned (for the judges' "how is your data processed?" questions).
 
 ### Om: Register Lens now reads ANY table (the `/capture/register` response changed)
 - Why: a real register (or any table photo) was rejected because the reader assumed one fixed layout.

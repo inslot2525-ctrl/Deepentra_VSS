@@ -1,5 +1,5 @@
 import clsx from 'clsx'
-import { Camera, CheckCircle2, Loader2, Upload } from 'lucide-react'
+import { Camera, CheckCircle2, FileSpreadsheet, Loader2, Upload } from 'lucide-react'
 import { useState } from 'react'
 import { Card, ErrorBox, PageHeader } from '../components/ui'
 import { api, MONTHS, type Dimension } from '../lib/api'
@@ -26,6 +26,7 @@ interface LensResult {
 
 export default function Capture() {
   const [preview, setPreview] = useState<string | null>(null)
+  const [fileName, setFileName] = useState<string | null>(null)
   const [month, setMonth] = useState('')
   const [busy, setBusy] = useState(false)
   const [err, setErr] = useState<Error | null>(null)
@@ -35,11 +36,15 @@ export default function Capture() {
   const [saved, setSaved] = useState<{ saved: number; open_flags?: number } | null>(null)
 
   async function read(file: File) {
-    setPreview(URL.createObjectURL(file)); setBusy(true); setErr(null); setResult(null); setSaved(null); setEdits({}); setConfirmed(new Set())
+    // A CSV goes to /capture/csv (no AI; columns mapped by name); a photo goes to /capture/register (Gemini reads it).
+    // Both return the same shape, so the confirm grid below is shared.
+    const isCsv = /\.(csv|tsv|txt)$/i.test(file.name) || file.type === 'text/csv'
+    setPreview(isCsv ? null : URL.createObjectURL(file)); setFileName(isCsv ? file.name : null)
+    setBusy(true); setErr(null); setResult(null); setSaved(null); setEdits({}); setConfirmed(new Set())
     const form = new FormData()
-    form.append('image', file)
+    form.append(isCsv ? 'file' : 'image', file)
     form.append('month', month)
-    try { setResult(await api.upload<LensResult>('/capture/register', form)) } catch (e) { setErr(e as Error) } finally { setBusy(false) }
+    try { setResult(await api.upload<LensResult>(isCsv ? '/capture/csv' : '/capture/register', form)) } catch (e) { setErr(e as Error) } finally { setBusy(false) }
   }
   const k = (i: number, f: string) => `${i}|${f}`
   const confirm = (key: string) => setConfirmed(new Set(confirmed).add(key))
@@ -66,9 +71,9 @@ export default function Capture() {
 
   return (
     <div>
-      <PageHeader title="Register Lens" subtitle="Photograph any register or table. Every column is read; columns that match the Avlokan dataset become rows to confirm, the rest are shown but flagged as not in the dataset. Anything the AI isn't sure about is marked amber." />
+      <PageHeader title="Register Lens" subtitle="Photograph any register or table, or upload a CSV. Every column is read; columns that match the Avlokan dataset become rows to confirm, the rest are shown but flagged as not in the dataset. Anything the AI isn't sure about is marked amber." />
       <div className="grid gap-5 xl:grid-cols-3">
-        <Card title="1 · Photo of the register">
+        <Card title="1 · Photo or CSV of the register">
           <label className="mb-3 flex items-center gap-2 text-sm">
             <span className="text-muted">Month (if the register doesn't say)</span>
             <select value={month} onChange={(e) => setMonth(e.target.value)} className="rounded-lg border border-line px-2 py-1">
@@ -77,7 +82,13 @@ export default function Capture() {
             </select>
           </label>
           <label className="flex cursor-pointer flex-col items-center justify-center gap-3 rounded-2xl border-2 border-dashed border-brand-200 bg-brand-50/40 p-8 text-center hover:bg-brand-50">
-            {preview ? <img src={preview} alt="Register" className="max-h-72 rounded-xl object-contain" /> : (
+            {preview ? <img src={preview} alt="Register" className="max-h-72 rounded-xl object-contain" /> : fileName ? (
+              <>
+                <span className="grid size-14 place-items-center rounded-full bg-brand-700 text-white"><FileSpreadsheet className="size-6" /></span>
+                <span className="text-sm font-semibold">{fileName}</span>
+                <span className="text-xs text-muted">CSV read by column names · click to take a photo instead</span>
+              </>
+            ) : (
               <>
                 <span className="grid size-14 place-items-center rounded-full bg-brand-700 text-white"><Camera className="size-6" /></span>
                 <span className="text-sm font-semibold">Take a photo or upload</span>
@@ -86,6 +97,11 @@ export default function Capture() {
             )}
             <input type="file" accept="image/*" capture="environment" hidden onChange={(e) => e.target.files?.[0] && read(e.target.files[0])} />
           </label>
+          <label className="btn mt-3 w-full cursor-pointer justify-center border border-line bg-white text-sm hover:bg-slate-50">
+            <FileSpreadsheet className="size-4" /> Or upload a CSV file
+            <input type="file" accept=".csv,.tsv,text/csv" hidden onChange={(e) => e.target.files?.[0] && read(e.target.files[0])} />
+          </label>
+          <p className="mt-1 text-center text-[11px] text-muted">From Excel: File → Save As → CSV UTF-8</p>
           {busy && <p className="mt-3 flex items-center gap-2 text-sm text-muted"><Loader2 className="size-4 animate-spin" /> Reading the table…</p>}
           {err && <div className="mt-3"><ErrorBox error={err} hint="Register Lens needs the Gemini key (or DEMO_MODE cache) on the backend." /></div>}
           {result && (
