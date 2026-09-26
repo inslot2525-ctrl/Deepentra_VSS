@@ -1,0 +1,1082 @@
+[
+  {
+    "student": {
+      "id": "S008",
+      "alias": "Nikhil K. (DUMMY)",
+      "hostel": "H2",
+      "year": "TY"
+    },
+    "suggestion": "discuss_at_interview",
+    "suggestion_label": "Discuss at interview",
+    "criteria": {
+      "Attendance": "OK",
+      "Conduct": "Concern",
+      "Academics": "OK",
+      "Participation": "Concern",
+      "Monthly records": "Watch"
+    },
+    "decision": null
+  },
+  {
+    "student": {
+      "id": "S009",
+      "alias": "Vaibhav N. (DUMMY)",
+      "hostel": "H4",
+      "year": "SY"
+    },
+    "suggestion": "discuss_at_interview",
+    "suggestion_label": "Discuss at interview",
+    "criteria": {
+      "Attendance": "OK",
+      "Conduct": "OK",
+      "Academics": "OK",
+      "Participation": "Concern",
+      "Monthly records": "OK"
+    },
+    "decision": null
+  },
+  {
+    "student": {
+      "id": "S014",
+      "alias": "Ganesh C. (DUMMY)",
+      "hostel": "H3",
+      "year": "SY"
+    },
+    "suggestion": "discuss_at_interview",
+    "suggestion_label": "Discuss at interview",
+    "criteria": {
+      "Attendance": "Concern",
+      "Conduct": "OK",
+      "Academics": "OK",
+      "Participation": "OK",
+      "Monthly records": "OK"
+    },
+    "decision": null
+  },
+  {
+    "student": {
+      "id": "S017",
+      "alias": "Mahesh C. (DUMMY)",
+      "hostel": "H4",
+      "year": "FY"
+    },
+    "suggestion": "discuss_at_interview",
+    "suggestion_label": "Discuss at interview",
+    "criteria": {
+      "Attendance": "OK",
+      "Conduct": "Concern",
+      "Academics": "OK",
+      "Participation": "Concern",
+      "Monthly records": "Watch"
+    },
+    "decision": null
+  },
+  {
+    "student": {
+      "id": "S018",
+      "alias": "Sagar W. (DUMMY)",
+      "hostel": "H3",
+      "year": "FY"
+    },
+    "suggestion": "discuss_at_interview",
+    "suggestion_label": "Discuss at interview",
+    "criteria": {
+      "Attendance": "OK",
+      "Conduct": "OK",
+      "Academics": "OK",
+      "Participation": "Concern",
+      "Monthly records": "OK"
+    },
+    "decision": null
+  },
+  {
+    "student": {
+      "id": "S019",
+      "alias": "Priya N. (DUMMY)",
+      "hostel": "H4",
+      "year": "SY"
+    },
+    "suggestion": "discuss_at_interview",
+    "suggestion_label": "Discuss at interview",
+    "criteria": {
+      "Attendance": "Watch",
+      "Conduct": "OK",
+      "Academics": "OK",
+      "Participation": "Concern",
+      "Monthly records": "OK"
+    },
+    "decision": null
+  },
+  {
+    "student": {
+      "id": "S020",
+      "alias": "Priya C. (DUMMY)",
+      "hostel": "H4",
+      "year": "FY"
+    },
+    "suggestion": "discuss_at_interview",
+    "suggestion_label": "Discuss at interview",
+    "criteria": {
+      "Attendance": "Concern",
+      "Conduct": "OK",
+      "Academics": "OK",
+      "Participation": "OK",
+      "Monthly records": "OK"
+    },
+    "decision": null
+  },
+  {
+    "student": {
+      "id": "S021",
+      "alias": "Vaishnavi J. (DUMMY)",
+      "hostel": "H3",
+      "year": "TY"
+    },
+    "suggestion": "discuss_at_interview",
+    "suggestion_label": "Discuss at interview",
+    "criteria": {
+      "Attendance": "OK",
+      "Conduct": "OK",
+      "Academics": "OK",
+      "Participation": "Concern",
+      "Monthly records": "OK"
+    },
+    "decision": null
+  },
+  {
+    "student": {
+      "id": "S023",
+      "alias": "Sagar B. (DUMMY)",
+      "hostel": "H3",
+      "year": "SY"
+    },
+    "suggestion": "discuss_at_interview",
+    "suggestion_label": "Discuss at interview",
+    "criteria": {
+      "Attendance": "OK",
+      "Conduct": "OK",
+      "Academics": "OK",
+      "Participation": "Concern",
+      "Monthly records": "OK"
+    },
+    "decision": null
+  },
+  {
+    "student": {
+      "id": "S025",
+      "alias": "Aniket G. (DUMMY)",
+      "hostel": "H3",
+      "year": "TY"
+    },
+    "suggestion": "discuss_at_interview",
+    "suggestion_label": "Discuss at interview",
+    "criteria": {
+      "Attendance": "OK",
+      "Conduct": "OK",
+      "Academics": "OK",
+      "Participation": "Concern",
+      "Monthly records": "OK"
+    },
+    "decision": null
+  },
+  {
+    "student": {
+      "id": "S026",
+      "alias": "Rutuja D. (DUMMY)",
+      "hostel": "H4",
+      "year": "FY"
+    },
+    "suggestion": "discuss_at_interview",
+    "suggestion_label": "Discuss at interview",
+    "criteria": {
+      "Attendance": "OK",
+      "Conduct": "OK",
+      "Academics": "Concern",
+      "Participation": "OK",
+      "Monthly records": "OK"
+    },
+    "decision": null
+  },
+  {
+    "student": {
+      "id": "S037",
+      "alias": "Pallavi B. (DUMMY)",
+      "hostel": "H2",
+      "year": "TY"
+    },
+    "suggestion": "discuss_at_interview",
+    "suggestion_label": "Discuss at interview",
+    "criteria": {
+      "Attendance": "OK",
+      "Conduct": "Concern",
+      "Academics": "OK",
+      "Participation": "Concern",
+      "Monthly records": "OK"
+    },
+    "decision": null
+  },
+  {
+    "student": {
+      "id": "S039",
+      "alias": "Vaishnavi C. (DUMMY)",
+      "hostel": "H2",
+      "year": "FY"
+    },
+    "suggestion": "discuss_at_interview",
+    "suggestion_label": "Discuss at interview",
+    "criteria": {
+      "Attendance": "OK",
+      "Conduct": "OK",
+      "Academics": "Watch",
+      "Participation": "Concern",
+      "Monthly records": "OK"
+    },
+    "decision": null
+  },
+  {
+    "student": {
+      "id": "S040",
+      "alias": "Rupali G. (DUMMY)",
+      "hostel": "H4",
+      "year": "TY"
+    },
+    "suggestion": "discuss_at_interview",
+    "suggestion_label": "Discuss at interview",
+    "criteria": {
+      "Attendance": "Concern",
+      "Conduct": "OK",
+      "Academics": "Watch",
+      "Participation": "OK",
+      "Monthly records": "OK"
+    },
+    "decision": null
+  },
+  {
+    "student": {
+      "id": "S041",
+      "alias": "Pallavi M. (DUMMY)",
+      "hostel": "H1",
+      "year": "SY"
+    },
+    "suggestion": "discuss_at_interview",
+    "suggestion_label": "Discuss at interview",
+    "criteria": {
+      "Attendance": "OK",
+      "Conduct": "OK",
+      "Academics": "OK",
+      "Participation": "Concern",
+      "Monthly records": "OK"
+    },
+    "decision": null
+  },
+  {
+    "student": {
+      "id": "S046",
+      "alias": "Pooja W. (DUMMY)",
+      "hostel": "H2",
+      "year": "FY"
+    },
+    "suggestion": "discuss_at_interview",
+    "suggestion_label": "Discuss at interview",
+    "criteria": {
+      "Attendance": "OK",
+      "Conduct": "OK",
+      "Academics": "OK",
+      "Participation": "Concern",
+      "Monthly records": "OK"
+    },
+    "decision": null
+  },
+  {
+    "student": {
+      "id": "S047",
+      "alias": "Aniket M. (DUMMY)",
+      "hostel": "H4",
+      "year": "SY"
+    },
+    "suggestion": "discuss_at_interview",
+    "suggestion_label": "Discuss at interview",
+    "criteria": {
+      "Attendance": "OK",
+      "Conduct": "Concern",
+      "Academics": "OK",
+      "Participation": "Concern",
+      "Monthly records": "OK"
+    },
+    "decision": null
+  },
+  {
+    "student": {
+      "id": "S051",
+      "alias": "Ashwini N. (DUMMY)",
+      "hostel": "H1",
+      "year": "FY"
+    },
+    "suggestion": "discuss_at_interview",
+    "suggestion_label": "Discuss at interview",
+    "criteria": {
+      "Attendance": "OK",
+      "Conduct": "Concern",
+      "Academics": "OK",
+      "Participation": "Concern",
+      "Monthly records": "OK"
+    },
+    "decision": null
+  },
+  {
+    "student": {
+      "id": "S052",
+      "alias": "Pallavi W. (DUMMY)",
+      "hostel": "H1",
+      "year": "FY"
+    },
+    "suggestion": "discuss_at_interview",
+    "suggestion_label": "Discuss at interview",
+    "criteria": {
+      "Attendance": "OK",
+      "Conduct": "OK",
+      "Academics": "OK",
+      "Participation": "Concern",
+      "Monthly records": "OK"
+    },
+    "decision": null
+  },
+  {
+    "student": {
+      "id": "S057",
+      "alias": "Komal P. (DUMMY)",
+      "hostel": "H3",
+      "year": "FY"
+    },
+    "suggestion": "discuss_at_interview",
+    "suggestion_label": "Discuss at interview",
+    "criteria": {
+      "Attendance": "OK",
+      "Conduct": "Concern",
+      "Academics": "OK",
+      "Participation": "Concern",
+      "Monthly records": "OK"
+    },
+    "decision": null
+  },
+  {
+    "student": {
+      "id": "S002",
+      "alias": "Neha B. (DUMMY)",
+      "hostel": "H3",
+      "year": "FY"
+    },
+    "suggestion": "continue_with_support_plan",
+    "suggestion_label": "Continue with support plan",
+    "criteria": {
+      "Attendance": "OK",
+      "Conduct": "OK",
+      "Academics": "OK",
+      "Participation": "Watch",
+      "Monthly records": "OK"
+    },
+    "decision": null
+  },
+  {
+    "student": {
+      "id": "S003",
+      "alias": "Komal C. (DUMMY)",
+      "hostel": "H2",
+      "year": "SY"
+    },
+    "suggestion": "continue_with_support_plan",
+    "suggestion_label": "Continue with support plan",
+    "criteria": {
+      "Attendance": "OK",
+      "Conduct": "OK",
+      "Academics": "OK",
+      "Participation": "Watch",
+      "Monthly records": "OK"
+    },
+    "decision": null
+  },
+  {
+    "student": {
+      "id": "S006",
+      "alias": "Pooja C. (DUMMY)",
+      "hostel": "H4",
+      "year": "FY"
+    },
+    "suggestion": "continue_with_support_plan",
+    "suggestion_label": "Continue with support plan",
+    "criteria": {
+      "Attendance": "OK",
+      "Conduct": "OK",
+      "Academics": "OK",
+      "Participation": "Watch",
+      "Monthly records": "OK"
+    },
+    "decision": null
+  },
+  {
+    "student": {
+      "id": "S010",
+      "alias": "Ganesh J. (DUMMY)",
+      "hostel": "H1",
+      "year": "FY"
+    },
+    "suggestion": "continue_with_support_plan",
+    "suggestion_label": "Continue with support plan",
+    "criteria": {
+      "Attendance": "OK",
+      "Conduct": "OK",
+      "Academics": "OK",
+      "Participation": "Watch",
+      "Monthly records": "OK"
+    },
+    "decision": null
+  },
+  {
+    "student": {
+      "id": "S011",
+      "alias": "Yogesh C. (DUMMY)",
+      "hostel": "H2",
+      "year": "SY"
+    },
+    "suggestion": "continue_with_support_plan",
+    "suggestion_label": "Continue with support plan",
+    "criteria": {
+      "Attendance": "OK",
+      "Conduct": "OK",
+      "Academics": "OK",
+      "Participation": "Watch",
+      "Monthly records": "OK"
+    },
+    "decision": null
+  },
+  {
+    "student": {
+      "id": "S012",
+      "alias": "Rahul P. (DUMMY)",
+      "hostel": "H2",
+      "year": "FY"
+    },
+    "suggestion": "continue_with_support_plan",
+    "suggestion_label": "Continue with support plan",
+    "criteria": {
+      "Attendance": "OK",
+      "Conduct": "OK",
+      "Academics": "OK",
+      "Participation": "Watch",
+      "Monthly records": "OK"
+    },
+    "decision": null
+  },
+  {
+    "student": {
+      "id": "S038",
+      "alias": "Priya C. (DUMMY)",
+      "hostel": "H1",
+      "year": "SY"
+    },
+    "suggestion": "continue_with_support_plan",
+    "suggestion_label": "Continue with support plan",
+    "criteria": {
+      "Attendance": "OK",
+      "Conduct": "OK",
+      "Academics": "OK",
+      "Participation": "Watch",
+      "Monthly records": "OK"
+    },
+    "decision": null
+  },
+  {
+    "student": {
+      "id": "S053",
+      "alias": "Tushar S. (DUMMY)",
+      "hostel": "H3",
+      "year": "TY"
+    },
+    "suggestion": "continue_with_support_plan",
+    "suggestion_label": "Continue with support plan",
+    "criteria": {
+      "Attendance": "OK",
+      "Conduct": "OK",
+      "Academics": "OK",
+      "Participation": "Watch",
+      "Monthly records": "OK"
+    },
+    "decision": null
+  },
+  {
+    "student": {
+      "id": "S056",
+      "alias": "Kajal P. (DUMMY)",
+      "hostel": "H3",
+      "year": "TY"
+    },
+    "suggestion": "continue_with_support_plan",
+    "suggestion_label": "Continue with support plan",
+    "criteria": {
+      "Attendance": "OK",
+      "Conduct": "OK",
+      "Academics": "Watch",
+      "Participation": "Watch",
+      "Monthly records": "OK"
+    },
+    "decision": null
+  },
+  {
+    "student": {
+      "id": "S060",
+      "alias": "Prajakta W. (DUMMY)",
+      "hostel": "H1",
+      "year": "TY"
+    },
+    "suggestion": "continue_with_support_plan",
+    "suggestion_label": "Continue with support plan",
+    "criteria": {
+      "Attendance": "OK",
+      "Conduct": "Watch",
+      "Academics": "Watch",
+      "Participation": "OK",
+      "Monthly records": "OK"
+    },
+    "decision": null
+  },
+  {
+    "student": {
+      "id": "S001",
+      "alias": "Kiran G. (DUMMY)",
+      "hostel": "H1",
+      "year": "FY"
+    },
+    "suggestion": "continue",
+    "suggestion_label": "Continue",
+    "criteria": {
+      "Attendance": "OK",
+      "Conduct": "OK",
+      "Academics": "OK",
+      "Participation": "OK",
+      "Monthly records": "OK"
+    },
+    "decision": null
+  },
+  {
+    "student": {
+      "id": "S004",
+      "alias": "Ashwini W. (DUMMY)",
+      "hostel": "H1",
+      "year": "SY"
+    },
+    "suggestion": "continue",
+    "suggestion_label": "Continue",
+    "criteria": {
+      "Attendance": "OK",
+      "Conduct": "OK",
+      "Academics": "OK",
+      "Participation": "OK",
+      "Monthly records": "OK"
+    },
+    "decision": null
+  },
+  {
+    "student": {
+      "id": "S005",
+      "alias": "Aarti T. (DUMMY)",
+      "hostel": "H1",
+      "year": "TY"
+    },
+    "suggestion": "continue",
+    "suggestion_label": "Continue",
+    "criteria": {
+      "Attendance": "OK",
+      "Conduct": "OK",
+      "Academics": "OK",
+      "Participation": "OK",
+      "Monthly records": "OK"
+    },
+    "decision": null
+  },
+  {
+    "student": {
+      "id": "S007",
+      "alias": "Suraj J. (DUMMY)",
+      "hostel": "H4",
+      "year": "SY"
+    },
+    "suggestion": "continue",
+    "suggestion_label": "Continue",
+    "criteria": {
+      "Attendance": "OK",
+      "Conduct": "OK",
+      "Academics": "OK",
+      "Participation": "OK",
+      "Monthly records": "OK"
+    },
+    "decision": null
+  },
+  {
+    "student": {
+      "id": "S013",
+      "alias": "Sagar N. (DUMMY)",
+      "hostel": "H1",
+      "year": "SY"
+    },
+    "suggestion": "continue",
+    "suggestion_label": "Continue",
+    "criteria": {
+      "Attendance": "OK",
+      "Conduct": "OK",
+      "Academics": "OK",
+      "Participation": "OK",
+      "Monthly records": "OK"
+    },
+    "decision": null
+  },
+  {
+    "student": {
+      "id": "S015",
+      "alias": "Aarti T. (DUMMY)",
+      "hostel": "H4",
+      "year": "TY"
+    },
+    "suggestion": "continue",
+    "suggestion_label": "Continue",
+    "criteria": {
+      "Attendance": "OK",
+      "Conduct": "OK",
+      "Academics": "OK",
+      "Participation": "OK",
+      "Monthly records": "OK"
+    },
+    "decision": null
+  },
+  {
+    "student": {
+      "id": "S016",
+      "alias": "Ajay N. (DUMMY)",
+      "hostel": "H1",
+      "year": "FY"
+    },
+    "suggestion": "continue",
+    "suggestion_label": "Continue",
+    "criteria": {
+      "Attendance": "OK",
+      "Conduct": "OK",
+      "Academics": "Watch",
+      "Participation": "OK",
+      "Monthly records": "OK"
+    },
+    "decision": null
+  },
+  {
+    "student": {
+      "id": "S022",
+      "alias": "Ashwini S. (DUMMY)",
+      "hostel": "H4",
+      "year": "TY"
+    },
+    "suggestion": "continue",
+    "suggestion_label": "Continue",
+    "criteria": {
+      "Attendance": "OK",
+      "Conduct": "OK",
+      "Academics": "OK",
+      "Participation": "OK",
+      "Monthly records": "OK"
+    },
+    "decision": null
+  },
+  {
+    "student": {
+      "id": "S024",
+      "alias": "Swati W. (DUMMY)",
+      "hostel": "H1",
+      "year": "SY"
+    },
+    "suggestion": "continue",
+    "suggestion_label": "Continue",
+    "criteria": {
+      "Attendance": "OK",
+      "Conduct": "OK",
+      "Academics": "OK",
+      "Participation": "OK",
+      "Monthly records": "OK"
+    },
+    "decision": null
+  },
+  {
+    "student": {
+      "id": "S027",
+      "alias": "Dipali B. (DUMMY)",
+      "hostel": "H3",
+      "year": "FY"
+    },
+    "suggestion": "continue",
+    "suggestion_label": "Continue",
+    "criteria": {
+      "Attendance": "OK",
+      "Conduct": "OK",
+      "Academics": "OK",
+      "Participation": "OK",
+      "Monthly records": "OK"
+    },
+    "decision": null
+  },
+  {
+    "student": {
+      "id": "S028",
+      "alias": "Snehal C. (DUMMY)",
+      "hostel": "H4",
+      "year": "SY"
+    },
+    "suggestion": "continue",
+    "suggestion_label": "Continue",
+    "criteria": {
+      "Attendance": "OK",
+      "Conduct": "OK",
+      "Academics": "Watch",
+      "Participation": "OK",
+      "Monthly records": "OK"
+    },
+    "decision": null
+  },
+  {
+    "student": {
+      "id": "S029",
+      "alias": "Manisha D. (DUMMY)",
+      "hostel": "H2",
+      "year": "SY"
+    },
+    "suggestion": "continue",
+    "suggestion_label": "Continue",
+    "criteria": {
+      "Attendance": "OK",
+      "Conduct": "OK",
+      "Academics": "OK",
+      "Participation": "OK",
+      "Monthly records": "OK"
+    },
+    "decision": null
+  },
+  {
+    "student": {
+      "id": "S030",
+      "alias": "Neha J. (DUMMY)",
+      "hostel": "H2",
+      "year": "TY"
+    },
+    "suggestion": "continue",
+    "suggestion_label": "Continue",
+    "criteria": {
+      "Attendance": "OK",
+      "Conduct": "Watch",
+      "Academics": "OK",
+      "Participation": "OK",
+      "Monthly records": "OK"
+    },
+    "decision": null
+  },
+  {
+    "student": {
+      "id": "S031",
+      "alias": "Pratik B. (DUMMY)",
+      "hostel": "H3",
+      "year": "SY"
+    },
+    "suggestion": "continue",
+    "suggestion_label": "Continue",
+    "criteria": {
+      "Attendance": "OK",
+      "Conduct": "Watch",
+      "Academics": "OK",
+      "Participation": "OK",
+      "Monthly records": "OK"
+    },
+    "decision": null
+  },
+  {
+    "student": {
+      "id": "S032",
+      "alias": "Aarti P. (DUMMY)",
+      "hostel": "H3",
+      "year": "FY"
+    },
+    "suggestion": "continue",
+    "suggestion_label": "Continue",
+    "criteria": {
+      "Attendance": "OK",
+      "Conduct": "OK",
+      "Academics": "Watch",
+      "Participation": "OK",
+      "Monthly records": "OK"
+    },
+    "decision": null
+  },
+  {
+    "student": {
+      "id": "S033",
+      "alias": "Pooja N. (DUMMY)",
+      "hostel": "H3",
+      "year": "SY"
+    },
+    "suggestion": "continue",
+    "suggestion_label": "Continue",
+    "criteria": {
+      "Attendance": "OK",
+      "Conduct": "OK",
+      "Academics": "OK",
+      "Participation": "OK",
+      "Monthly records": "OK"
+    },
+    "decision": null
+  },
+  {
+    "student": {
+      "id": "S034",
+      "alias": "Ganesh J. (DUMMY)",
+      "hostel": "H1",
+      "year": "SY"
+    },
+    "suggestion": "continue",
+    "suggestion_label": "Continue",
+    "criteria": {
+      "Attendance": "OK",
+      "Conduct": "OK",
+      "Academics": "OK",
+      "Participation": "OK",
+      "Monthly records": "OK"
+    },
+    "decision": null
+  },
+  {
+    "student": {
+      "id": "S035",
+      "alias": "Kajal D. (DUMMY)",
+      "hostel": "H3",
+      "year": "FY"
+    },
+    "suggestion": "continue",
+    "suggestion_label": "Continue",
+    "criteria": {
+      "Attendance": "OK",
+      "Conduct": "OK",
+      "Academics": "OK",
+      "Participation": "OK",
+      "Monthly records": "OK"
+    },
+    "decision": null
+  },
+  {
+    "student": {
+      "id": "S036",
+      "alias": "Manisha D. (DUMMY)",
+      "hostel": "H4",
+      "year": "TY"
+    },
+    "suggestion": "continue",
+    "suggestion_label": "Continue",
+    "criteria": {
+      "Attendance": "OK",
+      "Conduct": "OK",
+      "Academics": "OK",
+      "Participation": "OK",
+      "Monthly records": "OK"
+    },
+    "decision": null
+  },
+  {
+    "student": {
+      "id": "S042",
+      "alias": "Ganesh W. (DUMMY)",
+      "hostel": "H1",
+      "year": "TY"
+    },
+    "suggestion": "continue",
+    "suggestion_label": "Continue",
+    "criteria": {
+      "Attendance": "OK",
+      "Conduct": "Watch",
+      "Academics": "OK",
+      "Participation": "OK",
+      "Monthly records": "OK"
+    },
+    "decision": null
+  },
+  {
+    "student": {
+      "id": "S043",
+      "alias": "Ajay C. (DUMMY)",
+      "hostel": "H2",
+      "year": "TY"
+    },
+    "suggestion": "continue",
+    "suggestion_label": "Continue",
+    "criteria": {
+      "Attendance": "OK",
+      "Conduct": "OK",
+      "Academics": "OK",
+      "Participation": "OK",
+      "Monthly records": "OK"
+    },
+    "decision": null
+  },
+  {
+    "student": {
+      "id": "S044",
+      "alias": "Rutuja S. (DUMMY)",
+      "hostel": "H2",
+      "year": "TY"
+    },
+    "suggestion": "continue",
+    "suggestion_label": "Continue",
+    "criteria": {
+      "Attendance": "OK",
+      "Conduct": "OK",
+      "Academics": "OK",
+      "Participation": "OK",
+      "Monthly records": "OK"
+    },
+    "decision": null
+  },
+  {
+    "student": {
+      "id": "S045",
+      "alias": "Amol W. (DUMMY)",
+      "hostel": "H2",
+      "year": "SY"
+    },
+    "suggestion": "continue",
+    "suggestion_label": "Continue",
+    "criteria": {
+      "Attendance": "OK",
+      "Conduct": "OK",
+      "Academics": "OK",
+      "Participation": "OK",
+      "Monthly records": "OK"
+    },
+    "decision": null
+  },
+  {
+    "student": {
+      "id": "S048",
+      "alias": "Manisha J. (DUMMY)",
+      "hostel": "H3",
+      "year": "TY"
+    },
+    "suggestion": "continue",
+    "suggestion_label": "Continue",
+    "criteria": {
+      "Attendance": "OK",
+      "Conduct": "OK",
+      "Academics": "OK",
+      "Participation": "Watch",
+      "Monthly records": "OK"
+    },
+    "decision": null
+  },
+  {
+    "student": {
+      "id": "S049",
+      "alias": "Dipali B. (DUMMY)",
+      "hostel": "H1",
+      "year": "FY"
+    },
+    "suggestion": "continue",
+    "suggestion_label": "Continue",
+    "criteria": {
+      "Attendance": "OK",
+      "Conduct": "OK",
+      "Academics": "OK",
+      "Participation": "OK",
+      "Monthly records": "OK"
+    },
+    "decision": null
+  },
+  {
+    "student": {
+      "id": "S050",
+      "alias": "Sayali C. (DUMMY)",
+      "hostel": "H1",
+      "year": "TY"
+    },
+    "suggestion": "continue",
+    "suggestion_label": "Continue",
+    "criteria": {
+      "Attendance": "OK",
+      "Conduct": "OK",
+      "Academics": "OK",
+      "Participation": "OK",
+      "Monthly records": "OK"
+    },
+    "decision": null
+  },
+  {
+    "student": {
+      "id": "S054",
+      "alias": "Vaibhav C. (DUMMY)",
+      "hostel": "H2",
+      "year": "FY"
+    },
+    "suggestion": "continue",
+    "suggestion_label": "Continue",
+    "criteria": {
+      "Attendance": "OK",
+      "Conduct": "OK",
+      "Academics": "OK",
+      "Participation": "Watch",
+      "Monthly records": "OK"
+    },
+    "decision": null
+  },
+  {
+    "student": {
+      "id": "S055",
+      "alias": "Priya G. (DUMMY)",
+      "hostel": "H4",
+      "year": "FY"
+    },
+    "suggestion": "continue",
+    "suggestion_label": "Continue",
+    "criteria": {
+      "Attendance": "OK",
+      "Conduct": "Watch",
+      "Academics": "OK",
+      "Participation": "OK",
+      "Monthly records": "OK"
+    },
+    "decision": null
+  },
+  {
+    "student": {
+      "id": "S058",
+      "alias": "Rutuja G. (DUMMY)",
+      "hostel": "H1",
+      "year": "SY"
+    },
+    "suggestion": "continue",
+    "suggestion_label": "Continue",
+    "criteria": {
+      "Attendance": "OK",
+      "Conduct": "OK",
+      "Academics": "Watch",
+      "Participation": "OK",
+      "Monthly records": "OK"
+    },
+    "decision": null
+  },
+  {
+    "student": {
+      "id": "S059",
+      "alias": "Prajakta S. (DUMMY)",
+      "hostel": "H4",
+      "year": "FY"
+    },
+    "suggestion": "continue",
+    "suggestion_label": "Continue",
+    "criteria": {
+      "Attendance": "OK",
+      "Conduct": "OK",
+      "Academics": "OK",
+      "Participation": "OK",
+      "Monthly records": "OK"
+    },
+    "decision": null
+  }
+]

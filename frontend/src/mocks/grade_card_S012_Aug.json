@@ -1,0 +1,79 @@
+{
+  "student_id": "S012",
+  "cycle": "Jul–Dec",
+  "month": "Aug",
+  "months_covered": [
+    "Jul",
+    "Aug"
+  ],
+  "record_present": true,
+  "table": {
+    "academics_pct": [
+      72.0,
+      70.0
+    ],
+    "class_attendance_pct": [
+      92.0,
+      91.0
+    ],
+    "yoga_days": [
+      22.0,
+      20.0
+    ],
+    "earn_learn_hrs": [
+      24.0,
+      23.0
+    ],
+    "volunteering_count": [
+      3.0,
+      3.0
+    ],
+    "duty_completion_pct": [
+      95.0,
+      94.0
+    ]
+  },
+  "conduct": {
+    "incidents": [
+      0,
+      0
+    ],
+    "notes": [
+      null,
+      null
+    ]
+  },
+  "this_month": {
+    "academics_pct": {
+      "value": 70.0,
+      "change": -2.0
+    },
+    "class_attendance_pct": {
+      "value": 91.0,
+      "change": -1.0
+    },
+    "yoga_days": {
+      "value": 20.0,
+      "change": -2.0
+    },
+    "earn_learn_hrs": {
+      "value": 23.0,
+      "change": -1.0
+    },
+    "volunteering_count": {
+      "value": 3.0,
+      "change": 0.0
+    },
+    "duty_completion_pct": {
+      "value": 94.0,
+      "change": -1.0
+    }
+  },
+  "flags": [],
+  "changes": {
+    "new": [],
+    "still_active": [],
+    "resolved_this_month": []
+  },
+  "summary": "Aug grade card (2 of 6 months): 0 active concern(s); 0 new, 0 resolved this month."
+}

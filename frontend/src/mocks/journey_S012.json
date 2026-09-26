@@ -66,9 +66,26 @@
     ]
   },
   "missing_months": [],
+  "conduct": {
+    "incidents": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "notes": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
   "flags": [
     {
-      "id": 298,
       "dimension": "yoga_days",
       "values": [
         22.0,
@@ -77,34 +94,34 @@
         4.0
       ],
       "status": "open",
-      "type": "repeated_decline",
       "months": [
         "Jul",
         "Aug",
         "Sep",
         "Oct"
       ],
+      "type": "repeated_decline",
+      "id": 160,
       "rule": "Yoga days fell 3 months in a row: 22 → 20 → 9 → 4 (Jul–Oct); each drop ≥ 3 pts, total ≥ 15 pts",
       "dismiss_reason": null
     },
     {
-      "id": 299,
       "dimension": "yoga_days",
       "values": [
         20.0,
         9.0
       ],
       "status": "open",
-      "type": "sudden_change",
       "months": [
         "Aug",
         "Sep"
       ],
+      "type": "sudden_change",
+      "id": 161,
       "rule": "Yoga days dropped 20 → 9 in Sep (37 pts, above this student's usual variation of 18 pts)",
       "dismiss_reason": null
     },
     {
-      "id": 300,
       "dimension": "yoga_days",
       "values": [
         9.0,
@@ -113,13 +130,14 @@
         19.0
       ],
       "status": "open",
-      "type": "improved_after_intervention",
       "months": [
         "Sep",
         "Oct",
         "Nov",
         "Dec"
       ],
+      "type": "improved_after_intervention",
+      "id": 162,
       "rule": "Yoga days improved after 'yoga buddy' in Oct: 9 4 → 12 19 (+30 pts, 2-month average)",
       "dismiss_reason": null
     }
@@ -128,8 +146,8 @@
     {
       "type": "yoga_buddy",
       "by": "Mentor A",
-      "month": "Oct",
-      "note": "Paired with S031 for morning yoga"
+      "note": "Paired with S031 for morning yoga",
+      "month": "Oct"
     }
   ],
   "notes": [
@@ -142,19 +160,19 @@
   ],
   "selfchecks": [
     {
-      "month": "Oct",
-      "studies_self": 3,
-      "hard_thing_en": "I miss home",
       "yoga_self": 3,
       "hard_thing_mr": "घरची आठवण येते",
       "themes": [
         "homesickness"
-      ]
+      ],
+      "studies_self": 3,
+      "month": "Oct",
+      "hard_thing_en": "I miss home"
     }
   ],
   "targets": [
     {
-      "flag_id": 298,
+      "flag_id": 160,
       "flag_type": "repeated_decline",
       "dimension": "yoga_days",
       "label": "Yoga days",

@@ -17,13 +17,13 @@ import statistics
 import yaml
 from sqlmodel import Session, delete, select
 
-from models import DIMENSIONS, MONTHS, Avlokan, Flag, Intervention, Student
+from models import CONDUCT, DIMENSIONS, MONTHS, Avlokan, Flag, Intervention, Student
 
 _CFG_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "config.yaml")
 with open(_CFG_PATH, encoding="utf-8") as _f:
     CFG = yaml.safe_load(_f)
 
-LABEL = {"academics_pct": "Academics %", "class_attendance_pct": "Class attendance %", "yoga_days": "Yoga days",
+LABEL = {CONDUCT: "Conduct incidents", "academics_pct": "Academics %", "class_attendance_pct": "Class attendance %", "yoga_days": "Yoga days",
          "earn_learn_hrs": "Earn & Learn hours", "volunteering_count": "Volunteering",
          "duty_completion_pct": "Hostel duty %"}
 
@@ -123,6 +123,19 @@ def missing_participation(raw: dict, missing_months: list[str]) -> list[dict]:
     return out
 
 
+def conduct_concern(incidents: list, notes: list) -> list[dict]:
+    """Repeated or serious recorded conduct issues. A single one-off incident is never flagged."""
+    c = CFG["flags"]["conduct_concern"]
+    months = [m for m, n in zip(MONTHS, incidents) if n]
+    counts = [n for n in incidents if n]
+    if len(months) >= c["months_with_incidents"] or any(n >= c["incidents_in_one_month"] for n in counts):
+        detail = "; ".join(f"{m}: {n} ({note})" if note else f"{m}: {n}"
+                           for m, n, note in zip(MONTHS, incidents, notes) if n)
+        return [dict(type="conduct_concern", dimension=CONDUCT, months=months, values=counts,
+                     rule=f"Conduct incidents recorded in {len(months)} month(s), {sum(counts)} in total: {detail}")]
+    return []
+
+
 def improved_after_intervention(raw: dict, interventions: list[Intervention]) -> list[dict]:
     c = CFG["flags"]["improved_after_intervention"]
     w = c["window_months"]
@@ -155,13 +168,21 @@ def improved_after_intervention(raw: dict, interventions: list[Intervention]) ->
 
 
 # ---------------------------------------------------------------- engine
-def compute(session: Session, student_id: str) -> list[dict]:
-    rows = {r.month: r for r in session.exec(select(Avlokan).where(Avlokan.student_id == student_id)).all()}
-    raw = {d: [getattr(rows[m], d) if m in rows else None for m in MONTHS] for d in DIMENSIONS}
-    missing = [m for m in MONTHS if m not in rows]
-    ivs = session.exec(select(Intervention).where(Intervention.student_id == student_id)).all()
+def compute(session: Session, student_id: str, upto: str | None = None) -> list[dict]:
+    """All flags for a student. With `upto` (e.g. "Oct"), only data up to and including that month is used:
+    this is the "as of that month's grade card" view, so flags appear, change and clear month by month."""
+    months = MONTHS[:MONTHS.index(upto) + 1] if upto in MONTHS else MONTHS
+    rows = {r.month: r for r in session.exec(select(Avlokan).where(Avlokan.student_id == student_id)).all()
+            if r.month in months}
+    pad = [None] * (len(MONTHS) - len(months))
+    raw = {d: [getattr(rows[m], d) if m in rows else None for m in months] + pad for d in DIMENSIONS}
+    missing = [m for m in months if m not in rows]
+    incidents = [(rows[m].conduct_incidents or 0) if m in rows else 0 for m in months]
+    notes = [rows[m].conduct_note if m in rows else None for m in months]
+    ivs = [iv for iv in session.exec(select(Intervention).where(Intervention.student_id == student_id)).all()
+           if iv.month in months]
     return (repeated_decline(raw) + sudden_change(raw) + missing_participation(raw, missing)
-            + improved_after_intervention(raw, ivs))
+            + conduct_concern(incidents, notes) + improved_after_intervention(raw, ivs))
 
 
 def _key(f) -> tuple:

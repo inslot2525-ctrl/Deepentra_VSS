@@ -13,7 +13,7 @@ from flags import CFG
 from models import Flag, Student
 
 ATTRIBUTES = ["hostel", "gender", "year", "course"]
-CONCERN_TYPES = ["repeated_decline", "sudden_change", "missing_participation"]
+CONCERN_TYPES = ["repeated_decline", "sudden_change", "missing_participation", "conduct_concern"]
 MIN_GROUP = 5
 
 

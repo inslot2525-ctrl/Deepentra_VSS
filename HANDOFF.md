@@ -2,7 +2,22 @@
 
 Update this at every phase gate: what's done, what's in progress, what's next, and how to run it.
 
-## Status: P6 prep (Aditya) done: proof kit + demo check ready · P4 AI (Om) done
+## Status: VSS review cycle integrated (Aditya), from VSS member feedback
+
+### What VSS told us
+A monthly grade card is generated, and the cards accumulate over 6 months. At the six-month re-interview the mentor decides whether the student stays (misbehaviour and no attendance are the main reasons to leave) and writes a report/suggestion.
+
+### What's built (all tested; `python demo_check.py` shows ALL PASS)
+- **Conduct**: `Avlokan.conduct_incidents` (int) + `conduct_note`, and a new flag `conduct_concern` (2+ incidents in a month, or incidents in 2+ months; a one-off never flags). Seed: disengaged students have repeated incidents; 5 calm students have a one-off. Eval: precision 1.0, recall 0.83–1.0 across 4 datasets. Journey now includes `conduct: {incidents[], notes[]}`.
+- **Monthly grade card**: `GET /students/{id}/grade-card?month=Oct`. Cumulative table up to that month plus flags computed **as of that month**, each `state: active | resolved | positive`, and `changes: {new, still_active, resolved_this_month}` + `summary`. Hero: Sep 2 new concerns → Oct still active → Nov 2 resolved (hit the 12-day target) → Dec improvement.
+- **Six-month review**: `GET /students/{id}/review`. `criteria[]` (Attendance, Conduct, Academics, Participation, Monthly records), each OK/Watch/Concern + evidence, plus an **advisory** `suggestion` of continue / continue_with_support_plan / discuss_at_interview, with `because[]`, the `rule` and the latest `decision`. **It never suggests expulsion.** Hero: "Continue with support plan" (Participation = Watch, recovered; keep the yoga buddy).
+- **Review queue**: `GET /reviews` lists all students; undecided first, then Discuss → Support plan → Continue.
+- **Mentor decision**: `POST /students/{id}/decision` body `{decision: continue|continue_with_conditions|not_continue, report (20+ chars, required), conditions (required for continue_with_conditions), decided_by}`. It stores `suggestion_shown` + `differs_from_suggestion` (audit trail). `GET /students/{id}/decision` returns the history.
+- **Ayush:** new mocks `review_S012.json`, `reviews.json`, `grade_card_S012_{Jul..Dec}.json`. New screens are needed: **Grade card** (month picker, with new/resolved flags highlighted) and **Six-month review** (criteria checklist + suggestion + decision form with a required report).
+- **Om:** optional. Your Review Pack could pre-draft the mentor's report text from `/students/{id}/review` (the mentor edits it before saving). Register Lens could also read a conduct column (`conduct_incidents`); it's additive, and nothing breaks if you don't.
+- **Pitch line:** "The app follows VSS's own cycle: monthly grade cards where flags appear and resolve, then a six-month review with evidence against VSS's criteria. The mentor decides and writes the report; we never suggest expulsion."
+
+## Earlier: P6 prep (Aditya) done: proof kit + demo check ready · P4 AI (Om) done
 
 ### Aditya P6 prep (done)
 - **`python demo_check.py`**: walks the hero demo story through the API and prints PASS/WARN/FAIL per step. It's read-only. **Run it before every rehearsal.** Core steps: ALL PASS. The AI steps show WARN until built or cached: Register Lens needs `data/register_clean.jpg`; `/voice`, `/ask` and `/tone` are still stubs; Review/Meeting Card need a key or cache. With `DEMO_MODE=1` it proves the offline demo works, which is the P6 gate.

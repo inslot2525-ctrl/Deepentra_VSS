@@ -6,10 +6,11 @@ import flags as flag_engine
 import effects as effect_ledger
 import fairness as fairness_audit
 import perception
+import review as review_cycle
 import similarity
 import targets as target_engine
 from db import get_session
-from models import DIMENSIONS, MONTHS, Avlokan, Flag, Intervention, Note, SelfCheck, Student
+from models import CONDUCT, DECISIONS, DIMENSIONS, MONTHS, Avlokan, Flag, Intervention, Note, SelfCheck, Student
 
 router = APIRouter(tags=["core"])
 
@@ -63,6 +64,8 @@ def journey(student_id: str, session: Session = Depends(get_session)):
         "months": MONTHS,
         "series": series,                    # None = record missing for that month
         "missing_months": [m for m in MONTHS if m not in rows],
+        "conduct": {"incidents": [(rows[m].conduct_incidents or 0) if m in rows else None for m in MONTHS],
+                    "notes": [rows[m].conduct_note if m in rows else None for m in MONTHS]},
         "flags": flags,                      # filled by flags.py (P2)
         "interventions": interventions,
         "notes": notes,
@@ -222,3 +225,58 @@ def fairness(session: Session = Depends(get_session)):
     """Fairness parity (G): share of students with an open concern flag per hostel / gender / year / course, vs
     overall. Highlights groups above the configured ratio (n >= 5). Audits the rules, not the students."""
     return fairness_audit.parity(session)
+
+
+# ---- VSS review cycle: monthly grade card -> six-month review -> mentor decision (review.py) ----
+def _require_student(session: Session, sid: str):
+    if session.get(Student, sid) is None:
+        raise HTTPException(status_code=404, detail=f"Student {sid} not found")
+
+
+@router.get("/students/{student_id}/grade-card")
+def grade_card(student_id: str, month: str = "", session: Session = Depends(get_session)):
+    """Cumulative monthly grade card as of `month` (default: latest). Flags use data up to that month only,
+    with what's new / continuing / cleared since the previous month."""
+    _require_student(session, student_id)
+    if month and month not in MONTHS:
+        raise HTTPException(status_code=422, detail=f"month must be one of {MONTHS}")
+    return review_cycle.grade_card(session, student_id, month or None)
+
+
+@router.get("/students/{student_id}/review")
+def six_month_review(student_id: str, session: Session = Depends(get_session)):
+    """Six-month review readiness: VSS criteria (OK / Watch / Concern, with evidence) and an ADVISORY suggestion
+    (Continue / Continue with support plan / Discuss at interview), plus the mentor's latest decision if any."""
+    _require_student(session, student_id)
+    return review_cycle.review_readiness(session, student_id)
+
+
+@router.get("/reviews")
+def review_queue(session: Session = Depends(get_session)):
+    """All current students for the six-month review: undecided first, then Discuss → Support plan → Continue."""
+    return review_cycle.review_queue(session)
+
+
+@router.post("/students/{student_id}/decision")
+def record_decision(student_id: str, payload: dict, session: Session = Depends(get_session)):
+    """The mentor's decision. Body: {decision: continue|continue_with_conditions|not_continue, report (required,
+    20+ chars), conditions (required for continue_with_conditions), decided_by}. Stored with the suggestion shown."""
+    _require_student(session, student_id)
+    decision, report = payload.get("decision"), (payload.get("report") or "").strip()
+    conditions = (payload.get("conditions") or "").strip()
+    if decision not in DECISIONS:
+        raise HTTPException(status_code=422, detail=f"decision must be one of {DECISIONS}")
+    if len(report) < 20:
+        raise HTTPException(status_code=422, detail="A written report (at least 20 characters) is required")
+    if decision == "continue_with_conditions" and not conditions:
+        raise HTTPException(status_code=422, detail="Conditions are required for 'continue_with_conditions'")
+    d = review_cycle.record_decision(session, student_id, decision, report, conditions, payload.get("decided_by", ""))
+    return d.model_dump()
+
+
+@router.get("/students/{student_id}/decision")
+def list_decisions(student_id: str, session: Session = Depends(get_session)):
+    _require_student(session, student_id)
+    from models import MentorDecision
+    return [d.model_dump() for d in session.exec(select(MentorDecision).where(MentorDecision.student_id == student_id)
+                                                 .order_by(MentorDecision.id.desc())).all()]

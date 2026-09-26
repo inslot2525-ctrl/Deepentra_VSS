@@ -1,0 +1,163 @@
+{
+  "student_id": "S012",
+  "cycle": "Jul–Dec",
+  "month": "Oct",
+  "months_covered": [
+    "Jul",
+    "Aug",
+    "Sep",
+    "Oct"
+  ],
+  "record_present": true,
+  "table": {
+    "academics_pct": [
+      72.0,
+      70.0,
+      68.0,
+      62.0
+    ],
+    "class_attendance_pct": [
+      92.0,
+      91.0,
+      89.0,
+      84.0
+    ],
+    "yoga_days": [
+      22.0,
+      20.0,
+      9.0,
+      4.0
+    ],
+    "earn_learn_hrs": [
+      24.0,
+      23.0,
+      22.0,
+      18.0
+    ],
+    "volunteering_count": [
+      3.0,
+      3.0,
+      3.0,
+      2.0
+    ],
+    "duty_completion_pct": [
+      95.0,
+      94.0,
+      93.0,
+      88.0
+    ]
+  },
+  "conduct": {
+    "incidents": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "notes": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "this_month": {
+    "academics_pct": {
+      "value": 62.0,
+      "change": -6.0
+    },
+    "class_attendance_pct": {
+      "value": 84.0,
+      "change": -5.0
+    },
+    "yoga_days": {
+      "value": 4.0,
+      "change": -5.0
+    },
+    "earn_learn_hrs": {
+      "value": 18.0,
+      "change": -4.0
+    },
+    "volunteering_count": {
+      "value": 2.0,
+      "change": -1.0
+    },
+    "duty_completion_pct": {
+      "value": 88.0,
+      "change": -5.0
+    }
+  },
+  "flags": [
+    {
+      "type": "repeated_decline",
+      "dimension": "yoga_days",
+      "months": [
+        "Jul",
+        "Aug",
+        "Sep",
+        "Oct"
+      ],
+      "values": [
+        22.0,
+        20.0,
+        9.0,
+        4.0
+      ],
+      "rule": "Yoga days fell 3 months in a row: 22 → 20 → 9 → 4 (Jul–Oct); each drop ≥ 3 pts, total ≥ 15 pts",
+      "state": "active"
+    },
+    {
+      "type": "sudden_change",
+      "dimension": "yoga_days",
+      "months": [
+        "Aug",
+        "Sep"
+      ],
+      "values": [
+        20.0,
+        9.0
+      ],
+      "rule": "Yoga days dropped 20 → 9 in Sep (37 pts, above this student's usual variation of 18 pts)",
+      "state": "active"
+    }
+  ],
+  "changes": {
+    "new": [],
+    "still_active": [
+      {
+        "type": "repeated_decline",
+        "dimension": "yoga_days",
+        "months": [
+          "Jul",
+          "Aug",
+          "Sep",
+          "Oct"
+        ],
+        "values": [
+          22.0,
+          20.0,
+          9.0,
+          4.0
+        ],
+        "rule": "Yoga days fell 3 months in a row: 22 → 20 → 9 → 4 (Jul–Oct); each drop ≥ 3 pts, total ≥ 15 pts",
+        "state": "active"
+      },
+      {
+        "type": "sudden_change",
+        "dimension": "yoga_days",
+        "months": [
+          "Aug",
+          "Sep"
+        ],
+        "values": [
+          20.0,
+          9.0
+        ],
+        "rule": "Yoga days dropped 20 → 9 in Sep (37 pts, above this student's usual variation of 18 pts)",
+        "state": "active"
+      }
+    ],
+    "resolved_this_month": []
+  },
+  "summary": "Oct grade card (4 of 6 months): 2 active concern(s); 0 new, 0 resolved this month."
+}

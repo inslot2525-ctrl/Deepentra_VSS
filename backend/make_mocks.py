@@ -18,6 +18,9 @@ ENDPOINTS = {
     "targets_S012.json": "/students/S012/target",
     "effects.json": "/insights/effects",
     "fairness.json": "/insights/fairness",
+    "review_S012.json": "/students/S012/review",
+    "reviews.json": "/reviews",
+    **{f"grade_card_S012_{m}.json": f"/students/S012/grade-card?month={m}" for m in ["Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]},
 }
 
 if __name__ == "__main__":

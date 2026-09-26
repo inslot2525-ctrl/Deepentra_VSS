@@ -54,6 +54,13 @@ Five principles:
 **Demo spine (must work):** Register Lens → evidence flag → Look-alike → Ask with receipts → fact-checked Review Pack / Meeting Card.
 **Cut order if late:** G first, then B, then H, then D. I and J are cheap, so keep them.
 
+### VSS review cycle (added 26 Sep after VSS feedback)
+A monthly grade card is generated; the cards accumulate over 6 months → re-interview → the mentor decides stay / not stay and writes a report. Misbehaviour and poor attendance are the main reasons to leave.
+- **Conduct incidents** are recorded monthly; the `conduct_concern` flag fires on repeated or serious incidents (a one-off never flags).
+- **Monthly grade card:** flags are computed as of each month and marked active / resolved / positive, so they change as reports come in.
+- **Six-month review:** VSS criteria (Attendance, Conduct, Academics, Participation, Records), each OK / Watch / Concern with evidence, and an **advisory** suggestion: Continue / Continue with support plan / Discuss at interview. It never suggests expulsion.
+- **Mentor decision:** continue / continue with conditions / not continue, a **required written report**, and the suggestion shown stored alongside (audit trail).
+
 ### Stage 5: The one story we demo
 Hero student **S012 Rahul P. (DUMMY)**:
 1. His register photo is digitised.

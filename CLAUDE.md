@@ -9,10 +9,20 @@ Read this first. The full plan is in `docs/PLAN.md`; the current status is in `H
 
 ## Guardrails (never break these)
 - **No single score** for a student: no risk score and no dropout prediction.
-- **The app never decides hostel continuation.** The mentor decides.
+- **The app never decides hostel continuation.** The mentor decides after the six-month interview and writes the report.
+  The app only gives an ADVISORY review suggestion: Continue / Continue with support plan / Discuss at interview.
+  It never suggests discontinuation or expulsion; "Discuss at interview" is its strongest output. (Agreed with the team after VSS feedback.)
 - **Dummy data only.** Every student alias ends with "(DUMMY)".
 - **No emotion, voice-tone, personality or mental-health inference.** Analyse only what someone explicitly wrote or said.
 - **Every AI claim must be verifiable.** Receipts link to data refs, and code checks every number.
+
+## The VSS review cycle (from a VSS member, 26 Sep)
+Monthly grade card → cards accumulate over 6 months → re-interview → the mentor decides stay / not stay and writes a report.
+Misbehaviour and poor attendance are the main reasons students are asked to leave. In the app:
+- `GET /students/{id}/grade-card?month=` shows the cumulative card as of that month. Flags are computed on data up to that month, each `active` / `resolved` / `positive`, with what's new or resolved this month.
+- `GET /students/{id}/review` shows VSS criteria (Attendance, Conduct, Academics, Participation, Records), each OK / Watch / Concern with evidence, plus the advisory suggestion and the rule behind it.
+- `POST /students/{id}/decision` records the mentor's decision (continue / continue_with_conditions / not_continue), a required report, and the suggestion shown (audit trail). `GET /reviews` is the review queue.
+- `Avlokan.conduct_incidents` + `conduct_note` hold monthly conduct records. The `conduct_concern` flag fires on repeated or serious incidents only; a one-off never flags.
 
 ## Features (priority order; see docs/PLAN.md Part A)
 - **MUST:** evidence flags (4 rules) · Register Lens (photo → rows) · Look-alike Journeys · Ask Avlokan with receipts · fact-checked Review Pack

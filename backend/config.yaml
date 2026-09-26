@@ -11,6 +11,9 @@ flags:
     yoga_days_below: 4
     earn_learn_hrs_zero: true
     volunteering_zero_months: 2
+  conduct_concern:
+    incidents_in_one_month: 2      # 2+ incidents in a single month, or
+    months_with_incidents: 2       # incidents in 2+ different months of the cycle
   improved_after_intervention:
     window_months: 2
     min_gain_pts: 10
@@ -28,3 +31,7 @@ lookalikes:
 
 fairness:
   highlight_ratio: 1.5
+
+review:                            # six-month review readiness (advisory only; the mentor decides)
+  attendance_ok_pct: 75            # mean of the last 3 months
+  attendance_concern_pct: 60

@@ -63,6 +63,16 @@ def run():
         met = [x for x in t if x["status"] == "met"]
         check("5. Next-month target met", bool(met), met[0]["text"] + f" (actual {met[0]['actual']:g})" if met else str(t))
 
+        cards = {m: c.get(f"/students/{HERO}/grade-card?month={m}").json() for m in ("Sep", "Nov")}
+        check("6. Grade cards change month by month",
+              len(cards["Sep"]["changes"]["new"]) >= 1 and len(cards["Nov"]["changes"]["resolved_this_month"]) >= 1,
+              f"Sep: {cards['Sep']['summary']} | Nov: {cards['Nov']['summary']}")
+        rv = c.get(f"/students/{HERO}/review").json()
+        check("7. Six-month review suggestion (advisory)", rv["suggestion"] == "continue_with_support_plan",
+              f"{rv['suggestion_label']}; criteria " + ", ".join(f"{x['criterion'].split(' (')[0]}={x['status']}" for x in rv["criteria"]))
+        rq = c.get("/reviews").json()
+        check("7b. Review queue", len(rq) == 60, f"{sum(x['suggestion'] == 'discuss_at_interview' for x in rq)} to discuss at interview")
+
         fa = c.get("/insights/fairness").json()
         check("5b. Fairness audit", "summary" in fa, fa["summary"])
 

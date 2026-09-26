@@ -1,0 +1,40 @@
+{
+  "student_id": "S012",
+  "cycle": "Jul–Dec",
+  "criteria": [
+    {
+      "criterion": "Attendance",
+      "status": "OK",
+      "evidence": "last 3 months average 87%"
+    },
+    {
+      "criterion": "Conduct",
+      "status": "OK",
+      "evidence": "no incidents recorded"
+    },
+    {
+      "criterion": "Academics",
+      "status": "OK",
+      "evidence": "72 → 70 → 68 → 62 → 64 → 68"
+    },
+    {
+      "criterion": "Participation (yoga, Earn & Learn, volunteering, duty)",
+      "status": "Watch",
+      "evidence": "Yoga days fell 3 months in a row: 22 → 20 → 9 → 4 (Jul–Oct); each drop ≥ 3 pts, total ≥ 15 pts; Yoga days dropped 20 → 9 in Sep (37 pts, above this student's usual variation of 18 pts) (since recovered: Yoga days improved after 'yoga buddy' in Oct: 9 4 → 12 19 (+30 pts, 2-month average))"
+    },
+    {
+      "criterion": "Monthly records",
+      "status": "OK",
+      "evidence": "all 6 months recorded"
+    }
+  ],
+  "suggestion": "continue_with_support_plan",
+  "suggestion_label": "Continue with support plan",
+  "because": [
+    "Participation (yoga, Earn & Learn, volunteering, duty): Yoga days fell 3 months in a row: 22 → 20 → 9 → 4 (Jul–Oct); each drop ≥ 3 pts, total ≥ 15 pts; Yoga days dropped 20 → 9 in Sep (37 pts, above this student's usual variation of 18 pts) (since recovered: Yoga days improved after 'yoga buddy' in Oct: 9 4 → 12 19 (+30 pts, 2-month average))",
+    "keep the support that is in place: yoga buddy (Oct)"
+  ],
+  "rule": "Any Concern → Discuss at interview; otherwise any Watch with an intervention in place, or 2+ Watch → Continue with support plan; otherwise Continue.",
+  "advisory_note": "Advisory only. The system never recommends discontinuation and never decides: the mentor decides after the interview and writes the report.",
+  "decision": null
+}

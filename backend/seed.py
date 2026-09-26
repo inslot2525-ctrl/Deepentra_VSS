@@ -56,6 +56,10 @@ HERO = {
                "duty_completion_pct": [95, 94, 93, 88, 92, 94]},
 }
 
+CONDUCT_NOTES = ["Returned to hostel after curfew", "Missed assigned mess duty without informing",
+                 "Argument with roommate reported by warden", "Absent from hostel overnight without permission",
+                 "Mobile phone use during study hours after warning"]
+
 HARD_THINGS = [
     ("घरची आठवण येते", "I miss home", ["homesickness"]),
     ("कॉलेजचा अभ्यास कठीण वाटतो", "College studies feel hard", ["academics_difficulty"]),
@@ -152,6 +156,26 @@ def _rows(sid, series, skip_months=()):
             for i, mo in enumerate(MONTHS) if mo not in skip_months]
 
 
+def _add_conduct(objs, current):
+    """Conduct incidents, with their own random stream so no other seeded number changes.
+    - disengaged students: incidents in 2-3 months from Sep (a real, repeated conduct concern)
+    - 5 calm students: one single incident (a one-off must NOT raise a flag)
+    - everyone else, including the hero: none."""
+    crng = random.Random(SEED * 7 + 3)
+    rows = {(o.student_id, o.month): o for o in objs if isinstance(o, Avlokan)}
+    disengaged = sorted(sid for sid, (arch, _) in current.items() if arch == "disengaged")
+    calm = sorted(sid for sid, (arch, _) in current.items() if arch in ("steady", "noisy_normal"))
+    plan = {sid: crng.sample(["Sep", "Oct", "Nov", "Dec"], crng.choice([2, 3])) for sid in disengaged}
+    plan.update({sid: [crng.choice(MONTHS)] for sid in crng.sample(calm, 5)})
+    for sid, months in plan.items():
+        for m in months:
+            row = rows.get((sid, m))
+            if row is None:                       # e.g. a missing-record month
+                continue
+            row.conduct_incidents = 2 if (sid in disengaged and crng.random() < 0.25) else 1
+            row.conduct_note = crng.choice(CONDUCT_NOTES)
+
+
 def seed(session: Session):
     rng = random.Random(SEED)
     objs = []
@@ -246,6 +270,7 @@ def seed(session: Session):
             objs.append(Intervention(student_id=sid, month="Oct", type=iv_type, note="Previous-cohort intervention",
                                      by=prng.choice(["Mentor A", "Mentor B", "Mentor C"])))
 
+    _add_conduct(objs, current)
     session.add_all(objs)
     session.commit()
     return len(objs)

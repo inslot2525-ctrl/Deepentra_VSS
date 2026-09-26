@@ -1,7 +1,6 @@
 [
   {
     "student_id": "S008",
-    "id": 235,
     "dimension": "yoga_days",
     "values": [
       19.0,
@@ -10,13 +9,14 @@
       0.0
     ],
     "status": "open",
-    "type": "repeated_decline",
     "months": [
       "Jul",
       "Aug",
       "Sep",
       "Oct"
     ],
+    "type": "repeated_decline",
+    "id": 91,
     "rule": "Yoga days fell 3 months in a row: 19 → 18 → 1 → 0 (Jul–Oct); each drop ≥ 3 pts, total ≥ 15 pts",
     "dismiss_reason": null,
     "student": {
@@ -27,11 +27,10 @@
       "year": "TY",
       "course": "Diploma"
     },
-    "student_open_flags": 6
+    "student_open_flags": 7
   },
   {
     "student_id": "S037",
-    "id": 267,
     "dimension": "yoga_days",
     "values": [
       3.0,
@@ -40,13 +39,14 @@
       1.0
     ],
     "status": "open",
-    "type": "missing_participation",
     "months": [
       "Sep",
       "Oct",
       "Nov",
       "Dec"
     ],
+    "type": "missing_participation",
+    "id": 125,
     "rule": "Yoga days below 4 in Sep, Oct, Nov, Dec",
     "dismiss_reason": null,
     "student": {
@@ -57,11 +57,10 @@
       "year": "TY",
       "course": "B.Sc"
     },
-    "student_open_flags": 6
+    "student_open_flags": 7
   },
   {
     "student_id": "S037",
-    "id": 268,
     "dimension": "earn_learn_hrs",
     "values": [
       0,
@@ -70,13 +69,14 @@
       0
     ],
     "status": "open",
-    "type": "missing_participation",
     "months": [
       "Sep",
       "Oct",
       "Nov",
       "Dec"
     ],
+    "type": "missing_participation",
+    "id": 126,
     "rule": "No Earn & Learn hours in Sep, Oct, Nov, Dec",
     "dismiss_reason": null,
     "student": {
@@ -87,11 +87,10 @@
       "year": "TY",
       "course": "B.Sc"
     },
-    "student_open_flags": 6
+    "student_open_flags": 7
   },
   {
     "student_id": "S047",
-    "id": 279,
     "dimension": "yoga_days",
     "values": [
       2.0,
@@ -100,13 +99,14 @@
       2.0
     ],
     "status": "open",
-    "type": "missing_participation",
     "months": [
       "Sep",
       "Oct",
       "Nov",
       "Dec"
     ],
+    "type": "missing_participation",
+    "id": 138,
     "rule": "Yoga days below 4 in Sep, Oct, Nov, Dec",
     "dismiss_reason": null,
     "student": {
@@ -117,11 +117,10 @@
       "year": "SY",
       "course": "B.Com"
     },
-    "student_open_flags": 6
+    "student_open_flags": 7
   },
   {
     "student_id": "S047",
-    "id": 280,
     "dimension": "earn_learn_hrs",
     "values": [
       0,
@@ -130,13 +129,14 @@
       0
     ],
     "status": "open",
-    "type": "missing_participation",
     "months": [
       "Sep",
       "Oct",
       "Nov",
       "Dec"
     ],
+    "type": "missing_participation",
+    "id": 139,
     "rule": "No Earn & Learn hours in Sep, Oct, Nov, Dec",
     "dismiss_reason": null,
     "student": {
@@ -147,11 +147,10 @@
       "year": "SY",
       "course": "B.Com"
     },
-    "student_open_flags": 6
+    "student_open_flags": 7
   },
   {
     "student_id": "S008",
-    "id": 238,
     "dimension": "yoga_days",
     "values": [
       1.0,
@@ -159,12 +158,13 @@
       3.0
     ],
     "status": "open",
-    "type": "missing_participation",
     "months": [
       "Sep",
       "Oct",
       "Dec"
     ],
+    "type": "missing_participation",
+    "id": 94,
     "rule": "Yoga days below 4 in Sep, Oct, Dec",
     "dismiss_reason": null,
     "student": {
@@ -175,11 +175,10 @@
       "year": "TY",
       "course": "Diploma"
     },
-    "student_open_flags": 6
+    "student_open_flags": 7
   },
   {
     "student_id": "S008",
-    "id": 239,
     "dimension": "earn_learn_hrs",
     "values": [
       0,
@@ -187,12 +186,13 @@
       0
     ],
     "status": "open",
-    "type": "missing_participation",
     "months": [
       "Sep",
       "Oct",
       "Dec"
     ],
+    "type": "missing_participation",
+    "id": 95,
     "rule": "No Earn & Learn hours in Sep, Oct, Dec",
     "dismiss_reason": null,
     "student": {
@@ -203,11 +203,38 @@
       "year": "TY",
       "course": "Diploma"
     },
-    "student_open_flags": 6
+    "student_open_flags": 7
+  },
+  {
+    "student_id": "S008",
+    "dimension": "conduct_incidents",
+    "values": [
+      1,
+      1,
+      1
+    ],
+    "status": "open",
+    "months": [
+      "Sep",
+      "Oct",
+      "Dec"
+    ],
+    "type": "conduct_concern",
+    "id": 97,
+    "rule": "Conduct incidents recorded in 3 month(s), 3 in total: Sep: 1 (Missed assigned mess duty without informing); Oct: 1 (Absent from hostel overnight without permission); Dec: 1 (Missed assigned mess duty without informing)",
+    "dismiss_reason": null,
+    "student": {
+      "id": "S008",
+      "alias": "Nikhil K. (DUMMY)",
+      "hostel": "H2",
+      "gender": "M",
+      "year": "TY",
+      "course": "Diploma"
+    },
+    "student_open_flags": 7
   },
   {
     "student_id": "S017",
-    "id": 249,
     "dimension": "yoga_days",
     "values": [
       18.0,
@@ -215,12 +242,13 @@
       0.0
     ],
     "status": "open",
-    "type": "repeated_decline",
     "months": [
       "Jul",
       "Aug",
       "Sep"
     ],
+    "type": "repeated_decline",
+    "id": 106,
     "rule": "Yoga days fell 2 months in a row: 18 → 17 → 0 (Jul–Sep); each drop ≥ 3 pts, total ≥ 15 pts",
     "dismiss_reason": null,
     "student": {
@@ -231,11 +259,10 @@
       "year": "FY",
       "course": "B.Com"
     },
-    "student_open_flags": 6
+    "student_open_flags": 7
   },
   {
     "student_id": "S017",
-    "id": 252,
     "dimension": "yoga_days",
     "values": [
       0.0,
@@ -243,12 +270,13 @@
       2.0
     ],
     "status": "open",
-    "type": "missing_participation",
     "months": [
       "Sep",
       "Oct",
       "Dec"
     ],
+    "type": "missing_participation",
+    "id": 109,
     "rule": "Yoga days below 4 in Sep, Oct, Dec",
     "dismiss_reason": null,
     "student": {
@@ -259,11 +287,10 @@
       "year": "FY",
       "course": "B.Com"
     },
-    "student_open_flags": 6
+    "student_open_flags": 7
   },
   {
     "student_id": "S017",
-    "id": 253,
     "dimension": "earn_learn_hrs",
     "values": [
       0,
@@ -271,12 +298,13 @@
       0
     ],
     "status": "open",
-    "type": "missing_participation",
     "months": [
       "Sep",
       "Oct",
       "Dec"
     ],
+    "type": "missing_participation",
+    "id": 110,
     "rule": "No Earn & Learn hours in Sep, Oct, Dec",
     "dismiss_reason": null,
     "student": {
@@ -287,11 +315,10 @@
       "year": "FY",
       "course": "B.Com"
     },
-    "student_open_flags": 6
+    "student_open_flags": 7
   },
   {
     "student_id": "S037",
-    "id": 263,
     "dimension": "yoga_days",
     "values": [
       24.0,
@@ -299,12 +326,13 @@
       0.0
     ],
     "status": "open",
-    "type": "repeated_decline",
     "months": [
       "Aug",
       "Sep",
       "Oct"
     ],
+    "type": "repeated_decline",
+    "id": 121,
     "rule": "Yoga days fell 2 months in a row: 24 → 3 → 0 (Aug–Oct); each drop ≥ 3 pts, total ≥ 15 pts",
     "dismiss_reason": null,
     "student": {
@@ -315,11 +343,10 @@
       "year": "TY",
       "course": "B.Sc"
     },
-    "student_open_flags": 6
+    "student_open_flags": 7
   },
   {
     "student_id": "S037",
-    "id": 264,
     "dimension": "earn_learn_hrs",
     "values": [
       22.0,
@@ -327,12 +354,13 @@
       0.0
     ],
     "status": "open",
-    "type": "repeated_decline",
     "months": [
       "Jul",
       "Aug",
       "Sep"
     ],
+    "type": "repeated_decline",
+    "id": 122,
     "rule": "Earn & Learn hours fell 2 months in a row: 22 → 20 → 0 (Jul–Sep); each drop ≥ 3 pts, total ≥ 15 pts",
     "dismiss_reason": null,
     "student": {
@@ -343,11 +371,10 @@
       "year": "TY",
       "course": "B.Sc"
     },
-    "student_open_flags": 6
+    "student_open_flags": 7
   },
   {
     "student_id": "S047",
-    "id": 275,
     "dimension": "yoga_days",
     "values": [
       19.0,
@@ -355,12 +382,13 @@
       2.0
     ],
     "status": "open",
-    "type": "repeated_decline",
     "months": [
       "Jul",
       "Aug",
       "Sep"
     ],
+    "type": "repeated_decline",
+    "id": 134,
     "rule": "Yoga days fell 2 months in a row: 19 → 18 → 2 (Jul–Sep); each drop ≥ 3 pts, total ≥ 15 pts",
     "dismiss_reason": null,
     "student": {
@@ -371,11 +399,10 @@
       "year": "SY",
       "course": "B.Com"
     },
-    "student_open_flags": 6
+    "student_open_flags": 7
   },
   {
     "student_id": "S047",
-    "id": 276,
     "dimension": "earn_learn_hrs",
     "values": [
       23.0,
@@ -383,12 +410,13 @@
       0.0
     ],
     "status": "open",
-    "type": "repeated_decline",
     "months": [
       "Jul",
       "Aug",
       "Sep"
     ],
+    "type": "repeated_decline",
+    "id": 135,
     "rule": "Earn & Learn hours fell 2 months in a row: 23 → 21 → 0 (Jul–Sep); each drop ≥ 3 pts, total ≥ 15 pts",
     "dismiss_reason": null,
     "student": {
@@ -399,22 +427,50 @@
       "year": "SY",
       "course": "B.Com"
     },
-    "student_open_flags": 6
+    "student_open_flags": 7
+  },
+  {
+    "student_id": "S047",
+    "dimension": "conduct_incidents",
+    "values": [
+      1,
+      1,
+      1
+    ],
+    "status": "open",
+    "months": [
+      "Oct",
+      "Nov",
+      "Dec"
+    ],
+    "type": "conduct_concern",
+    "id": 140,
+    "rule": "Conduct incidents recorded in 3 month(s), 3 in total: Oct: 1 (Missed assigned mess duty without informing); Nov: 1 (Returned to hostel after curfew); Dec: 1 (Absent from hostel overnight without permission)",
+    "dismiss_reason": null,
+    "student": {
+      "id": "S047",
+      "alias": "Aniket M. (DUMMY)",
+      "hostel": "H4",
+      "gender": "M",
+      "year": "SY",
+      "course": "B.Com"
+    },
+    "student_open_flags": 7
   },
   {
     "student_id": "S008",
-    "id": 236,
     "dimension": "yoga_days",
     "values": [
       18.0,
       1.0
     ],
     "status": "open",
-    "type": "sudden_change",
     "months": [
       "Aug",
       "Sep"
     ],
+    "type": "sudden_change",
+    "id": 92,
     "rule": "Yoga days dropped 18 → 1 in Sep (57 pts, above this student's usual variation of 18 pts)",
     "dismiss_reason": null,
     "student": {
@@ -425,22 +481,22 @@
       "year": "TY",
       "course": "Diploma"
     },
-    "student_open_flags": 6
+    "student_open_flags": 7
   },
   {
     "student_id": "S008",
-    "id": 237,
     "dimension": "earn_learn_hrs",
     "values": [
       20.0,
       0.0
     ],
     "status": "open",
-    "type": "sudden_change",
     "months": [
       "Aug",
       "Sep"
     ],
+    "type": "sudden_change",
+    "id": 93,
     "rule": "Earn & Learn hours dropped 20 → 0 in Sep (50 pts, above this student's usual variation of 18 pts)",
     "dismiss_reason": null,
     "student": {
@@ -451,22 +507,22 @@
       "year": "TY",
       "course": "Diploma"
     },
-    "student_open_flags": 6
+    "student_open_flags": 7
   },
   {
     "student_id": "S017",
-    "id": 250,
     "dimension": "yoga_days",
     "values": [
       17.0,
       0.0
     ],
     "status": "open",
-    "type": "sudden_change",
     "months": [
       "Aug",
       "Sep"
     ],
+    "type": "sudden_change",
+    "id": 107,
     "rule": "Yoga days dropped 17 → 0 in Sep (57 pts, above this student's usual variation of 18 pts)",
     "dismiss_reason": null,
     "student": {
@@ -477,22 +533,22 @@
       "year": "FY",
       "course": "B.Com"
     },
-    "student_open_flags": 6
+    "student_open_flags": 7
   },
   {
     "student_id": "S017",
-    "id": 251,
     "dimension": "earn_learn_hrs",
     "values": [
       32.0,
       0.0
     ],
     "status": "open",
-    "type": "sudden_change",
     "months": [
       "Aug",
       "Sep"
     ],
+    "type": "sudden_change",
+    "id": 108,
     "rule": "Earn & Learn hours dropped 32 → 0 in Sep (80 pts, above this student's usual variation of 18 pts)",
     "dismiss_reason": null,
     "student": {
@@ -503,22 +559,48 @@
       "year": "FY",
       "course": "B.Com"
     },
-    "student_open_flags": 6
+    "student_open_flags": 7
+  },
+  {
+    "student_id": "S017",
+    "dimension": "conduct_incidents",
+    "values": [
+      1,
+      1
+    ],
+    "status": "open",
+    "months": [
+      "Sep",
+      "Dec"
+    ],
+    "type": "conduct_concern",
+    "id": 112,
+    "rule": "Conduct incidents recorded in 2 month(s), 2 in total: Sep: 1 (Mobile phone use during study hours after warning); Dec: 1 (Absent from hostel overnight without permission)",
+    "dismiss_reason": null,
+    "student": {
+      "id": "S017",
+      "alias": "Mahesh C. (DUMMY)",
+      "hostel": "H4",
+      "gender": "M",
+      "year": "FY",
+      "course": "B.Com"
+    },
+    "student_open_flags": 7
   },
   {
     "student_id": "S037",
-    "id": 265,
     "dimension": "yoga_days",
     "values": [
       24.0,
       3.0
     ],
     "status": "open",
-    "type": "sudden_change",
     "months": [
       "Aug",
       "Sep"
     ],
+    "type": "sudden_change",
+    "id": 123,
     "rule": "Yoga days dropped 24 → 3 in Sep (70 pts, above this student's usual variation of 18 pts)",
     "dismiss_reason": null,
     "student": {
@@ -529,22 +611,22 @@
       "year": "TY",
       "course": "B.Sc"
     },
-    "student_open_flags": 6
+    "student_open_flags": 7
   },
   {
     "student_id": "S037",
-    "id": 266,
     "dimension": "earn_learn_hrs",
     "values": [
       20.0,
       0.0
     ],
     "status": "open",
-    "type": "sudden_change",
     "months": [
       "Aug",
       "Sep"
     ],
+    "type": "sudden_change",
+    "id": 124,
     "rule": "Earn & Learn hours dropped 20 → 0 in Sep (50 pts, above this student's usual variation of 18 pts)",
     "dismiss_reason": null,
     "student": {
@@ -555,22 +637,48 @@
       "year": "TY",
       "course": "B.Sc"
     },
-    "student_open_flags": 6
+    "student_open_flags": 7
+  },
+  {
+    "student_id": "S037",
+    "dimension": "conduct_incidents",
+    "values": [
+      1,
+      1
+    ],
+    "status": "open",
+    "months": [
+      "Oct",
+      "Dec"
+    ],
+    "type": "conduct_concern",
+    "id": 127,
+    "rule": "Conduct incidents recorded in 2 month(s), 2 in total: Oct: 1 (Argument with roommate reported by warden); Dec: 1 (Missed assigned mess duty without informing)",
+    "dismiss_reason": null,
+    "student": {
+      "id": "S037",
+      "alias": "Pallavi B. (DUMMY)",
+      "hostel": "H2",
+      "gender": "F",
+      "year": "TY",
+      "course": "B.Sc"
+    },
+    "student_open_flags": 7
   },
   {
     "student_id": "S047",
-    "id": 277,
     "dimension": "yoga_days",
     "values": [
       18.0,
       2.0
     ],
     "status": "open",
-    "type": "sudden_change",
     "months": [
       "Aug",
       "Sep"
     ],
+    "type": "sudden_change",
+    "id": 136,
     "rule": "Yoga days dropped 18 → 2 in Sep (53 pts, above this student's usual variation of 18 pts)",
     "dismiss_reason": null,
     "student": {
@@ -581,22 +689,22 @@
       "year": "SY",
       "course": "B.Com"
     },
-    "student_open_flags": 6
+    "student_open_flags": 7
   },
   {
     "student_id": "S047",
-    "id": 278,
     "dimension": "earn_learn_hrs",
     "values": [
       21.0,
       0.0
     ],
     "status": "open",
-    "type": "sudden_change",
     "months": [
       "Aug",
       "Sep"
     ],
+    "type": "sudden_change",
+    "id": 137,
     "rule": "Earn & Learn hours dropped 21 → 0 in Sep (52 pts, above this student's usual variation of 18 pts)",
     "dismiss_reason": null,
     "student": {
@@ -607,18 +715,18 @@
       "year": "SY",
       "course": "B.Com"
     },
-    "student_open_flags": 6
+    "student_open_flags": 7
   },
   {
     "student_id": "S008",
-    "id": 240,
     "dimension": "record",
     "values": [],
     "status": "open",
-    "type": "missing_participation",
     "months": [
       "Nov"
     ],
+    "type": "missing_participation",
+    "id": 96,
     "rule": "No Avlokan record for Nov",
     "dismiss_reason": null,
     "student": {
@@ -629,18 +737,18 @@
       "year": "TY",
       "course": "Diploma"
     },
-    "student_open_flags": 6
+    "student_open_flags": 7
   },
   {
     "student_id": "S017",
-    "id": 254,
     "dimension": "record",
     "values": [],
     "status": "open",
-    "type": "missing_participation",
     "months": [
       "Nov"
     ],
+    "type": "missing_participation",
+    "id": 111,
     "rule": "No Avlokan record for Nov",
     "dismiss_reason": null,
     "student": {
@@ -651,11 +759,10 @@
       "year": "FY",
       "course": "B.Com"
     },
-    "student_open_flags": 6
+    "student_open_flags": 7
   },
   {
     "student_id": "S051",
-    "id": 286,
     "dimension": "yoga_days",
     "values": [
       2.0,
@@ -664,13 +771,14 @@
       1.0
     ],
     "status": "open",
-    "type": "missing_participation",
     "months": [
       "Sep",
       "Oct",
       "Nov",
       "Dec"
     ],
+    "type": "missing_participation",
+    "id": 146,
     "rule": "Yoga days below 4 in Sep, Oct, Nov, Dec",
     "dismiss_reason": null,
     "student": {
@@ -681,11 +789,10 @@
       "year": "FY",
       "course": "Diploma"
     },
-    "student_open_flags": 5
+    "student_open_flags": 6
   },
   {
     "student_id": "S051",
-    "id": 287,
     "dimension": "earn_learn_hrs",
     "values": [
       0,
@@ -694,13 +801,14 @@
       0
     ],
     "status": "open",
-    "type": "missing_participation",
     "months": [
       "Sep",
       "Oct",
       "Nov",
       "Dec"
     ],
+    "type": "missing_participation",
+    "id": 147,
     "rule": "No Earn & Learn hours in Sep, Oct, Nov, Dec",
     "dismiss_reason": null,
     "student": {
@@ -711,11 +819,10 @@
       "year": "FY",
       "course": "Diploma"
     },
-    "student_open_flags": 5
+    "student_open_flags": 6
   },
   {
     "student_id": "S051",
-    "id": 283,
     "dimension": "yoga_days",
     "values": [
       21.0,
@@ -723,12 +830,13 @@
       1.0
     ],
     "status": "open",
-    "type": "repeated_decline",
     "months": [
       "Aug",
       "Sep",
       "Oct"
     ],
+    "type": "repeated_decline",
+    "id": 143,
     "rule": "Yoga days fell 2 months in a row: 21 → 2 → 1 (Aug–Oct); each drop ≥ 3 pts, total ≥ 15 pts",
     "dismiss_reason": null,
     "student": {
@@ -739,22 +847,50 @@
       "year": "FY",
       "course": "Diploma"
     },
-    "student_open_flags": 5
+    "student_open_flags": 6
   },
   {
     "student_id": "S051",
-    "id": 284,
+    "dimension": "conduct_incidents",
+    "values": [
+      1,
+      2,
+      1
+    ],
+    "status": "open",
+    "months": [
+      "Oct",
+      "Nov",
+      "Dec"
+    ],
+    "type": "conduct_concern",
+    "id": 148,
+    "rule": "Conduct incidents recorded in 3 month(s), 4 in total: Oct: 1 (Mobile phone use during study hours after warning); Nov: 2 (Absent from hostel overnight without permission); Dec: 1 (Returned to hostel after curfew)",
+    "dismiss_reason": null,
+    "student": {
+      "id": "S051",
+      "alias": "Ashwini N. (DUMMY)",
+      "hostel": "H1",
+      "gender": "F",
+      "year": "FY",
+      "course": "Diploma"
+    },
+    "student_open_flags": 6
+  },
+  {
+    "student_id": "S051",
     "dimension": "yoga_days",
     "values": [
       21.0,
       2.0
     ],
     "status": "open",
-    "type": "sudden_change",
     "months": [
       "Aug",
       "Sep"
     ],
+    "type": "sudden_change",
+    "id": 144,
     "rule": "Yoga days dropped 21 → 2 in Sep (63 pts, above this student's usual variation of 18 pts)",
     "dismiss_reason": null,
     "student": {
@@ -765,22 +901,22 @@
       "year": "FY",
       "course": "Diploma"
     },
-    "student_open_flags": 5
+    "student_open_flags": 6
   },
   {
     "student_id": "S051",
-    "id": 285,
     "dimension": "earn_learn_hrs",
     "values": [
       32.0,
       0.0
     ],
     "status": "open",
-    "type": "sudden_change",
     "months": [
       "Aug",
       "Sep"
     ],
+    "type": "sudden_change",
+    "id": 145,
     "rule": "Earn & Learn hours dropped 32 → 0 in Sep (80 pts, above this student's usual variation of 18 pts)",
     "dismiss_reason": null,
     "student": {
@@ -791,11 +927,150 @@
       "year": "FY",
       "course": "Diploma"
     },
+    "student_open_flags": 6
+  },
+  {
+    "student_id": "S057",
+    "dimension": "yoga_days",
+    "values": [
+      2.0,
+      3.0,
+      0.0,
+      2.0
+    ],
+    "status": "open",
+    "months": [
+      "Sep",
+      "Oct",
+      "Nov",
+      "Dec"
+    ],
+    "type": "missing_participation",
+    "id": 157,
+    "rule": "Yoga days below 4 in Sep, Oct, Nov, Dec",
+    "dismiss_reason": null,
+    "student": {
+      "id": "S057",
+      "alias": "Komal P. (DUMMY)",
+      "hostel": "H3",
+      "gender": "F",
+      "year": "FY",
+      "course": "B.A"
+    },
+    "student_open_flags": 5
+  },
+  {
+    "student_id": "S057",
+    "dimension": "earn_learn_hrs",
+    "values": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "status": "open",
+    "months": [
+      "Sep",
+      "Oct",
+      "Nov",
+      "Dec"
+    ],
+    "type": "missing_participation",
+    "id": 158,
+    "rule": "No Earn & Learn hours in Sep, Oct, Nov, Dec",
+    "dismiss_reason": null,
+    "student": {
+      "id": "S057",
+      "alias": "Komal P. (DUMMY)",
+      "hostel": "H3",
+      "gender": "F",
+      "year": "FY",
+      "course": "B.A"
+    },
+    "student_open_flags": 5
+  },
+  {
+    "student_id": "S057",
+    "dimension": "conduct_incidents",
+    "values": [
+      1,
+      2,
+      1
+    ],
+    "status": "open",
+    "months": [
+      "Sep",
+      "Oct",
+      "Dec"
+    ],
+    "type": "conduct_concern",
+    "id": 159,
+    "rule": "Conduct incidents recorded in 3 month(s), 4 in total: Sep: 1 (Missed assigned mess duty without informing); Oct: 2 (Argument with roommate reported by warden); Dec: 1 (Argument with roommate reported by warden)",
+    "dismiss_reason": null,
+    "student": {
+      "id": "S057",
+      "alias": "Komal P. (DUMMY)",
+      "hostel": "H3",
+      "gender": "F",
+      "year": "FY",
+      "course": "B.A"
+    },
+    "student_open_flags": 5
+  },
+  {
+    "student_id": "S057",
+    "dimension": "yoga_days",
+    "values": [
+      19.0,
+      2.0
+    ],
+    "status": "open",
+    "months": [
+      "Aug",
+      "Sep"
+    ],
+    "type": "sudden_change",
+    "id": 155,
+    "rule": "Yoga days dropped 19 → 2 in Sep (57 pts, above this student's usual variation of 18 pts)",
+    "dismiss_reason": null,
+    "student": {
+      "id": "S057",
+      "alias": "Komal P. (DUMMY)",
+      "hostel": "H3",
+      "gender": "F",
+      "year": "FY",
+      "course": "B.A"
+    },
+    "student_open_flags": 5
+  },
+  {
+    "student_id": "S057",
+    "dimension": "earn_learn_hrs",
+    "values": [
+      17.0,
+      0.0
+    ],
+    "status": "open",
+    "months": [
+      "Aug",
+      "Sep"
+    ],
+    "type": "sudden_change",
+    "id": 156,
+    "rule": "Earn & Learn hours dropped 17 → 0 in Sep (42 pts, above this student's usual variation of 18 pts)",
+    "dismiss_reason": null,
+    "student": {
+      "id": "S057",
+      "alias": "Komal P. (DUMMY)",
+      "hostel": "H3",
+      "gender": "F",
+      "year": "FY",
+      "course": "B.A"
+    },
     "student_open_flags": 5
   },
   {
     "student_id": "S002",
-    "id": 226,
     "dimension": "yoga_days",
     "values": [
       20.0,
@@ -804,13 +1079,14 @@
       1.0
     ],
     "status": "open",
-    "type": "repeated_decline",
     "months": [
       "Jul",
       "Aug",
       "Sep",
       "Oct"
     ],
+    "type": "repeated_decline",
+    "id": 82,
     "rule": "Yoga days fell 3 months in a row: 20 → 13 → 7 → 1 (Jul–Oct); each drop ≥ 3 pts, total ≥ 15 pts",
     "dismiss_reason": null,
     "student": {
@@ -825,7 +1101,6 @@
   },
   {
     "student_id": "S002",
-    "id": 229,
     "dimension": "yoga_days",
     "values": [
       7.0,
@@ -834,13 +1109,14 @@
       16.0
     ],
     "status": "open",
-    "type": "improved_after_intervention",
     "months": [
       "Sep",
       "Oct",
       "Nov",
       "Dec"
     ],
+    "type": "improved_after_intervention",
+    "id": 85,
     "rule": "Yoga days improved after 'yoga buddy' in Oct: 7 1 → 10 16 (+30 pts, 2-month average)",
     "dismiss_reason": null,
     "student": {
@@ -854,79 +1130,19 @@
     "student_open_flags": 4
   },
   {
-    "student_id": "S057",
-    "id": 296,
-    "dimension": "yoga_days",
-    "values": [
-      2.0,
-      3.0,
-      0.0,
-      2.0
-    ],
-    "status": "open",
-    "type": "missing_participation",
-    "months": [
-      "Sep",
-      "Oct",
-      "Nov",
-      "Dec"
-    ],
-    "rule": "Yoga days below 4 in Sep, Oct, Nov, Dec",
-    "dismiss_reason": null,
-    "student": {
-      "id": "S057",
-      "alias": "Komal P. (DUMMY)",
-      "hostel": "H3",
-      "gender": "F",
-      "year": "FY",
-      "course": "B.A"
-    },
-    "student_open_flags": 4
-  },
-  {
-    "student_id": "S057",
-    "id": 297,
-    "dimension": "earn_learn_hrs",
-    "values": [
-      0,
-      0,
-      0,
-      0
-    ],
-    "status": "open",
-    "type": "missing_participation",
-    "months": [
-      "Sep",
-      "Oct",
-      "Nov",
-      "Dec"
-    ],
-    "rule": "No Earn & Learn hours in Sep, Oct, Nov, Dec",
-    "dismiss_reason": null,
-    "student": {
-      "id": "S057",
-      "alias": "Komal P. (DUMMY)",
-      "hostel": "H3",
-      "gender": "F",
-      "year": "FY",
-      "course": "B.A"
-    },
-    "student_open_flags": 4
-  },
-  {
     "student_id": "S002",
-    "id": 227,
     "dimension": "yoga_days",
     "values": [
       20.0,
       13.0
     ],
     "status": "open",
-    "type": "sudden_change",
     "months": [
       "Jul",
       "Aug"
     ],
+    "type": "sudden_change",
+    "id": 83,
     "rule": "Yoga days dropped 20 → 13 in Aug (23 pts, above this student's usual variation of 18 pts)",
     "dismiss_reason": null,
     "student": {
@@ -940,69 +1156,17 @@
     "student_open_flags": 4
   },
   {
-    "student_id": "S057",
-    "id": 294,
-    "dimension": "yoga_days",
-    "values": [
-      19.0,
-      2.0
-    ],
-    "status": "open",
-    "type": "sudden_change",
-    "months": [
-      "Aug",
-      "Sep"
-    ],
-    "rule": "Yoga days dropped 19 → 2 in Sep (57 pts, above this student's usual variation of 18 pts)",
-    "dismiss_reason": null,
-    "student": {
-      "id": "S057",
-      "alias": "Komal P. (DUMMY)",
-      "hostel": "H3",
-      "gender": "F",
-      "year": "FY",
-      "course": "B.A"
-    },
-    "student_open_flags": 4
-  },
-  {
-    "student_id": "S057",
-    "id": 295,
-    "dimension": "earn_learn_hrs",
-    "values": [
-      17.0,
-      0.0
-    ],
-    "status": "open",
-    "type": "sudden_change",
-    "months": [
-      "Aug",
-      "Sep"
-    ],
-    "rule": "Earn & Learn hours dropped 17 → 0 in Sep (42 pts, above this student's usual variation of 18 pts)",
-    "dismiss_reason": null,
-    "student": {
-      "id": "S057",
-      "alias": "Komal P. (DUMMY)",
-      "hostel": "H3",
-      "gender": "F",
-      "year": "FY",
-      "course": "B.A"
-    },
-    "student_open_flags": 4
-  },
-  {
     "student_id": "S002",
-    "id": 228,
     "dimension": "yoga_days",
     "values": [
       1.0
     ],
     "status": "open",
-    "type": "missing_participation",
     "months": [
       "Oct"
     ],
+    "type": "missing_participation",
+    "id": 84,
     "rule": "Yoga days below 4 in Oct",
     "dismiss_reason": null,
     "student": {
@@ -1017,7 +1181,6 @@
   },
   {
     "student_id": "S003",
-    "id": 230,
     "dimension": "yoga_days",
     "values": [
       23.0,
@@ -1026,13 +1189,14 @@
       6.0
     ],
     "status": "open",
-    "type": "repeated_decline",
     "months": [
       "Jul",
       "Aug",
       "Sep",
       "Oct"
     ],
+    "type": "repeated_decline",
+    "id": 86,
     "rule": "Yoga days fell 3 months in a row: 23 → 17 → 11 → 6 (Jul–Oct); each drop ≥ 3 pts, total ≥ 15 pts",
     "dismiss_reason": null,
     "student": {
@@ -1047,7 +1211,6 @@
   },
   {
     "student_id": "S003",
-    "id": 232,
     "dimension": "yoga_days",
     "values": [
       11.0,
@@ -1056,13 +1219,14 @@
       19.0
     ],
     "status": "open",
-    "type": "improved_after_intervention",
     "months": [
       "Sep",
       "Oct",
       "Nov",
       "Dec"
     ],
+    "type": "improved_after_intervention",
+    "id": 88,
     "rule": "Yoga days improved after 'yoga buddy' in Oct: 11 6 → 15 19 (+28 pts, 2-month average)",
     "dismiss_reason": null,
     "student": {
@@ -1077,7 +1241,6 @@
   },
   {
     "student_id": "S012",
-    "id": 298,
     "dimension": "yoga_days",
     "values": [
       22.0,
@@ -1086,13 +1249,14 @@
       4.0
     ],
     "status": "open",
-    "type": "repeated_decline",
     "months": [
       "Jul",
       "Aug",
       "Sep",
       "Oct"
     ],
+    "type": "repeated_decline",
+    "id": 160,
     "rule": "Yoga days fell 3 months in a row: 22 → 20 → 9 → 4 (Jul–Oct); each drop ≥ 3 pts, total ≥ 15 pts",
     "dismiss_reason": null,
     "student": {
@@ -1107,7 +1271,6 @@
   },
   {
     "student_id": "S012",
-    "id": 300,
     "dimension": "yoga_days",
     "values": [
       9.0,
@@ -1116,13 +1279,14 @@
       19.0
     ],
     "status": "open",
-    "type": "improved_after_intervention",
     "months": [
       "Sep",
       "Oct",
       "Nov",
       "Dec"
     ],
+    "type": "improved_after_intervention",
+    "id": 162,
     "rule": "Yoga days improved after 'yoga buddy' in Oct: 9 4 → 12 19 (+30 pts, 2-month average)",
     "dismiss_reason": null,
     "student": {
@@ -1137,18 +1301,18 @@
   },
   {
     "student_id": "S003",
-    "id": 231,
     "dimension": "yoga_days",
     "values": [
       23.0,
       17.0
     ],
     "status": "open",
-    "type": "sudden_change",
     "months": [
       "Jul",
       "Aug"
     ],
+    "type": "sudden_change",
+    "id": 87,
     "rule": "Yoga days dropped 23 → 17 in Aug (20 pts, above this student's usual variation of 18 pts)",
     "dismiss_reason": null,
     "student": {
@@ -1163,18 +1327,18 @@
   },
   {
     "student_id": "S012",
-    "id": 299,
     "dimension": "yoga_days",
     "values": [
       20.0,
       9.0
     ],
     "status": "open",
-    "type": "sudden_change",
     "months": [
       "Aug",
       "Sep"
     ],
+    "type": "sudden_change",
+    "id": 161,
     "rule": "Yoga days dropped 20 → 9 in Sep (37 pts, above this student's usual variation of 18 pts)",
     "dismiss_reason": null,
     "student": {
@@ -1189,7 +1353,6 @@
   },
   {
     "student_id": "S006",
-    "id": 233,
     "dimension": "yoga_days",
     "values": [
       16.0,
@@ -1198,13 +1361,14 @@
       5.0
     ],
     "status": "open",
-    "type": "repeated_decline",
     "months": [
       "Jul",
       "Aug",
       "Sep",
       "Oct"
     ],
+    "type": "repeated_decline",
+    "id": 89,
     "rule": "Yoga days fell 3 months in a row: 16 → 13 → 9 → 5 (Jul–Oct); each drop ≥ 3 pts, total ≥ 15 pts",
     "dismiss_reason": null,
     "student": {
@@ -1219,7 +1383,6 @@
   },
   {
     "student_id": "S006",
-    "id": 234,
     "dimension": "yoga_days",
     "values": [
       9.0,
@@ -1228,13 +1391,14 @@
       14.0
     ],
     "status": "open",
-    "type": "improved_after_intervention",
     "months": [
       "Sep",
       "Oct",
       "Nov",
       "Dec"
     ],
+    "type": "improved_after_intervention",
+    "id": 90,
     "rule": "Yoga days improved after 'mentor call' in Oct: 9 5 → 12 14 (+20 pts, 2-month average)",
     "dismiss_reason": null,
     "student": {
@@ -1249,7 +1413,6 @@
   },
   {
     "student_id": "S010",
-    "id": 243,
     "dimension": "yoga_days",
     "values": [
       29.0,
@@ -1258,13 +1421,14 @@
       18.0
     ],
     "status": "open",
-    "type": "repeated_decline",
     "months": [
       "Jul",
       "Aug",
       "Sep",
       "Oct"
     ],
+    "type": "repeated_decline",
+    "id": 100,
     "rule": "Yoga days fell 3 months in a row: 29 → 25 → 21 → 18 (Jul–Oct); each drop ≥ 3 pts, total ≥ 15 pts",
     "dismiss_reason": null,
     "student": {
@@ -1279,7 +1443,6 @@
   },
   {
     "student_id": "S010",
-    "id": 244,
     "dimension": "yoga_days",
     "values": [
       21.0,
@@ -1288,13 +1451,14 @@
       25.0
     ],
     "status": "open",
-    "type": "improved_after_intervention",
     "months": [
       "Sep",
       "Oct",
       "Nov",
       "Dec"
     ],
+    "type": "improved_after_intervention",
+    "id": 101,
     "rule": "Yoga days improved after 'mentor call' in Oct: 21 18 → 23 25 (+15 pts, 2-month average)",
     "dismiss_reason": null,
     "student": {
@@ -1309,7 +1473,6 @@
   },
   {
     "student_id": "S011",
-    "id": 245,
     "dimension": "yoga_days",
     "values": [
       22.0,
@@ -1318,13 +1481,14 @@
       10.0
     ],
     "status": "open",
-    "type": "repeated_decline",
     "months": [
       "Jul",
       "Aug",
       "Sep",
       "Oct"
     ],
+    "type": "repeated_decline",
+    "id": 102,
     "rule": "Yoga days fell 3 months in a row: 22 → 18 → 14 → 10 (Jul–Oct); each drop ≥ 3 pts, total ≥ 15 pts",
     "dismiss_reason": null,
     "student": {
@@ -1339,7 +1503,6 @@
   },
   {
     "student_id": "S011",
-    "id": 246,
     "dimension": "yoga_days",
     "values": [
       14.0,
@@ -1348,13 +1511,14 @@
       19.0
     ],
     "status": "open",
-    "type": "improved_after_intervention",
     "months": [
       "Sep",
       "Oct",
       "Nov",
       "Dec"
     ],
+    "type": "improved_after_intervention",
+    "id": 103,
     "rule": "Yoga days improved after 'mentor call' in Oct: 14 10 → 15 19 (+17 pts, 2-month average)",
     "dismiss_reason": null,
     "student": {
@@ -1369,7 +1533,6 @@
   },
   {
     "student_id": "S038",
-    "id": 269,
     "dimension": "yoga_days",
     "values": [
       21.0,
@@ -1378,13 +1541,14 @@
       9.0
     ],
     "status": "open",
-    "type": "repeated_decline",
     "months": [
       "Jul",
       "Aug",
       "Sep",
       "Oct"
     ],
+    "type": "repeated_decline",
+    "id": 128,
     "rule": "Yoga days fell 3 months in a row: 21 → 17 → 13 → 9 (Jul–Oct); each drop ≥ 3 pts, total ≥ 15 pts",
     "dismiss_reason": null,
     "student": {
@@ -1399,7 +1563,6 @@
   },
   {
     "student_id": "S038",
-    "id": 270,
     "dimension": "yoga_days",
     "values": [
       13.0,
@@ -1408,13 +1571,14 @@
       17.0
     ],
     "status": "open",
-    "type": "improved_after_intervention",
     "months": [
       "Sep",
       "Oct",
       "Nov",
       "Dec"
     ],
+    "type": "improved_after_intervention",
+    "id": 129,
     "rule": "Yoga days improved after 'yoga buddy' in Oct: 13 9 → 15 17 (+17 pts, 2-month average)",
     "dismiss_reason": null,
     "student": {
@@ -1429,7 +1593,6 @@
   },
   {
     "student_id": "S053",
-    "id": 289,
     "dimension": "yoga_days",
     "values": [
       24.0,
@@ -1438,13 +1601,14 @@
       14.0
     ],
     "status": "open",
-    "type": "repeated_decline",
     "months": [
       "Jul",
       "Aug",
       "Sep",
       "Oct"
     ],
+    "type": "repeated_decline",
+    "id": 150,
     "rule": "Yoga days fell 3 months in a row: 24 → 20 → 16 → 14 (Jul–Oct); each drop ≥ 3 pts, total ≥ 15 pts",
     "dismiss_reason": null,
     "student": {
@@ -1459,7 +1623,6 @@
   },
   {
     "student_id": "S053",
-    "id": 290,
     "dimension": "yoga_days",
     "values": [
       16.0,
@@ -1468,13 +1631,14 @@
       22.0
     ],
     "status": "open",
-    "type": "improved_after_intervention",
     "months": [
       "Sep",
       "Oct",
       "Nov",
       "Dec"
     ],
+    "type": "improved_after_intervention",
+    "id": 151,
     "rule": "Yoga days improved after 'mentor call' in Oct: 16 14 → 19 22 (+18 pts, 2-month average)",
     "dismiss_reason": null,
     "student": {
@@ -1489,7 +1653,6 @@
   },
   {
     "student_id": "S009",
-    "id": 241,
     "dimension": "earn_learn_hrs",
     "values": [
       29.0,
@@ -1497,12 +1660,13 @@
       17.0
     ],
     "status": "open",
-    "type": "repeated_decline",
     "months": [
       "Aug",
       "Sep",
       "Oct"
     ],
+    "type": "repeated_decline",
+    "id": 98,
     "rule": "Earn & Learn hours fell 2 months in a row: 29 → 19 → 17 (Aug–Oct); each drop ≥ 3 pts, total ≥ 15 pts",
     "dismiss_reason": null,
     "student": {
@@ -1517,7 +1681,6 @@
   },
   {
     "student_id": "S014",
-    "id": 247,
     "dimension": "class_attendance_pct",
     "values": [
       97.0,
@@ -1525,12 +1688,13 @@
       65.0
     ],
     "status": "open",
-    "type": "repeated_decline",
     "months": [
       "Sep",
       "Oct",
       "Nov"
     ],
+    "type": "repeated_decline",
+    "id": 104,
     "rule": "Class attendance % fell 2 months in a row: 97 → 69 → 65 (Sep–Nov); each drop ≥ 3 pts, total ≥ 15 pts",
     "dismiss_reason": null,
     "student": {
@@ -1545,7 +1709,6 @@
   },
   {
     "student_id": "S025",
-    "id": 260,
     "dimension": "earn_learn_hrs",
     "values": [
       17.0,
@@ -1553,12 +1716,13 @@
       5.0
     ],
     "status": "open",
-    "type": "repeated_decline",
     "months": [
       "Sep",
       "Oct",
       "Nov"
     ],
+    "type": "repeated_decline",
+    "id": 118,
     "rule": "Earn & Learn hours fell 2 months in a row: 17 → 7 → 5 (Sep–Nov); each drop ≥ 3 pts, total ≥ 15 pts",
     "dismiss_reason": null,
     "student": {
@@ -1573,7 +1737,6 @@
   },
   {
     "student_id": "S048",
-    "id": 281,
     "dimension": "yoga_days",
     "values": [
       21.0,
@@ -1581,12 +1744,13 @@
       11.0
     ],
     "status": "open",
-    "type": "repeated_decline",
     "months": [
       "Aug",
       "Sep",
       "Oct"
     ],
+    "type": "repeated_decline",
+    "id": 141,
     "rule": "Yoga days fell 2 months in a row: 21 → 20 → 11 (Aug–Oct); each drop ≥ 3 pts, total ≥ 15 pts",
     "dismiss_reason": null,
     "student": {
@@ -1601,18 +1765,18 @@
   },
   {
     "student_id": "S009",
-    "id": 242,
     "dimension": "earn_learn_hrs",
     "values": [
       29.0,
       19.0
     ],
     "status": "open",
-    "type": "sudden_change",
     "months": [
       "Aug",
       "Sep"
     ],
+    "type": "sudden_change",
+    "id": 99,
     "rule": "Earn & Learn hours dropped 29 → 19 in Sep (25 pts, above this student's usual variation of 18 pts)",
     "dismiss_reason": null,
     "student": {
@@ -1627,18 +1791,18 @@
   },
   {
     "student_id": "S014",
-    "id": 248,
     "dimension": "class_attendance_pct",
     "values": [
       97.0,
       69.0
     ],
     "status": "open",
-    "type": "sudden_change",
     "months": [
       "Sep",
       "Oct"
     ],
+    "type": "sudden_change",
+    "id": 105,
     "rule": "Class attendance % dropped 97 → 69 in Oct (28 pts, above this student's usual variation of 18 pts)",
     "dismiss_reason": null,
     "student": {
@@ -1653,18 +1817,18 @@
   },
   {
     "student_id": "S025",
-    "id": 261,
     "dimension": "earn_learn_hrs",
     "values": [
       17.0,
       7.0
     ],
     "status": "open",
-    "type": "sudden_change",
     "months": [
       "Sep",
       "Oct"
     ],
+    "type": "sudden_change",
+    "id": 119,
     "rule": "Earn & Learn hours dropped 17 → 7 in Oct (25 pts, above this student's usual variation of 18 pts)",
     "dismiss_reason": null,
     "student": {
@@ -1679,18 +1843,18 @@
   },
   {
     "student_id": "S048",
-    "id": 282,
     "dimension": "yoga_days",
     "values": [
       20.0,
       11.0
     ],
     "status": "open",
-    "type": "sudden_change",
     "months": [
       "Sep",
       "Oct"
     ],
+    "type": "sudden_change",
+    "id": 142,
     "rule": "Yoga days dropped 20 → 11 in Oct (30 pts, above this student's usual variation of 18 pts)",
     "dismiss_reason": null,
     "student": {
@@ -1705,18 +1869,18 @@
   },
   {
     "student_id": "S054",
-    "id": 291,
     "dimension": "yoga_days",
     "values": [
       21.0,
       15.0
     ],
     "status": "open",
-    "type": "sudden_change",
     "months": [
       "Oct",
       "Nov"
     ],
+    "type": "sudden_change",
+    "id": 152,
     "rule": "Yoga days dropped 21 → 15 in Nov (20 pts, above this student's usual variation of 18 pts)",
     "dismiss_reason": null,
     "student": {
@@ -1731,18 +1895,18 @@
   },
   {
     "student_id": "S054",
-    "id": 292,
     "dimension": "volunteering_count",
     "values": [
       2.0,
       0.0
     ],
     "status": "open",
-    "type": "sudden_change",
     "months": [
       "Sep",
       "Oct"
     ],
+    "type": "sudden_change",
+    "id": 153,
     "rule": "Volunteering dropped 2 → 0 in Oct (25 pts, above this student's usual variation of 18 pts)",
     "dismiss_reason": null,
     "student": {
@@ -1757,7 +1921,6 @@
   },
   {
     "student_id": "S020",
-    "id": 257,
     "dimension": "class_attendance_pct",
     "values": [
       96.0,
@@ -1768,7 +1931,6 @@
       69.0
     ],
     "status": "open",
-    "type": "repeated_decline",
     "months": [
       "Jul",
       "Aug",
@@ -1777,6 +1939,8 @@
       "Nov",
       "Dec"
     ],
+    "type": "repeated_decline",
+    "id": 115,
     "rule": "Class attendance % fell 5 months in a row: 96 → 93 → 90 → 79 → 72 → 69 (Jul–Dec); each drop ≥ 3 pts, total ≥ 15 pts",
     "dismiss_reason": null,
     "student": {
@@ -1791,7 +1955,6 @@
   },
   {
     "student_id": "S021",
-    "id": 258,
     "dimension": "yoga_days",
     "values": [
       21.0,
@@ -1802,7 +1965,6 @@
       12.0
     ],
     "status": "open",
-    "type": "repeated_decline",
     "months": [
       "Jul",
       "Aug",
@@ -1811,6 +1973,8 @@
       "Nov",
       "Dec"
     ],
+    "type": "repeated_decline",
+    "id": 116,
     "rule": "Yoga days fell 5 months in a row: 21 → 19 → 17 → 16 → 14 → 12 (Jul–Dec); each drop ≥ 3 pts, total ≥ 15 pts",
     "dismiss_reason": null,
     "student": {
@@ -1825,7 +1989,6 @@
   },
   {
     "student_id": "S046",
-    "id": 274,
     "dimension": "yoga_days",
     "values": [
       19.0,
@@ -1836,7 +1999,6 @@
       9.0
     ],
     "status": "open",
-    "type": "repeated_decline",
     "months": [
       "Jul",
       "Aug",
@@ -1845,6 +2007,8 @@
       "Nov",
       "Dec"
     ],
+    "type": "repeated_decline",
+    "id": 133,
     "rule": "Yoga days fell 5 months in a row: 19 → 18 → 16 → 13 → 12 → 9 (Jul–Dec); each drop ≥ 3 pts, total ≥ 15 pts",
     "dismiss_reason": null,
     "student": {
@@ -1859,7 +2023,6 @@
   },
   {
     "student_id": "S019",
-    "id": 256,
     "dimension": "yoga_days",
     "values": [
       22.0,
@@ -1869,7 +2032,6 @@
       13.0
     ],
     "status": "open",
-    "type": "repeated_decline",
     "months": [
       "Aug",
       "Sep",
@@ -1877,6 +2039,8 @@
       "Nov",
       "Dec"
     ],
+    "type": "repeated_decline",
+    "id": 114,
     "rule": "Yoga days fell 4 months in a row: 22 → 20 → 18 → 15 → 13 (Aug–Dec); each drop ≥ 3 pts, total ≥ 15 pts",
     "dismiss_reason": null,
     "student": {
@@ -1891,7 +2055,6 @@
   },
   {
     "student_id": "S023",
-    "id": 259,
     "dimension": "yoga_days",
     "values": [
       18.0,
@@ -1901,7 +2064,6 @@
       10.0
     ],
     "status": "open",
-    "type": "repeated_decline",
     "months": [
       "Aug",
       "Sep",
@@ -1909,6 +2071,8 @@
       "Nov",
       "Dec"
     ],
+    "type": "repeated_decline",
+    "id": 117,
     "rule": "Yoga days fell 4 months in a row: 18 → 16 → 15 → 13 → 10 (Aug–Dec); each drop ≥ 3 pts, total ≥ 15 pts",
     "dismiss_reason": null,
     "student": {
@@ -1923,7 +2087,6 @@
   },
   {
     "student_id": "S026",
-    "id": 262,
     "dimension": "academics_pct",
     "values": [
       52.0,
@@ -1933,7 +2096,6 @@
       25.0
     ],
     "status": "open",
-    "type": "repeated_decline",
     "months": [
       "Aug",
       "Sep",
@@ -1941,6 +2103,8 @@
       "Nov",
       "Dec"
     ],
+    "type": "repeated_decline",
+    "id": 120,
     "rule": "Academics % fell 4 months in a row: 52 → 43 → 36 → 29 → 25 (Aug–Dec); each drop ≥ 3 pts, total ≥ 15 pts",
     "dismiss_reason": null,
     "student": {
@@ -1955,7 +2119,6 @@
   },
   {
     "student_id": "S040",
-    "id": 272,
     "dimension": "class_attendance_pct",
     "values": [
       90.0,
@@ -1965,7 +2128,6 @@
       60.0
     ],
     "status": "open",
-    "type": "repeated_decline",
     "months": [
       "Aug",
       "Sep",
@@ -1973,6 +2135,8 @@
       "Nov",
       "Dec"
     ],
+    "type": "repeated_decline",
+    "id": 131,
     "rule": "Class attendance % fell 4 months in a row: 90 → 83 → 75 → 69 → 60 (Aug–Dec); each drop ≥ 3 pts, total ≥ 15 pts",
     "dismiss_reason": null,
     "student": {
@@ -1987,7 +2151,6 @@
   },
   {
     "student_id": "S041",
-    "id": 273,
     "dimension": "earn_learn_hrs",
     "values": [
       23.0,
@@ -1995,12 +2158,13 @@
       16.0
     ],
     "status": "open",
-    "type": "repeated_decline",
     "months": [
       "Aug",
       "Sep",
       "Oct"
     ],
+    "type": "repeated_decline",
+    "id": 132,
     "rule": "Earn & Learn hours fell 2 months in a row: 23 → 19 → 16 (Aug–Oct); each drop ≥ 3 pts, total ≥ 15 pts",
     "dismiss_reason": null,
     "student": {
@@ -2015,7 +2179,6 @@
   },
   {
     "student_id": "S056",
-    "id": 293,
     "dimension": "duty_completion_pct",
     "values": [
       98.0,
@@ -2023,12 +2186,13 @@
       83.0
     ],
     "status": "open",
-    "type": "repeated_decline",
     "months": [
       "Aug",
       "Sep",
       "Oct"
     ],
+    "type": "repeated_decline",
+    "id": 154,
     "rule": "Hostel duty % fell 2 months in a row: 98 → 88 → 83 (Aug–Oct); each drop ≥ 3 pts, total ≥ 15 pts",
     "dismiss_reason": null,
     "student": {
@@ -2043,18 +2207,18 @@
   },
   {
     "student_id": "S018",
-    "id": 255,
     "dimension": "volunteering_count",
     "values": [
       0.0,
       0.0
     ],
     "status": "open",
-    "type": "missing_participation",
     "months": [
       "Oct",
       "Nov"
     ],
+    "type": "missing_participation",
+    "id": 113,
     "rule": "No volunteering for 2 months in a row (Oct, Nov)",
     "dismiss_reason": null,
     "student": {
@@ -2069,18 +2233,18 @@
   },
   {
     "student_id": "S039",
-    "id": 271,
     "dimension": "earn_learn_hrs",
     "values": [
       23.0,
       13.0
     ],
     "status": "open",
-    "type": "sudden_change",
     "months": [
       "Sep",
       "Oct"
     ],
+    "type": "sudden_change",
+    "id": 130,
     "rule": "Earn & Learn hours dropped 23 → 13 in Oct (25 pts, above this student's usual variation of 18 pts)",
     "dismiss_reason": null,
     "student": {
@@ -2095,18 +2259,18 @@
   },
   {
     "student_id": "S052",
-    "id": 288,
     "dimension": "earn_learn_hrs",
     "values": [
       16.0,
       6.0
     ],
     "status": "open",
-    "type": "sudden_change",
     "months": [
       "Sep",
       "Oct"
     ],
+    "type": "sudden_change",
+    "id": 149,
     "rule": "Earn & Learn hours dropped 16 → 6 in Oct (25 pts, above this student's usual variation of 18 pts)",
     "dismiss_reason": null,
     "student": {

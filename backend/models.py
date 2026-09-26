@@ -7,6 +7,10 @@ DIMENSIONS = [
     "academics_pct", "class_attendance_pct", "yoga_days",
     "earn_learn_hrs", "volunteering_count", "duty_completion_pct",
 ]
+# Conduct is recorded monthly but kept OUT of DIMENSIONS: it's a count of incidents, not a level to trend or match.
+CONDUCT = "conduct_incidents"
+CYCLE = "Jul–Dec"                                  # the six-month review cycle ending in the re-interview
+DECISIONS = ["continue", "continue_with_conditions", "not_continue"]
 
 
 class Student(SQLModel, table=True):
@@ -32,6 +36,8 @@ class Avlokan(SQLModel, table=True):
     volunteering_count: Optional[float] = None
     duty_completion_pct: Optional[float] = None
     remark: Optional[str] = None
+    conduct_incidents: Optional[int] = 0       # recorded conduct/behaviour issues this month
+    conduct_note: Optional[str] = None         # what happened (factual, as recorded by the warden)
     source: str = "seed"                       # seed | form | csv | register_lens
 
 
@@ -74,3 +80,18 @@ class Flag(SQLModel, table=True):
     rule: str
     status: str = "open"                       # open | dismissed
     dismiss_reason: Optional[str] = None
+
+
+class MentorDecision(SQLModel, table=True):
+    """The mentor's six-month continuation decision. Always made and written by a person; the system only records
+    it next to the advisory suggestion that was shown at the time."""
+    id: Optional[int] = Field(default=None, primary_key=True)
+    student_id: str = Field(index=True, foreign_key="student.id")
+    cycle: str = CYCLE
+    decision: str                              # continue | continue_with_conditions | not_continue
+    conditions: str = ""                       # required for continue_with_conditions
+    report: str                                # the mentor's written report / reasoning (required)
+    decided_by: str = ""
+    decided_at: str = ""                       # ISO timestamp
+    suggestion_shown: str = ""                 # the advisory suggestion at decision time (audit trail)
+    differs_from_suggestion: bool = False

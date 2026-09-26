@@ -69,7 +69,7 @@
     "gender": "M",
     "year": "TY",
     "course": "Diploma",
-    "open_flags": 6
+    "open_flags": 7
   },
   {
     "id": "S009",
@@ -150,7 +150,7 @@
     "gender": "M",
     "year": "FY",
     "course": "B.Com",
-    "open_flags": 6
+    "open_flags": 7
   },
   {
     "id": "S018",
@@ -330,7 +330,7 @@
     "gender": "F",
     "year": "TY",
     "course": "B.Sc",
-    "open_flags": 6
+    "open_flags": 7
   },
   {
     "id": "S038",
@@ -420,7 +420,7 @@
     "gender": "M",
     "year": "SY",
     "course": "B.Com",
-    "open_flags": 6
+    "open_flags": 7
   },
   {
     "id": "S048",
@@ -456,7 +456,7 @@
     "gender": "F",
     "year": "FY",
     "course": "Diploma",
-    "open_flags": 5
+    "open_flags": 6
   },
   {
     "id": "S052",
@@ -510,7 +510,7 @@
     "gender": "F",
     "year": "FY",
     "course": "B.A",
-    "open_flags": 4
+    "open_flags": 5
   },
   {
     "id": "S058",

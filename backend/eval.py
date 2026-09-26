@@ -19,7 +19,7 @@ from models import Student
 EXPECTED = {
     "gradual_decline": {"repeated_decline"},
     "sudden_drop": {"sudden_change"},
-    "disengaged": {"missing_participation"},
+    "disengaged": {"missing_participation", "conduct_concern"},
     "recovered": {"repeated_decline", "improved_after_intervention"},   # they did decline, then improved
     "steady": set(),
     "noisy_normal": set(),
@@ -32,7 +32,7 @@ ALLOWED = {
     "sudden_drop": {"repeated_decline"},
     "recovered": {"sudden_change", "missing_participation"},   # a steep fall can take yoga below 4 days
 }
-TYPES = ["repeated_decline", "sudden_change", "missing_participation", "improved_after_intervention"]
+TYPES = ["repeated_decline", "sudden_change", "missing_participation", "conduct_concern", "improved_after_intervention"]
 REPORT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "eval_report.json")
 
 
