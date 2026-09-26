@@ -2,11 +2,11 @@
 flags:
   repeated_decline:
     min_consecutive_drops: 2
-    min_drop_pts: 3
-    slope_3m_pts_per_month: -4
+    min_drop_pts: 3            # each monthly drop in the run must be at least this
+    min_total_drop_pts: 15     # and the whole run must fall at least this much (filters month-to-month noise)
   sudden_change:
     sigma_multiplier: 2
-    min_abs_change_pts: 15
+    min_abs_change_pts: 18
   missing_participation:
     yoga_days_below: 4
     earn_learn_hrs_zero: true

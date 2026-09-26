@@ -10,10 +10,12 @@ engine = create_engine(f"sqlite:///{DB_PATH}", connect_args={"check_same_thread"
 def init_db():
     import models  # noqa: F401  (registers tables)
     SQLModel.metadata.create_all(engine)
+    import flags
     with Session(engine) as s:
         if s.exec(select(models.Student)).first() is None:
             import seed
             seed.seed(s)
+        flags.recompute_all(s)          # flags always reflect the current data (dismissals are preserved)
 
 
 def get_session():

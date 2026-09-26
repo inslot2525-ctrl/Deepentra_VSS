@@ -48,9 +48,12 @@ RECOVERY_P = {"yoga_buddy": 0.8, "mentor_call": 0.6, "study_group": 0.5, "parent
 
 HERO = {
     "student": dict(id="S012", alias="Rahul P. (DUMMY)", hostel="H2", gender="M", year="FY", course="B.Sc"),
-    "series": {"academics_pct": [72, 70, 68, 58, 61, 66], "class_attendance_pct": [92, 90, 86, 74, 80, 88],
-               "yoga_days": [22, 20, 9, 4, 12, 19], "earn_learn_hrs": [24, 22, 20, 12, 18, 22],
-               "volunteering_count": [3, 3, 2, 0, 1, 2], "duty_completion_pct": [95, 95, 90, 70, 85, 92]},
+    "series": {"academics_pct": [72, 70, 68, 62, 64, 68],
+               "class_attendance_pct": [92, 91, 89, 84, 86, 90],
+               "yoga_days": [22, 20, 9, 4, 12, 19],
+               "earn_learn_hrs": [24, 23, 22, 18, 21, 23],
+               "volunteering_count": [3, 3, 3, 2, 3, 3],
+               "duty_completion_pct": [95, 94, 93, 88, 92, 94]},
 }
 
 HARD_THINGS = [

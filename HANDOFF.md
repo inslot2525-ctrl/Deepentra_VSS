@@ -2,7 +2,19 @@
 
 Update this at every phase gate: what's done, what's in progress, what's next, and how to run it.
 
-## Status: P1 backend (Aditya) done
+## Status: P2 backend (Aditya) done
+
+### Aditya P2 (done)
+- `flags.py`: 4 deterministic rules (thresholds in `config.yaml`). Each flag stores raw months + values and a plain-language `rule` sentence, which is the evidence card text. Flags are recomputed at startup; dismissals survive recomputation.
+- `GET /flags?status=open&type=`: the queue, ordered by the student's open-flag count then persistence (no score). Each item includes `student` info and `student_open_flags`.
+- `POST /flags/{id}/dismiss` body `{"reason": "..."}`: a reason is required.
+- `POST /flags/recompute?student_id=`: re-runs flags. **Om:** call `flags.recompute_student(session, sid)` for each saved student at the end of `/capture/confirm`, so new register data produces flags straight away.
+- `POST /interventions` body `{student_id, month, type, note, by}`, with type one of yoga_buddy / mentor_call / study_group / parent_call / other. Re-runs that student's flags.
+- `/students/{id}/journey` now includes real flags.
+- `eval.py`: precision/recall vs the planted patterns, written to `data/eval_report.json`. On the seed-42 data: repeated_decline P 0.94 / R 1.0 · sudden_change P 0.86 / R 1.0 · missing_participation P 1.0 / R 1.0 · improved_after_intervention P 1.0 / R 0.875 · 1 of 32 calm students flagged. Across 3 other random datasets, precision is 0.75–1.0 and recall 0.75–1.0; **quote this range, not only the best case.**
+- **Hero S012 softened** so the demo story is clean: exactly 3 yoga flags (repeated decline Jul–Oct, sudden drop Aug→Sep, improved after yoga buddy). Academics dips 68→62 in Oct (visible, not flagged). **Ayush:** `frontend/src/mocks/journey_S012.json` was regenerated from the real API, with the same structure and new values and flag ids.
+
+## Earlier: P1 backend (Aditya) done
 
 ### Aditya P1 (done)
 - `seed.py`: 60 current + 120 previous students, 1,319 rows. Hero S012 matches `frontend/src/mocks/journey_S012.json` exactly (verified). 21 Oct self-checks (6 seeded gaps). S015 and S024 have a missing Nov record. The API auto-seeds when the DB is empty; `python seed.py` recreates it.
@@ -55,7 +67,7 @@ Every row has all 6 dimensions in `cells`. Show `reasons` on hover. A null value
 - `frontend/src/mocks/journey_S012.json`: hero student mock matching the Journey contract
 
 ### Next (P1 Foundation, 10:00–11:00)
-- **Aditya:** ✅ done. Next is P2: `flags.py` + `/flags` + dismiss, with flags included in `/journey`.
+- **Aditya:** ✅ P1 and P2 done. Next is P3: `similarity.py` (look-alikes) + `/students/{id}/lookalikes`.
 - **Om:** code done (see above). Remaining: add the key to `.env`, then run `python -m ai.check_gemini` and a real photo through `/capture/register`. Next is P3: Review Pack + `factcheck.py`.
 - **Ayush:** create the Vite React TS app in `frontend/` (see frontend/README.md), routing, and render the Student Journey from the mock
 

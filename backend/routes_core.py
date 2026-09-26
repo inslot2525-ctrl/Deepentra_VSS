@@ -2,6 +2,7 @@
 from fastapi import APIRouter, Depends, HTTPException
 from sqlmodel import Session, select
 
+import flags as flag_engine
 from db import get_session
 from models import DIMENSIONS, MONTHS, Avlokan, Flag, Intervention, Note, SelfCheck, Student
 
@@ -66,18 +67,70 @@ def journey(student_id: str, session: Session = Depends(get_session)):
 
 
 @router.get("/flags")
-def list_flags(status: str = "open", type: str = ""):
-    _todo("list_flags")
+def list_flags(status: str = "open", type: str = "", session: Session = Depends(get_session)):
+    """Flag queue. Ordered by the student's number of open flags, then persistence (months covered): shown openly,
+    never as a score. Each item carries the evidence (months, values, rule) and the student's basic info."""
+    q = select(Flag)
+    if status:
+        q = q.where(Flag.status == status)
+    if type:
+        q = q.where(Flag.type == type)
+    items = session.exec(q).all()
+    students = {s.id: s for s in session.exec(select(Student).where(Student.cohort == "current")).all()}
+    open_count = {}
+    for f in session.exec(select(Flag).where(Flag.status == "open")).all():
+        open_count[f.student_id] = open_count.get(f.student_id, 0) + 1
+    items = [f for f in items if f.student_id in students]
+    items.sort(key=lambda f: (-open_count.get(f.student_id, 0), -len(f.months), f.student_id))
+    return [{**f.model_dump(), "student": _student_dict(students[f.student_id]),
+             "student_open_flags": open_count.get(f.student_id, 0)} for f in items]
 
 
 @router.post("/flags/{flag_id}/dismiss")
-def dismiss_flag(flag_id: int, reason: str):
-    _todo("dismiss_flag")
+def dismiss_flag(flag_id: int, payload: dict, session: Session = Depends(get_session)):
+    """Body: {"reason": "..."}. A reason is required, so the mentor's judgement is recorded, not just hidden."""
+    reason = (payload.get("reason") or "").strip()
+    if not reason:
+        raise HTTPException(status_code=422, detail="A dismiss reason is required")
+    f = session.get(Flag, flag_id)
+    if f is None:
+        raise HTTPException(status_code=404, detail=f"Flag {flag_id} not found")
+    f.status, f.dismiss_reason = "dismissed", reason
+    session.add(f)
+    session.commit()
+    session.refresh(f)
+    return f
+
+
+@router.post("/flags/recompute")
+def recompute_flags(student_id: str = "", session: Session = Depends(get_session)):
+    """Re-run the flag engine (one student, or the whole current cohort). Dismissed flags stay dismissed."""
+    if student_id:
+        return {"student_id": student_id, "flags": len(flag_engine.recompute_student(session, student_id))}
+    return {"flags": flag_engine.recompute_all(session)}
+
+
+INTERVENTION_TYPES = {"yoga_buddy", "mentor_call", "study_group", "parent_call", "other"}
 
 
 @router.post("/interventions")
-def add_intervention(payload: dict):
-    _todo("add_intervention")
+def add_intervention(payload: dict, session: Session = Depends(get_session)):
+    """Body: {student_id, month, type, note?, by?}. Re-runs that student's flags so
+    'improved after intervention' can appear once later months exist."""
+    sid, month, itype = payload.get("student_id"), payload.get("month"), payload.get("type")
+    if session.get(Student, sid) is None:
+        raise HTTPException(status_code=404, detail=f"Student {sid} not found")
+    if month not in MONTHS:
+        raise HTTPException(status_code=422, detail=f"month must be one of {MONTHS}")
+    if itype not in INTERVENTION_TYPES:
+        raise HTTPException(status_code=422, detail=f"type must be one of {sorted(INTERVENTION_TYPES)}")
+    iv = Intervention(student_id=sid, month=month, type=itype, note=payload.get("note", ""), by=payload.get("by", ""))
+    session.add(iv)
+    session.commit()
+    session.refresh(iv)
+    out = iv.model_dump()
+    flag_engine.recompute_student(session, sid)
+    return out
 
 
 # ---- P3 / P4 ----
