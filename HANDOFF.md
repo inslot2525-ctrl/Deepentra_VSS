@@ -2,7 +2,37 @@
 
 Update this at every phase gate: what's done, what's in progress, what's next, and how to run it.
 
-## Status: Frontend built (Aditya) in the Pulse-AI style, wired to the real API · Om P6: offline demo ready (python -m ai.prewarm)
+## Status: Frontend built (Aditya) in the Pulse-AI style, wired to the real API · Om P6: offline demo ready (python -m ai.prewarm) · Register Lens reads any table layout (Om)
+
+### Om: Register Lens now reads ANY table (the `/capture/register` response changed)
+- Why: a real register (or any table photo) was rejected because the reader assumed one fixed layout.
+- **Backend** (`ai/register_lens.py`): Gemini reads every header and cell verbatim and suggests a field per column. Code then validates:
+  - Only known targets are accepted: 6 dimensions + `conduct_incidents`, `conduct_note`, `student_id`, `student_name`, `month`. Marathi/English header synonyms back up the model.
+  - **Wide layouts work** ("Yoga Sep | Yoga Oct" → one entry per month).
+  - **Columns not in the dataset** (email, room no., phone…) are still read and returned per row in `extra`, flagged "not in dataset", and never saved.
+  - **Students are matched by ID or name.** A bare number ("1") is not assumed to be S001. A written name that matches nobody overrides the ID. Unknown students are shown but `saveable: false`.
+  - **Month** comes from a month column (incl. "10" → Oct), the column itself, the title, or the new optional form field `month`.
+  - Only the dataset fields the table actually has are returned (`fields_found`); no more amber "not found" columns.
+- New response:
+  ```
+  {title, columns[{index, header, maps_to, month, in_dataset, note}], fields_found[], extra_columns[],
+   rows[{student_id|null, student_label, student_name_read, student_reasons[], month, saveable, source_row,
+         cells{<field>: {value, raw_text, confidence, amber, reasons[]}}, extra{<header>: {raw_text, confidence}}}],
+   unreadable_notes[], stats{table_rows, rows, cells, amber, saveable_rows, extra_columns}}
+  ```
+- `/capture/confirm` also saves `conduct_incidents` and `conduct_note`.
+- **Frontend** (`pages/Capture.tsx`, updated by Om at the user's request; **Ayush/Aditya:** polish freely):
+  - a month picker
+  - "Columns found" chips (green = mapped field, grey = not in dataset)
+  - the grid shows only the found fields, plus greyed "not in dataset" columns
+  - unknown-student rows are greyed and skipped
+  - an amber student cell must be clicked to confirm, like an amber value
+  - `tsc -b` is clean
+- **Live-tested on 3 layouts:**
+  - (A) a user-database table (id/name/email/age/city/plan): 3 rows shown, 4 extra columns, 0 saveable, and "1" is not taken as S001
+  - (B) a Marathi register with names, no IDs, the month only in the title, a room-number column and a phone column: Rahul/Sagar matched by name, the unknown name skipped, "४" read as 4, and the room number was not mistaken for an ID
+  - (C) a wide Yoga Sep/Oct/Nov table: 6 student-month entries
+  - B confirmed through the UI proxy and saved correctly.
 
 ### Frontend (done; `cd frontend && npm install && npm run dev`, then http://localhost:5173)
 - Stack: Vite + React 19 + TS + Tailwind v4 + Recharts + react-router + lucide. `/api` is proxied to the backend on :8000.

@@ -1,5 +1,5 @@
 """AI API routes. Owner: Om. Prompts and schemas: docs/PLAN.md Part G."""
-from fastapi import APIRouter, Depends, HTTPException, UploadFile
+from fastapi import APIRouter, Depends, Form, HTTPException, UploadFile
 from google.genai import errors as genai_errors
 from sqlmodel import Session, select
 
@@ -9,7 +9,7 @@ from ai import copilot, register_lens, review_pack
 from ai import tone as tone_guard
 from ai import voice as voice_notes
 from db import get_session
-from models import DIMENSIONS, Avlokan, Note, Student
+from models import CONDUCT, DIMENSIONS, Avlokan, Note, Student
 
 router = APIRouter(tags=["ai"])
 
@@ -21,19 +21,23 @@ def _todo(name: str):
 
 
 @router.post("/capture/register")
-async def capture_register(image: UploadFile, session: Session = Depends(get_session)):
-    """Register Lens (A): image -> preview rows with confidence. See register_lens.py.
+async def capture_register(image: UploadFile, month: str = Form(""), session: Session = Depends(get_session)):
+    """Register Lens (A): any table photo -> preview. See register_lens.py.
 
-    Returns {rows: [{student_id, month, cells: {<dimension>: {value, raw_text, confidence, amber, reasons[]}}}],
-             unreadable_notes[], stats: {rows, cells, amber}}. Nothing is saved until /capture/confirm.
+    Multipart `image` + optional form field `month` (used when the register doesn't say which month).
+    Returns {title, columns[{index, header, maps_to, month, in_dataset, note}], fields_found[], extra_columns[],
+             rows[{student_id|null, student_label, student_name_read, student_reasons[], month|null, saveable,
+                   cells{<field>: {value, raw_text, confidence, amber, reasons[]}}, extra{<header>: {raw_text,
+                   confidence}}, source_row}], unreadable_notes[], stats}.
+    Columns not in the dataset are read and returned in `extra` but never saved. Nothing is saved until confirm.
     """
     mime = image.content_type or "image/jpeg"
     if mime not in IMAGE_TYPES:
         raise HTTPException(415, f"Unsupported image type {mime}; use JPEG, PNG, WEBP or HEIC")
     data = await image.read()
-    known_ids = set(session.exec(select(Student.id)).all())
+    students = {s.id: s.alias for s in session.exec(select(Student)).all()}
     try:
-        return register_lens.read_register(data, mime, known_ids)
+        return register_lens.read_register(data, mime, students, month or None)
     except (RuntimeError, genai_errors.APIError) as e:  # DEMO_MODE cache miss, missing key, Gemini overloaded
         raise HTTPException(503, f"Register Lens unavailable, try again: {e}")
 
@@ -42,7 +46,7 @@ async def capture_register(image: UploadFile, session: Session = Depends(get_ses
 def capture_confirm(payload: dict, session: Session = Depends(get_session)):
     """Save mentor-confirmed rows into the Avlokan table (source='register_lens').
 
-    Payload: {rows: [{student_id, month, <dimension>: number|null, ...}]}. A null or missing dimension leaves
+    Payload: {rows: [{student_id, month, <dimension>|conduct_incidents: number|null, conduct_note?}]}. A null or missing dimension leaves
     any existing value alone. An existing (student_id, month) row is updated; otherwise a new one is created.
     Flags are recomputed for every saved student. Returns {saved, created, updated, open_flags}.
     """
@@ -71,6 +75,10 @@ def capture_confirm(payload: dict, session: Session = Depends(get_session)):
         for d in DIMENSIONS:
             if r.get(d) is not None:
                 setattr(row, d, float(r[d]))
+        if r.get(CONDUCT) is not None:
+            row.conduct_incidents = int(r[CONDUCT])
+        if r.get("conduct_note"):
+            row.conduct_note = str(r["conduct_note"])
         row.source = "register_lens"
         session.add(row)
     session.commit()
