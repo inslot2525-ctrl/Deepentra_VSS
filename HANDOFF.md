@@ -2,7 +2,14 @@
 
 Update this at every phase gate: what's done, what's in progress, what's next, and how to run it.
 
-## Status: P4 backend (Aditya) done · P3 AI (Om) done
+## Status: P5 backend (Aditya) done: all core endpoints implemented
+
+### Aditya P5 (done)
+- **Fairness parity**: `fairness.py` + `GET /insights/fairness`. For hostel / gender / year / course, it returns `rows[] {value, n, flagged, rate_pct, ratio_to_overall, too_small, highlight}` plus `overall_flagged_pct`, `highlights[]`, `summary` and `note`. A group is highlighted above 1.5x the overall rate (config) when n ≥ 5. It audits the rules, not the students.
+- Current data: 52% flagged overall (the demo cohort is deliberately problem-heavy), and **no group is highlighted**. Highlighting was verified to fire with a stricter ratio.
+- **No core endpoint is a stub any more.** All 8 core GETs return 200. **Ayush:** new mock `fairness.json`.
+
+## Earlier: P4 backend (Aditya) done · P3 AI (Om) done
 
 ### Om P3 (done, live-tested)
 - **Fact-checked Review Pack**: `POST /review/{id}` (`ai/review_pack.py` + `ai/factcheck.py`).
@@ -126,7 +133,7 @@ Every row has all 6 dimensions in `cells`. Show `reasons` on hover. A null value
 - `frontend/src/mocks/journey_S012.json`: hero student mock matching the Journey contract
 
 ### Next (P1 Foundation, 10:00–11:00)
-- **Aditya:** ✅ P1–P4 done. Next: P5 fairness parity (stretch), then P6 proof (eval numbers are ready in `data/eval_report.json`; 20-student timing test).
+- **Aditya:** ✅ P1–P5 done. Next: P6 proof. The eval numbers are in `data/eval_report.json`; the 20-student timing test needs the frontend.
 - **Om:** code done (see above). Remaining: add the key to `.env`, then run `python -m ai.check_gemini` and a real photo through `/capture/register`. Next is P3: Review Pack + `factcheck.py`.
 - **Ayush:** create the Vite React TS app in `frontend/` (see frontend/README.md), routing, and render the Student Journey from the mock
 

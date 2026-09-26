@@ -4,6 +4,7 @@ from sqlmodel import Session, select
 
 import flags as flag_engine
 import effects as effect_ledger
+import fairness as fairness_audit
 import perception
 import similarity
 import targets as target_engine
@@ -217,5 +218,7 @@ def effects(session: Session = Depends(get_session)):
 
 
 @router.get("/insights/fairness")
-def fairness():
-    _todo("fairness")  # fairness.py (stretch)
+def fairness(session: Session = Depends(get_session)):
+    """Fairness parity (G): share of students with an open concern flag per hostel / gender / year / course, vs
+    overall. Highlights groups above the configured ratio (n >= 5). Audits the rules, not the students."""
+    return fairness_audit.parity(session)

@@ -1,0 +1,154 @@
+{
+  "cohort": "current",
+  "students": 60,
+  "overall_flagged_pct": 52,
+  "highlight_ratio": 1.5,
+  "attributes": {
+    "hostel": [
+      {
+        "value": "H1",
+        "n": 17,
+        "flagged": 5,
+        "rate_pct": 29,
+        "ratio_to_overall": 0.57,
+        "too_small": false,
+        "highlight": false
+      },
+      {
+        "value": "H2",
+        "n": 13,
+        "flagged": 8,
+        "rate_pct": 62,
+        "ratio_to_overall": 1.19,
+        "too_small": false,
+        "highlight": false
+      },
+      {
+        "value": "H3",
+        "n": 15,
+        "flagged": 10,
+        "rate_pct": 67,
+        "ratio_to_overall": 1.29,
+        "too_small": false,
+        "highlight": false
+      },
+      {
+        "value": "H4",
+        "n": 15,
+        "flagged": 8,
+        "rate_pct": 53,
+        "ratio_to_overall": 1.03,
+        "too_small": false,
+        "highlight": false
+      }
+    ],
+    "gender": [
+      {
+        "value": "F",
+        "n": 38,
+        "flagged": 18,
+        "rate_pct": 47,
+        "ratio_to_overall": 0.92,
+        "too_small": false,
+        "highlight": false
+      },
+      {
+        "value": "M",
+        "n": 22,
+        "flagged": 13,
+        "rate_pct": 59,
+        "ratio_to_overall": 1.14,
+        "too_small": false,
+        "highlight": false
+      }
+    ],
+    "year": [
+      {
+        "value": "FY",
+        "n": 22,
+        "flagged": 14,
+        "rate_pct": 64,
+        "ratio_to_overall": 1.23,
+        "too_small": false,
+        "highlight": false
+      },
+      {
+        "value": "SY",
+        "n": 20,
+        "flagged": 9,
+        "rate_pct": 45,
+        "ratio_to_overall": 0.87,
+        "too_small": false,
+        "highlight": false
+      },
+      {
+        "value": "TY",
+        "n": 18,
+        "flagged": 8,
+        "rate_pct": 44,
+        "ratio_to_overall": 0.86,
+        "too_small": false,
+        "highlight": false
+      }
+    ],
+    "course": [
+      {
+        "value": "B.A",
+        "n": 13,
+        "flagged": 7,
+        "rate_pct": 54,
+        "ratio_to_overall": 1.04,
+        "too_small": false,
+        "highlight": false
+      },
+      {
+        "value": "B.Com",
+        "n": 6,
+        "flagged": 4,
+        "rate_pct": 67,
+        "ratio_to_overall": 1.29,
+        "too_small": false,
+        "highlight": false
+      },
+      {
+        "value": "B.E",
+        "n": 4,
+        "flagged": 2,
+        "rate_pct": 50,
+        "ratio_to_overall": 0.97,
+        "too_small": true,
+        "highlight": false
+      },
+      {
+        "value": "B.Pharm",
+        "n": 8,
+        "flagged": 4,
+        "rate_pct": 50,
+        "ratio_to_overall": 0.97,
+        "too_small": false,
+        "highlight": false
+      },
+      {
+        "value": "B.Sc",
+        "n": 11,
+        "flagged": 5,
+        "rate_pct": 45,
+        "ratio_to_overall": 0.88,
+        "too_small": false,
+        "highlight": false
+      },
+      {
+        "value": "Diploma",
+        "n": 18,
+        "flagged": 9,
+        "rate_pct": 50,
+        "ratio_to_overall": 0.97,
+        "too_small": false,
+        "highlight": false
+      }
+    ]
+  },
+  "highlights": [],
+  "summary": "No group is flagged more than 1.5x the overall rate (52%).",
+  "note": "Audits the early-warning rules, not the students. A highlight means 'check whether the rules or data treat this group differently'. Groups under 5 students are shown but not judged."
+}
