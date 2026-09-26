@@ -9,12 +9,8 @@ export function Logo({ light = false, size = 'md', iconOnly = false }: { light?:
   const big = size === 'lg'
   return (
     <div className="flex items-center gap-2.5">
-      <span className={clsx('grid place-items-center rounded-full bg-brand-700 text-white shadow-sm ring-4 ring-brand-100/60', big ? 'size-11' : 'size-9')}>
-        <svg viewBox="0 0 32 32" className={big ? 'size-6' : 'size-5'} aria-hidden>
-          <path d="M6 20c3.5-7 16.5-7 20 0" stroke="currentColor" strokeWidth="3" fill="none" strokeLinecap="round" />
-          <circle cx="16" cy="11.5" r="3" fill="currentColor" />
-        </svg>
-      </span>
+      <img src="/vss-logo.jpg" alt="Vidyarthi Sahayyak Samiti"
+        className={clsx('shrink-0 rounded-full bg-white object-contain', big ? 'size-12' : 'size-10')} />
       {!iconOnly && <span className={clsx('font-bold tracking-tight', big ? 'text-xl' : 'text-lg', light ? 'text-white' : 'text-ink')}>
         Avlokan <span className={light ? 'text-brand-100' : 'text-brand-700'}>Setu</span>
       </span>}

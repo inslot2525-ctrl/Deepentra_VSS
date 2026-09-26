@@ -36,7 +36,7 @@ export default function Landing() {
               Built for Vidyarthi Sahayyak Samiti, Pune · 1,377 students · 10 hostels
             </span>
             <h1 className="mt-6 text-4xl font-bold leading-[1.08] tracking-tight sm:text-6xl">
-              From report card<br />to support conversation
+              From Avlokan<br />to support conversation
             </h1>
             <p className="mx-auto mt-5 max-w-2xl text-lg text-blue-50">
               Avlokan Setu turns paper registers and Marathi voices into evidence-backed early warnings, so mentors help students before a slide becomes a drop-out.
