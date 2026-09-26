@@ -80,10 +80,27 @@ A monthly grade card is generated, and the cards accumulate over 6 months. At th
 - **`gemini.py`**: the SDK's hidden retries are now off (one call had taken 76 s). There is a per-call timeout (15 s for text, 45 s for Register Lens), and then the fallback to Flash-Lite.
 - **Aditya:** `demo_check.py` crashes on Windows consoles at the "→" character (cp1252). Run it with `PYTHONIOENCODING=utf-8`, or add `sys.stdout.reconfigure(encoding="utf-8")` at the top. With that, E (Ask), F (Review) and J (Meeting Card) PASS. F2 "0 removed" is honest: the model now gets the numbers right, so we're not forcing an error.
 
-### Om next (P5)
-- Bol voice notes (`ai/voice.py`, `POST /voice`)
-- Tone Guard (stretch)
-- Needs a 20 s Marathi voice clip (`data/voice_demo.webm`) and the register photos (`data/register_clean.jpg`, `register_messy.jpg`)
+### Om P5 (done, live-tested)
+- **Bol voice notes**: `POST /voice?student_id=S012[&month=Oct][&save=true][&confirm_name=false]`, multipart `audio` (mp3/webm/wav/m4a/ogg).
+  - Uses **3.8 Flash**, not Lite, for voice only: Lite misheard the Marathi ("योगादा"), and the transcript is saved verbatim.
+  - Returns `{month, transcript_mr, translation_en, dimensions[], record_checks[], name_check, intervention_suggestion, action_items[], note_saved, not_saved_reason?}`.
+  - **record_checks**: every number the mentor says is compared with the register (`matches | differs | no_record | no_month`). Demo clip: "चार दिवस" yoga in Oct gives "Matches the register (4 in Oct)".
+  - **name_check**: the spoken name vs the selected student. On a mismatch, **nothing is saved** unless `confirm_name=true` (tested: the Rahul clip sent to S013 is blocked).
+  - Saves a `Note` (source='voice', text only, never the audio). Re-uploading the same clip doesn't duplicate it.
+  - `intervention_suggestion` (demo clip: planned `parent_call`) is for the mentor to confirm via `POST /interventions`.
+  - About 8 s live (sometimes more when Gemini is busy); instant once cached.
+  - **Demo clip:** `data/voice_demo.mp3` (20 s, Rahul, Oct). **It is NOT in git**: the repo is public and it's a real person's voice. Get it from Om directly.
+  - **Aditya:** `demo_check.py` step B uploads empty bytes, which now gets a 422. Point it at `../data/voice_demo.mp3` when that file exists.
+- **Tone Guard**: `POST /tone {text, student_id?}` returns `{flagged, issues[], rewrite: {text_en, text_mr, verified, reasons[], claims[]} | null, note}` (Flash-Lite, about 2 s).
+  - A fixed English + Marathi label list (lazy/आळशी, careless/निष्काळजी, "गावाकडची मुले"…) always flags a note; the model can add flags, never remove them.
+  - With `student_id`, the rewrite cites the record and goes through `factcheck.check_sentence`, so it can't invent numbers.
+  - Live: 5/5 judgemental notes flagged (labels, regional and gender stereotypes, "probably depressed"), all 5 rewrites verified, and the factual note was not flagged. (Early runs invented months; the fact-check caught every one.)
+  - **Ayush:** call it when a mentor saves a note (the form or a voice note's `translation_en`), and show the issues plus a suggested rewrite with ✓ if `verified`.
+- `factcheck.py`: "scored" was removed from the guardrail words ("scored 54% in academics" is factual); "score"/"scores" are still blocked.
+- **All Om endpoints are built.** Remaining for P6:
+  - pre-warm the caches for every demo input
+  - `DEMO_MODE=1` run
+  - register photos (`data/register_clean.jpg`, `register_messy.jpg`) are still needed
 
 ### Aditya P4 (done)
 - **Effect Ledger**: `effects.py` + `GET /insights/effects`. For each intervention type in the previous cohort, it compares the change on the student's most-declined area (2 months after vs 2 up to it) with the 3 most similar unhelped students. Returns rows `{type, n_treated, n_controls, treated_change_pts, control_change_pts, effect_pts, treated_recovered_pct, control_recovered_pct, dimensions}` plus `headline` and `method`. Current headline: "Yoga buddy: +21 pts vs −4 pts for similar students who got no intervention (n=8, indicative)".
