@@ -9,6 +9,7 @@ Update this at every phase gate: what's done, what's in progress, what's next, a
 - `GET /students` (`?hostel=&year=&cohort=current|previous`) returns id, alias, hostel, gender, year, course, open_flags.
 - `GET /students/{id}/journey` returns the Journey contract plus `missing_months`; series values are `null` where a record is missing. flags and targets are empty until P2/P4.
 - `db.py` now uses an absolute DB path.
+- **Real-data anchoring:** baselines (academics %, attendance %, gender) come from 187 real rural students in the UCI Student Performance dataset (`data/external/`); see its README. New field `Student.source_ref` (not exposed by the API). **After pulling, run `python seed.py` once**, because the schema changed.
 
 ### Om P1 (code done; live Gemini check pending the API key)
 - `ai/gemini.py` hardened:

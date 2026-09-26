@@ -7,9 +7,16 @@
 - About 20 self-checks (Oct), 6 of them with a deliberate perception gap.
 - Two disengaged students have a missing Nov record.
 
+Real-data anchoring: each generated student's baseline academics %, class attendance % and gender come from a
+real RURAL student in the UCI Student Performance dataset (data/external/student-por.csv, Cortez & Silva 2008,
+CC BY 4.0): academics = mean(G1, G2, G3) x 5, attendance = 100 - 1.5 x absences (+ small noise), gender = sex.
+Monthly patterns (decline, drop, recovery) stay synthetic, so the ground-truth labels for eval.py hold.
+Student.source_ref records which UCI row was used.
+
 `Student.archetype` is the ground-truth label for eval.py only; it is never exposed by the API.
 Run `python seed.py` to recreate avlokan.db. The API also auto-seeds on startup when the DB is empty.
 """
+import csv
 import os
 import random
 
@@ -18,6 +25,7 @@ from sqlmodel import Session, SQLModel
 from models import DIMENSIONS, MONTHS, Avlokan, Intervention, Note, SelfCheck, Student
 
 SEED = 42
+UCI_CSV = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "external", "student-por.csv")
 HOSTELS = ["H1", "H2", "H3", "H4"]
 YEARS = ["FY", "SY", "TY"]
 COURSES = ["B.Sc", "B.Com", "B.A", "B.E", "Diploma", "B.Pharm"]
@@ -56,10 +64,29 @@ HARD_THINGS = [
 ]
 
 
-def _base(rng):
-    return {"academics_pct": rng.gauss(70, 8), "class_attendance_pct": rng.gauss(88, 5),
+def load_uci_rural():
+    """Real rural students with complete grades from the UCI dataset; [] if the file is absent."""
+    if not os.path.exists(UCI_CSV):
+        return []
+    with open(UCI_CSV, encoding="utf-8") as f:
+        rows = list(csv.DictReader(f, delimiter=";"))
+    out = []
+    for i, r in enumerate(rows, start=1):
+        grades = [int(r[g]) for g in ("G1", "G2", "G3")]
+        if r["address"] == "R" and all(grades):
+            out.append({"ref": f"UCI-por#{i}", "gender": r["sex"],
+                        "academics_pct": sum(grades) / 3 * 5, "absences": int(r["absences"])})
+    return out
+
+
+def _base(rng, real=None):
+    base = {"academics_pct": rng.gauss(70, 8), "class_attendance_pct": rng.gauss(88, 5),
             "yoga_days": rng.gauss(21, 3), "earn_learn_hrs": rng.gauss(22, 4),
             "volunteering_count": rng.gauss(3, 0.8), "duty_completion_pct": rng.gauss(92, 3)}
+    if real:
+        base["academics_pct"] = real["academics_pct"]
+        base["class_attendance_pct"] = min(99, 100 - 1.5 * real["absences"] + rng.gauss(-3, 2))
+    return base
 
 
 def _clip(dim, v):
@@ -67,9 +94,9 @@ def _clip(dim, v):
     return int(round(min(hi, max(lo, v))))
 
 
-def _series(rng, archetype, target, recovers=False):
+def _series(rng, archetype, target, recovers=False, real=None):
     """Returns ({dim: [6 values]}, intervention_month_index or None)."""
-    base = _base(rng)
+    base = _base(rng, real)
     noise = 9 if archetype == "noisy_normal" else 3
     pts = {d: [rng.uniform(-noise, noise) for _ in MONTHS] for d in DIMENSIONS}
     iv_month = None
@@ -107,12 +134,12 @@ def _series(rng, archetype, target, recovers=False):
     return out, iv_month
 
 
-def _student(rng, sid, cohort, archetype):
-    gender = rng.choice(["M", "F"])
+def _student(rng, sid, cohort, archetype, real=None):
+    gender = real["gender"] if real else rng.choice(["M", "F"])
     first = rng.choice(FIRST_M if gender == "M" else FIRST_F)
     return Student(id=sid, alias=f"{first} {rng.choice(SURNAME_INITIALS)}. (DUMMY)", hostel=rng.choice(HOSTELS),
                    gender=gender, year=rng.choice(YEARS), course=rng.choice(COURSES), cohort=cohort,
-                   archetype=archetype)
+                   archetype=archetype, source_ref=real["ref"] if real else None)
 
 
 def _rows(sid, series, skip_months=()):
@@ -123,6 +150,12 @@ def _rows(sid, series, skip_months=()):
 def seed(session: Session):
     rng = random.Random(SEED)
     objs = []
+    uci = load_uci_rural()
+    rng.shuffle(uci)
+    real_iter = iter(uci)                             # one distinct real student per generated student
+
+    def next_real():
+        return next(real_iter, None)
 
     # ---- current cohort ----
     archetypes = [a for a, n in CURRENT_MIX.items() for _ in range(n)]
@@ -132,9 +165,10 @@ def seed(session: Session):
     current = {}
     missing_left = 2
     for sid, arch in zip(ids, archetypes):
-        st = _student(rng, sid, "current", arch)
+        real = next_real()
+        st = _student(rng, sid, "current", arch, real)
         target = "yoga_days" if arch == "recovered" else rng.choice(TARGET_DIMS)
-        series, iv = _series(rng, arch, target)
+        series, iv = _series(rng, arch, target, real=real)
         skip = ()
         if arch == "disengaged" and missing_left:
             skip, missing_left = ("Nov",), missing_left - 1
@@ -176,9 +210,10 @@ def seed(session: Session):
             iv_type = rng.choice(list(k for k in RECOVERY_P if k))
         recovers = arch == "decliner" and rng.random() < RECOVERY_P[iv_type]
         label = arch if arch != "decliner" else ("recovered" if recovers else "gradual_decline")
-        st = _student(rng, sid, "previous", label)
+        real = next_real()
+        st = _student(rng, sid, "previous", label, real)
         target = "academics_pct" if iv_type == "study_group" else rng.choice(["yoga_days", "yoga_days", "academics_pct"])
-        series, _ = _series(rng, arch, target, recovers=recovers)
+        series, _ = _series(rng, arch, target, recovers=recovers, real=real)
         objs += [st, *_rows(sid, series)]
         if iv_type:
             objs.append(Intervention(student_id=sid, month="Oct", type=iv_type, note="Previous-cohort intervention",

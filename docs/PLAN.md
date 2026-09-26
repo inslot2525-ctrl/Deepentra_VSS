@@ -233,6 +233,7 @@ DEMO_MODE=0
 - **Current cohort:** 60 students × 6 months (Jul–Dec), 4 hostels.
 - **Previous cohort:** 120 students, used for look-alikes and the effect ledger.
 - Every alias is suffixed "(DUMMY)".
+- **Real-data anchoring:** each student's baseline academics %, attendance % and gender come from a distinct real rural student in the UCI Student Performance dataset (`data/external/`, CC BY 4.0). The monthly patterns stay synthetic. See `data/external/README.md`.
 
 | Archetype | Count | Pattern | Label |
 |---|---|---|---|

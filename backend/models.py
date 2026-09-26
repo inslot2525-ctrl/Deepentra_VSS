@@ -18,6 +18,7 @@ class Student(SQLModel, table=True):
     course: str
     cohort: str = "current"                    # "current" | "previous"
     archetype: Optional[str] = None            # seeded ground-truth label (eval only; never shown in the UI)
+    source_ref: Optional[str] = None           # provenance, e.g. "UCI-por#123" (row the baseline was drawn from)
 
 
 class Avlokan(SQLModel, table=True):
