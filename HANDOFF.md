@@ -2,7 +2,17 @@
 
 Update this at every phase gate: what's done, what's in progress, what's next, and how to run it.
 
-## Status: VSS review cycle integrated (Aditya), from VSS member feedback · P6 AI (Om): offline demo ready (python -m ai.prewarm)
+## Status: Frontend built (Aditya) in the Pulse-AI style, wired to the real API · Om P6: offline demo ready (python -m ai.prewarm)
+
+### Frontend (done; `cd frontend && npm install && npm run dev`, then http://localhost:5173)
+- Stack: Vite + React 19 + TS + Tailwind v4 + Recharts + react-router + lucide. `/api` is proxied to the backend on :8000.
+- Look: the Pulse AI dashboard style the team chose (our own code; the template itself is paid, so nothing was copied). Royal-blue accents, white rounded cards, sidebar + search top bar, KPI cards with pills, AI Assistant card.
+- Pages: Landing `/`, Dashboard `/app`, Students, Student detail (Journey / Monthly grade cards / Six-month review tabs), Reviews queue, Register Lens, Self-check, Ask Avlokan, Insights. See `frontend/README.md`.
+- Verified: `tsc -b` clean, `vite build` OK, all pages screenshot-checked against the live API. Charts animate in real browsers.
+- **Ayush:** take over polish from here: mobile layout, empty/error states, the dark-mode toggle if wanted, and running the 20-student timing test. Keep `src/lib/api.ts` types in sync if the backend changes.
+- **Om:** the AI buttons call your endpoints: `/capture/register` + `/capture/confirm`, `/voice`, `/ask`, `/review/{id}`, `/students/{id}/meeting-card`. They show your 503 message if there's no key or cache.
+
+## Earlier: VSS review cycle integrated (Aditya), from VSS member feedback · P6 AI (Om): offline demo ready (python -m ai.prewarm)
 
 ### What VSS told us
 A monthly grade card is generated, and the cards accumulate over 6 months. At the six-month re-interview the mentor decides whether the student stays (misbehaviour and no attendance are the main reasons to leave) and writes a report/suggestion.
