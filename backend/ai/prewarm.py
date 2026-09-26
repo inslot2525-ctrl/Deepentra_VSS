@@ -80,7 +80,7 @@ def main():
                 c, f"/voice?student_id={HERO}&save=false",
                 files={"audio": (n, d, voice.mime_for(n, None))}))
         if not clips:
-            print("[SKIP]         Voice note: data/voice_demo.mp3 missing (ask Om for it)")
+            print("[SKIP]         Voice note: data/voice_demo.mp3 missing (it is in git: pull)")
 
         for q in DEMO_QUESTIONS:
             def ask(q=q):

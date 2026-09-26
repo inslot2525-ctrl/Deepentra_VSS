@@ -106,7 +106,7 @@ A monthly grade card is generated, and the cards accumulate over 6 months. At th
   - Saves a `Note` (source='voice', text only, never the audio). Re-uploading the same clip doesn't duplicate it.
   - `intervention_suggestion` (demo clip: planned `parent_call`) is for the mentor to confirm via `POST /interventions`.
   - About 8 s live (sometimes more when Gemini is busy); instant once cached.
-  - **Demo clip:** `data/voice_demo.mp3` (20 s, Rahul, Oct). **It is NOT in git**: the repo is public and it's a real person's voice. Get it from Om directly.
+  - **Demo clip:** `data/voice_demo.mp3` (20 s, Rahul, Oct) is in git. It is AI-generated (ElevenLabs), not a real person's voice.
   - **Aditya:** `demo_check.py` step B uploads empty bytes, which now gets a 422. Point it at `../data/voice_demo.mp3` when that file exists.
 - **Tone Guard**: `POST /tone {text, student_id?}` returns `{flagged, issues[], rewrite: {text_en, text_mr, verified, reasons[], claims[]} | null, note}` (Flash-Lite, about 2 s).
   - A fixed English + Marathi label list (lazy/आळशी, careless/निष्काळजी, "गावाकडची मुले"…) always flags a note; the model can add flags, never remove them.
