@@ -42,6 +42,10 @@ class ReviewPack(BaseModel):
     questions_for_mentor_meeting: list[str]
 
 
+MR_GLOSSARY = """Use VSS terms in Marathi:
+academics = गुण, class attendance = वर्ग उपस्थिती, yoga = योग, Earn & Learn = कमवा व शिका,
+volunteering = सेवा, hostel duty = वसतिगृह काम, mentor = मार्गदर्शक."""
+
 SYSTEM = """Write a six-month development review for ONE student from the JSON provided. Strengths first.
 Every factual sentence must list the exact claims it relies on: one claim per number you mention, with the
 student_id, the dimension key (e.g. yoga_days), the 3-letter month and the value exactly as in `series`.
@@ -52,9 +56,7 @@ Claims only use the six `series` dimensions. In student_voice, quote the student
 (hard_thing_en) in double quotes, exactly as recorded, with no claims; do not interpret their feelings. Never guess at emotions, personality or mental health. Neutral, respectful, specific.
 text_mr is a faithful Marathi translation of text_en with the SAME numbers written as digits (never as words);
 use full Marathi month names (जुलै, ऑगस्ट, सप्टेंबर, ऑक्टोबर, नोव्हेंबर, डिसेंबर).
-Refer to the student as "the student" / "विद्यार्थी", not by ID. Use VSS terms in Marathi:
-academics = गुण, class attendance = वर्ग उपस्थिती, yoga = योग, Earn & Learn = कमवा व शिका,
-volunteering = सेवा, hostel duty = वसतिगृह काम, mentor = मार्गदर्शक.
+Refer to the student as "the student" / "विद्यार्थी", not by ID. """ + MR_GLOSSARY + """
 Keep one idea per sentence; say the unit ("92% class attendance", "4 yoga days").
 Write 2-4 sentences per section and 2-3 open questions the mentor could ask the student. Questions contain no numbers
 and are asked to the student ("you"), e.g. "What helped you get back to morning yoga?"."""

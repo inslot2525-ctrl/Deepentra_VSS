@@ -31,7 +31,7 @@ _NUMBER_WORDS = re.compile(
     re.IGNORECASE,
 )
 GUARDRAIL = re.compile(
-    r"\b(score|scores|scored|risk|risky|at-risk|dropout|drop(?:s|ped|ping)? out|predict\w*|rating|continuation|expel\w*|"
+    r"\b(score|scores|risk|risky|at-risk|dropout|drop(?:s|ped|ping)? out|predict\w*|rating|continuation|expel\w*|"
     r"depress\w*|anxi\w*|mental|lazy|unmotivated|careless|attitude)\b",
     re.IGNORECASE,
 )

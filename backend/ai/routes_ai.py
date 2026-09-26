@@ -4,9 +4,12 @@ from google.genai import errors as genai_errors
 from sqlmodel import Session, select
 
 import flags
+import routes_core
 from ai import copilot, register_lens, review_pack
+from ai import tone as tone_guard
+from ai import voice as voice_notes
 from db import get_session
-from models import DIMENSIONS, Avlokan, Student
+from models import DIMENSIONS, Avlokan, Note, Student
 
 router = APIRouter(tags=["ai"])
 
@@ -81,9 +84,47 @@ def capture_confirm(payload: dict, session: Session = Depends(get_session)):
 
 
 @router.post("/voice")
-async def voice(audio: UploadFile, student_id: str):
-    """Bol (B): Marathi voice note -> transcript, translation, dimensions, intervention. See voice.py."""
-    _todo("voice")
+async def voice(audio: UploadFile, student_id: str, month: str = "", save: bool = True, confirm_name: bool = False,
+                session: Session = Depends(get_session)):
+    """Bol (B): Marathi voice note -> transcript, translation, dimensions, intervention. See voice.py.
+
+    Multipart `audio` (webm/mp3/wav/m4a/ogg) + query `student_id`, optional `month` (used if the note doesn't say one)
+    and `save` (default true: saves the transcript as a Note, source='voice'; the audio itself is never stored).
+    Returns {month, transcript_mr, translation_en, dimensions[], record_checks[{dimension, month, said, as_said,
+    register, status: matches|differs|no_record|no_month, text}], name_check {said, student, ok, text} | null,
+    intervention_suggestion {student_id, month, type, note, status} | null, action_items[], note_saved,
+    not_saved_reason?}. If the spoken name doesn't match the student, nothing is saved unless confirm_name=true.
+    The mentor confirms the suggestion with POST /interventions.
+    """
+    st = session.get(Student, student_id)
+    if st is None:
+        raise HTTPException(404, f"Student {student_id} not found")
+    data = await audio.read()
+    if not data:
+        raise HTTPException(422, "The audio file is empty")
+    try:
+        note = voice_notes.transcribe(data, voice_notes.mime_for(audio.filename, audio.content_type))
+    except (RuntimeError, genai_errors.APIError) as e:
+        raise HTTPException(503, f"Voice note unavailable, try again: {e}")
+
+    j = routes_core.journey(student_id, session)
+    out = voice_notes.check(note, j["student"], j["series"], month.title()[:3] if month else None)
+
+    out["note_saved"] = False
+    name_ok = out["name_check"] is None or out["name_check"]["ok"] or confirm_name
+    if not name_ok:
+        out["not_saved_reason"] = out["name_check"]["text"] + " Resend with confirm_name=true to save it anyway."
+    elif save and not out["month"]:
+        out["not_saved_reason"] = "The note doesn't say which month; resend with ?month=Oct (for example)."
+    if save and name_ok and out["month"] and out["transcript_mr"]:
+        exists = session.exec(select(Note).where(Note.student_id == student_id, Note.month == out["month"],
+                                                 Note.text_mr == out["transcript_mr"])).first()
+        if exists is None:  # re-uploading the same clip doesn't duplicate the note
+            session.add(Note(student_id=student_id, month=out["month"], text_mr=out["transcript_mr"],
+                             text_en=out["translation_en"], source="voice"))
+            session.commit()
+        out["note_saved"] = True
+    return out
 
 
 @router.post("/ask")
@@ -121,6 +162,22 @@ def meeting_card(student_id: str, session: Session = Depends(get_session)):
 
 
 @router.post("/tone")
-def tone(payload: dict):
-    """Tone Guard (G, stretch). See tone.py."""
-    _todo("tone")
+def tone(payload: dict, session: Session = Depends(get_session)):
+    """Tone Guard (G, stretch). See tone.py.
+
+    Body: {text, student_id?}. With student_id, the rewrite may cite the student's record and is fact-checked.
+    Returns {flagged, issues[], rewrite: {text_en, text_mr, verified, reasons[], claims[]} | null, note}.
+    """
+    text = (payload.get("text") or "").strip()
+    if not text:
+        raise HTTPException(422, "text is required")
+    sid = payload.get("student_id") or None
+    series = quotable = None
+    if sid:
+        j = routes_core.journey(sid, session)  # 404 for an unknown student
+        series = j["series"]
+        quotable = review_pack._quotable(j)
+    try:
+        return tone_guard.check_tone(text, sid, series, quotable)
+    except (RuntimeError, genai_errors.APIError) as e:
+        raise HTTPException(503, f"Tone Guard unavailable, try again: {e}")

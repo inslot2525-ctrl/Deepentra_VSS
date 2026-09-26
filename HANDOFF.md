@@ -2,7 +2,7 @@
 
 Update this at every phase gate: what's done, what's in progress, what's next, and how to run it.
 
-## Status: VSS review cycle integrated (Aditya), from VSS member feedback
+## Status: VSS review cycle integrated (Aditya), from VSS member feedback · P5 AI (Om) done: voice notes + Tone Guard
 
 ### What VSS told us
 A monthly grade card is generated, and the cards accumulate over 6 months. At the six-month re-interview the mentor decides whether the student stays (misbehaviour and no attendance are the main reasons to leave) and writes a report/suggestion.
