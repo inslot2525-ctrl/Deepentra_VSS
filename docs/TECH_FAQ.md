@@ -34,7 +34,7 @@ The six dimensions are `academics_pct`, `class_attendance_pct`, `yoga_days`, `ea
 `duty_completion_pct`, over the Jul–Dec review cycle.
 
 **Q: Why SQLite?**
-One file, zero setup, and it's enough for 1,377 students × 6 months (about 8k rows). SQLModel means moving to Postgres
+One file, zero setup, and it's enough for about 1,300 students × 6 months (under 8k rows). SQLModel means moving to Postgres
 is a connection-string change.
 
 **Q: Why FastAPI + React rather than a single framework like Streamlit?**

@@ -79,7 +79,7 @@ Hero student **S012 Rahul P. (DUMMY)**:
 
 **About VSS**
 - VSS has run cheap hostels and a mess for needy rural students since 1955.
-- It houses about 1,377 students in 8 Pune hostels and 2 in Ahilyanagar.
+- It houses about 1,300 students across 9 hostels.
 - Students are admitted **one semester at a time** and kept on only if their academics and behaviour are satisfactory.
 - Yoga, Earn & Learn and about 4 hours a week of hostel work are compulsory.
 
@@ -410,7 +410,7 @@ speculative language. Suggest a rewrite that states observable facts (use the da
 ## Part I: Demo script (3 minutes)
 | t | Action | Line |
 |---|---|---|
-| 0:00 | Title | "VSS mentors review 1,377 students every semester, from paper registers. Most tools give them a risk score. We give them a conversation." |
+| 0:00 | Title | "VSS mentors review about 1,300 students every semester, from paper registers. Most tools give them a risk score. We give them a conversation." |
 | 0:15 | Register Lens → confirm amber cell | "It reads Marathi handwriting. Where it's unsure, it asks. It never guesses." |
 | 0:40 | Overview → Rahul (DUMMY) → evidence flag | "No score. Evidence: yoga 20 → 9 → 4 days; academics dipped a month later." |
 | 1:00 | Perception Gap | "Rahul says yoga is fine and writes 'घरची आठवण येते', 'I miss home'. That gap is where the mentor's conversation starts." |
@@ -447,7 +447,7 @@ speculative language. Suggest a rewrite that states observable facts (use the da
 - **"Bias?"** No score, the mentor decides, the tone guard and the parity table.
 - **"Privacy?"** Dummy data for the prototype, an on-premise option, and only anonymised IDs reach the LLM.
 - **"How does VSS adopt it?"** The paper registers stay. Photos and Marathi voice mean no new habit. Pilot 1 hostel for 1 term.
-- **"What does it cost?"** Open-source stack, and Gemini Flash-Lite costs are negligible at 1,377 students.
+- **"What does it cost?"** Open-source stack, and Gemini Flash-Lite costs are negligible at about 1,300 students.
 
 ---
 

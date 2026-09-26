@@ -3,7 +3,7 @@
 Read this first. The full plan is in `docs/PLAN.md`; the current status is in `HANDOFF.md`.
 
 ## What we are building
-**Problem HES-01:** a VSS Avlokan Student Development Early-Warning System. VSS (Vidyarthi Sahayyak Samiti, Pune) houses about 1,377 rural students. Mentors record monthly "Avlokan" data (academics, attendance, yoga, Earn & Learn, volunteering, hostel duty), and a six-month review decides hostel continuation.
+**Problem HES-01:** a VSS Avlokan Student Development Early-Warning System. VSS (Vidyarthi Sahayyak Samiti, Pune) houses about 1,300 rural students across 9 hostels. Mentors record monthly "Avlokan" data (academics, attendance, yoga, Earn & Learn, volunteering, hostel duty), and a six-month review decides hostel continuation.
 
 **Avlokan Setu** turns paper registers and Marathi voice into evidence-backed support conversations for mentors.
 

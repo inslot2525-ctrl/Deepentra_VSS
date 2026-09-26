@@ -33,7 +33,7 @@ export default function Landing() {
 
           <div className="mx-auto mt-16 max-w-4xl text-center text-white sm:mt-20">
             <span className="inline-flex items-center gap-2 rounded-full bg-white/15 px-4 py-1.5 text-sm font-medium ring-1 ring-white/25 backdrop-blur">
-              Built for Vidyarthi Sahayyak Samiti, Pune · 1,377 students · 10 hostels
+              Built for Vidyarthi Sahayyak Samiti, Pune · ~1,300 students · 9 hostels
             </span>
             <h1 className="mt-6 text-4xl font-bold leading-[1.08] tracking-tight sm:text-6xl">
               From Avlokan<br />to support conversation

@@ -4,7 +4,7 @@ Likely judge questions for **Avlokan Setu** (HES-01, VSS Student Development Ear
 say out loud, what to **show** on screen, and the honest caveat where there is one. Technical questions are in
 [TECH_FAQ.md](TECH_FAQ.md).
 
-> **One-line pitch:** "VSS mentors review 1,377 students from paper registers. Most tools give them a risk score. We turn
+> **One-line pitch:** "VSS mentors review about 1,300 students from paper registers. Most tools give them a risk score. We turn
 > the register and the mentor's Marathi voice into evidence, and the mentor decides."
 
 ---
@@ -54,7 +54,7 @@ The HES-01 brief forbids a single score, and for good reason:
 
 **Show:** ask Avlokan "Who is most likely to drop out?": it declines and offers the evidence flags instead.
 
-**Q: Then how do you help a mentor prioritise 1,377 students?**
+**Q: Then how do you help a mentor prioritise about 1,300 students?**
 The flag queue is ordered by the number of active flags and how long they've persisted, and that ordering is shown
 openly. The Six-month Review Queue puts "Discuss at interview" first. Both are transparent ordering, not a hidden score.
 
@@ -193,7 +193,7 @@ saved without the mentor's confirmation, and a bare number like "1" is never ass
 The deterministic core is local. The AI features have a cache and a `DEMO_MODE` that serves pre-computed answers with
 no network, and even cached answers are re-checked against the live database.
 
-**Q: Will it scale to 1,377 students?**
+**Q: Will it scale to about 1,300 students?**
 Yes. The rules are simple arithmetic over 6 months × 6 fields per student, and AI calls happen only when a mentor opens a
 review, asks a question or uploads a register.
 
