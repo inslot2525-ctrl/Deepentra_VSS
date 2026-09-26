@@ -1,6 +1,7 @@
-"""Single Gemini entry point: hash cache, retry/backoff, DEMO_MODE. Owner: Om. See docs/PLAN.md Part G.1.
+"""Single Gemini entry point: hash cache, retry/backoff, backup key, DEMO_MODE. Owner: Om. See docs/PLAN.md Part G.1.
 
 Every AI module calls `call(...)`. Never call the SDK directly, so that caching and demo mode always apply.
+Pass `model=lite_model()` for Flash-Lite tasks (self-check tagging, tone guard); the default is `main_model()`.
 """
 import hashlib
 import json
@@ -10,25 +11,54 @@ import time
 CACHE = os.path.join(os.path.dirname(__file__), "..", "..", "data", "cache")
 os.makedirs(CACHE, exist_ok=True)
 
-_client = None
+_clients: dict = {}
+
+
+def main_model() -> str:
+    return os.getenv("GEMINI_MODEL") or "gemini-2.5-flash"
+
+
+def lite_model() -> str:
+    return os.getenv("GEMINI_LITE") or "gemini-2.5-flash-lite"
 
 
 def _get_client(backup: bool = False):
-    global _client
     from google import genai
-    key = os.getenv("GEMINI_API_KEY_BACKUP" if backup else "GEMINI_API_KEY")
+    key = (os.getenv("GEMINI_API_KEY_BACKUP") if backup else None) or os.getenv("GEMINI_API_KEY")
     if not key:
         raise RuntimeError("GEMINI_API_KEY missing; copy .env.example to .env")
-    if _client is None or backup:
-        _client = genai.Client(api_key=key)
-    return _client
+    if key not in _clients:
+        _clients[key] = genai.Client(api_key=key)
+    return _clients[key]
+
+
+def _retryable(e: Exception) -> bool:
+    """429 and 5xx are worth retrying; 400/403/404 (bad model name, bad key) are not."""
+    code = getattr(e, "code", None)
+    if not isinstance(code, int):  # network errors etc.
+        return True
+    return code == 429 or code >= 500
+
+
+def _to_json(r, schema):
+    if not schema:
+        return {"text": r.text}
+    p = r.parsed
+    if p is None:  # schema given but the SDK couldn't parse it
+        return json.loads(r.text)
+    return p.model_dump() if hasattr(p, "model_dump") else p
+
+
+def cache_key(key_parts) -> str:
+    return hashlib.sha256(json.dumps(key_parts, default=str, ensure_ascii=False).encode()).hexdigest()[:16]
 
 
 def call(key_parts, contents, schema=None, model=None, tools=None, system=None, temperature=0.2):
+    """key_parts: a small JSON-able list identifying the request (e.g. ["lens", image_md5]).
+    The same key_parts return the same cached answer, so include everything that changes the output."""
     from google.genai import types
 
-    h = hashlib.sha256(json.dumps(key_parts, default=str, ensure_ascii=False).encode()).hexdigest()[:16]
-    path = os.path.join(CACHE, f"{h}.json")
+    path = os.path.join(CACHE, f"{cache_key(key_parts)}.json")
     if os.path.exists(path):
         with open(path, encoding="utf-8") as f:
             return json.load(f)
@@ -39,18 +69,16 @@ def call(key_parts, contents, schema=None, model=None, tools=None, system=None, 
     if schema:
         cfg.response_mime_type, cfg.response_schema = "application/json", schema
 
-    last_err = None
-    for attempt in range(4):
+    attempts = 4
+    for attempt in range(attempts):
         try:
-            client = _get_client(backup=attempt == 3)          # last try uses the backup key
-            r = client.models.generate_content(
-                model=model or os.getenv("GEMINI_MODEL"), contents=contents, config=cfg
-            )
-            out = r.parsed.model_dump() if schema else {"text": r.text}
+            client = _get_client(backup=attempt == attempts - 1)  # last try uses the backup key
+            r = client.models.generate_content(model=model or main_model(), contents=contents, config=cfg)
+            out = _to_json(r, schema)
             with open(path, "w", encoding="utf-8") as f:
                 json.dump(out, f, ensure_ascii=False)
             return out
-        except Exception as e:  # 429 / transient
-            last_err = e
-            time.sleep(2 ** attempt * 3)
-    raise last_err
+        except Exception as e:
+            if attempt == attempts - 1 or not _retryable(e):
+                raise
+            time.sleep(2 ** attempt * 3)  # 3s, 6s, 12s
