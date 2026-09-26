@@ -194,16 +194,36 @@ def seed(session: Session):
                           hard_thing_mr="घरची आठवण येते", hard_thing_en="I miss home", themes=["homesickness"]))
 
     # ---- self-checks (Oct): 6 deliberate gaps + 14 consistent ----
-    gap_pool = [s for s, (a, _) in current.items() if a in ("disengaged", "gradual_decline", "sudden_drop")]
-    ok_pool = [s for s, (a, _) in current.items() if a in ("steady", "noisy_normal")]
-    for sid in rng.sample(gap_pool, 6):               # self-rating "good" while the record is low
+    # Record levels use the same rule as perception.py: thirds of the current cohort's Oct values.
+    OCT = MONTHS.index("Oct")
+
+    def cuts(dim):
+        vals = sorted([ser[dim][OCT] for _, ser in current.values()] + [HERO["series"][dim][OCT]])
+        return vals[len(vals) // 3], vals[(2 * len(vals)) // 3]
+
+    yoga_cuts, acad_cuts = cuts("yoga_days"), cuts("academics_pct")
+
+    def level(v, c):
+        return 1 if v < c[0] else (3 if v >= c[1] else 2)
+
+    levels = {sid: (level(ser["yoga_days"][OCT], yoga_cuts), level(ser["academics_pct"][OCT], acad_cuts))
+              for sid, (_, ser) in current.items()}
+    # gap: the record is in the lower third on yoga or studies, but the student rates that area "good"
+    gap_pool = [sid for sid, (arch, _) in current.items()
+                if arch in ("disengaged", "gradual_decline", "sudden_drop") and 1 in levels[sid]]
+    gap_ids = rng.sample(gap_pool, min(6, len(gap_pool)))
+    for sid in gap_ids:
+        y, a_ = levels[sid]
         mr, en, th = rng.choice(HARD_THINGS[:6])
-        objs.append(SelfCheck(student_id=sid, month="Oct", yoga_self=3, studies_self=3,
-                              hard_thing_mr=mr, hard_thing_en=en, themes=th))
+        objs.append(SelfCheck(student_id=sid, month="Oct", yoga_self=3 if y == 1 else y,
+                              studies_self=3 if a_ == 1 else a_, hard_thing_mr=mr, hard_thing_en=en, themes=th))
+    # consistent: the student's own rating matches the record's level
+    ok_pool = [sid for sid, (arch, _) in current.items() if arch in ("steady", "noisy_normal")]
     for sid in rng.sample(ok_pool, 14):
+        y, a_ = levels[sid]
         mr, en, th = rng.choice(HARD_THINGS)
-        objs.append(SelfCheck(student_id=sid, month="Oct", yoga_self=rng.choice([2, 3]),
-                              studies_self=rng.choice([2, 3]), hard_thing_mr=mr, hard_thing_en=en, themes=th))
+        objs.append(SelfCheck(student_id=sid, month="Oct", yoga_self=y, studies_self=a_,
+                              hard_thing_mr=mr, hard_thing_en=en, themes=th))
 
     # ---- previous cohort (look-alikes + effect ledger) ----
     prev_mix = ["steady"] * 40 + ["noisy_normal"] * 24 + ["decliner"] * 56

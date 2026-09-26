@@ -4,6 +4,7 @@ from sqlmodel import Session, select
 
 import flags as flag_engine
 import effects as effect_ledger
+import perception
 import similarity
 import targets as target_engine
 from db import get_session
@@ -159,13 +160,53 @@ def targets(student_id: str, session: Session = Depends(get_session)):
 
 
 @router.get("/students/{student_id}/gap")
-def perception_gap(student_id: str):
-    _todo("perception_gap")  # selfcheck storage + gap calc (Aditya); theme tagging in ai/selfcheck.py (Om)
+def perception_gap(student_id: str, session: Session = Depends(get_session)):
+    """Perception Gap (H): the student's self-ratings vs the register on the same 3-level scale (relative to hostel
+    peers), with conversation starters where they differ by 2 levels, plus the student's own words."""
+    if session.get(Student, student_id) is None:
+        raise HTTPException(status_code=404, detail=f"Student {student_id} not found")
+    return perception.gaps_for(session, student_id)
+
+
+def _tag_selfcheck(text_mr: str, text_en: str) -> dict:
+    """Theme tagging is Om's (ai/selfcheck.py). Expected: tag(text: str) -> {hard_thing_en, themes[], ...}.
+    A tagging failure (no key, rate limit, stub) never blocks saving the student's self-check."""
+    text = (text_mr or text_en or "").strip()
+    if not text:
+        return {}
+    try:
+        from ai import selfcheck as ai_selfcheck
+        tag = getattr(ai_selfcheck, "tag", None)
+        return tag(text) if tag else {}
+    except Exception as e:  # noqa: BLE001
+        return {"tagging_error": str(e)[:200]}
 
 
 @router.post("/selfcheck")
-def add_selfcheck(payload: dict):
-    _todo("add_selfcheck")
+def add_selfcheck(payload: dict, session: Session = Depends(get_session)):
+    """Body: {student_id, month, yoga_self: 1-3, studies_self: 1-3, hard_thing_mr?, hard_thing_en?}.
+    One self-check per student per month (a resubmission replaces it). Themes are tagged if the AI tagger exists."""
+    sid, month = payload.get("student_id"), payload.get("month")
+    if session.get(Student, sid) is None:
+        raise HTTPException(status_code=404, detail=f"Student {sid} not found")
+    if month not in MONTHS:
+        raise HTTPException(status_code=422, detail=f"month must be one of {MONTHS}")
+    ratings = {k: payload.get(k) for k in ("yoga_self", "studies_self")}
+    if any(v not in (1, 2, 3) for v in ratings.values()):
+        raise HTTPException(status_code=422, detail="yoga_self and studies_self must be 1, 2 or 3")
+    mr, en = payload.get("hard_thing_mr") or "", payload.get("hard_thing_en") or ""
+    tags = _tag_selfcheck(mr, en)
+    sc = session.exec(select(SelfCheck).where(SelfCheck.student_id == sid, SelfCheck.month == month)).first()
+    sc = sc or SelfCheck(student_id=sid, month=month, **ratings)
+    sc.yoga_self, sc.studies_self = ratings["yoga_self"], ratings["studies_self"]
+    sc.hard_thing_mr = mr
+    sc.hard_thing_en = en or tags.get("hard_thing_en", "")
+    sc.themes = tags.get("themes", [])
+    session.add(sc)
+    session.commit()
+    session.refresh(sc)
+    return {**sc.model_dump(), "tagging": {k: v for k, v in tags.items() if k not in ("hard_thing_en", "themes")},
+            "gap": perception.gaps_for(session, sid)}
 
 
 @router.get("/insights/effects")

@@ -68,17 +68,17 @@
   "missing_months": [],
   "flags": [
     {
-      "type": "repeated_decline",
       "months": [
         "Jul",
         "Aug",
         "Sep",
         "Oct"
       ],
+      "type": "repeated_decline",
       "rule": "Yoga days fell 3 months in a row: 22 → 20 → 9 → 4 (Jul–Oct); each drop ≥ 3 pts, total ≥ 15 pts",
       "dismiss_reason": null,
+      "id": 223,
       "dimension": "yoga_days",
-      "id": 748,
       "values": [
         22.0,
         20.0,
@@ -88,15 +88,15 @@
       "status": "open"
     },
     {
-      "type": "sudden_change",
       "months": [
         "Aug",
         "Sep"
       ],
+      "type": "sudden_change",
       "rule": "Yoga days dropped 20 → 9 in Sep (37 pts, above this student's usual variation of 18 pts)",
       "dismiss_reason": null,
+      "id": 224,
       "dimension": "yoga_days",
-      "id": 749,
       "values": [
         20.0,
         9.0
@@ -104,17 +104,17 @@
       "status": "open"
     },
     {
-      "type": "improved_after_intervention",
       "months": [
         "Sep",
         "Oct",
         "Nov",
         "Dec"
       ],
+      "type": "improved_after_intervention",
       "rule": "Yoga days improved after 'yoga buddy' in Oct: 9 4 → 12 19 (+30 pts, 2-month average)",
       "dismiss_reason": null,
+      "id": 225,
       "dimension": "yoga_days",
-      "id": 750,
       "values": [
         9.0,
         4.0,
@@ -126,8 +126,8 @@
   ],
   "interventions": [
     {
-      "month": "Oct",
       "note": "Paired with S031 for morning yoga",
+      "month": "Oct",
       "type": "yoga_buddy",
       "by": "Mentor A"
     }
@@ -147,14 +147,14 @@
       "themes": [
         "homesickness"
       ],
-      "month": "Oct",
       "studies_self": 3,
+      "month": "Oct",
       "hard_thing_en": "I miss home"
     }
   ],
   "targets": [
     {
-      "flag_id": 748,
+      "flag_id": 223,
       "flag_type": "repeated_decline",
       "dimension": "yoga_days",
       "label": "Yoga days",

@@ -2,7 +2,20 @@
 
 Update this at every phase gate: what's done, what's in progress, what's next, and how to run it.
 
-## Status: P3 backend (Aditya) done
+## Status: P4 backend (Aditya) done
+
+### Aditya P4 (done)
+- **Effect Ledger**: `effects.py` + `GET /insights/effects`. For each intervention type in the previous cohort, it compares the change on the student's most-declined area (2 months after vs 2 up to it) with the 3 most similar unhelped students. Returns rows `{type, n_treated, n_controls, treated_change_pts, control_change_pts, effect_pts, treated_recovered_pct, control_recovered_pct, dimensions}` plus `headline` and `method`. Current headline: "Yoga buddy: +21 pts vs −4 pts for similar students who got no intervention (n=8, indicative)".
+  - ⚠ **Pitch honestly:** `seed.py` sets each intervention's recovery odds, so on this data the ledger recovers what we planted. Demo the **method** ("VSS learns what works from its own records"), not the numbers as a finding.
+- **Next-Month Targets**: `targets.py` + `GET /students/{id}/target`, also included in `/journey` as `targets`. One target per area, from its latest open concern flag: `{flag_id, flag_type, dimension, label, month, clear_if, goal, actual, status: met|not met|pending, text}`. Hero: "12 yoga days or more in Nov would clear this flag", actual 12, so it's **met**.
+- **Self-Check + Perception Gap**: `perception.py`.
+  - `POST /selfcheck` body `{student_id, month, yoga_self 1-3, studies_self 1-3, hard_thing_mr?, hard_thing_en?}`. One per student per month (a resubmission replaces it). Returns the saved check + `gap`.
+  - `GET /students/{id}/gap` returns, per month, `areas[]` `{area, self_label, record_value, record_label, gap, starter}` + `student_words` + `has_gap`. The record level is the lower / middle / upper third of the hostel that month; a starter appears when self and record differ by 2 levels.
+  - Seeded check: 6/6 planted gaps surfaced, 0/14 consistent self-checks falsely flagged. Hero: "Rahul rates yoga 'good'; the register shows 4/30 yoga days in Oct (lower third of the hostel)."
+  - **Om:** `POST /selfcheck` calls `ai.selfcheck.tag(text: str) -> {"hard_thing_en": str, "themes": [str], "needs_human_followup": bool}` if you define it (Flash-Lite, prompt in PLAN G.4). Until then themes stay `[]`. Errors never block saving.
+- **Ayush:** new mocks `effects.json`, `gap_S012.json`; `journey_S012.json` refreshed (now has real `targets`).
+
+## Earlier: P3 backend (Aditya) done
 
 ### Aditya P3 (done)
 - `similarity.py` + `GET /students/{id}/lookalikes?k=5&upto=Oct`: Look-alike Journeys.
@@ -85,7 +98,7 @@ Every row has all 6 dimensions in `cells`. Show `reasons` on hover. A null value
 - `frontend/src/mocks/journey_S012.json`: hero student mock matching the Journey contract
 
 ### Next (P1 Foundation, 10:00–11:00)
-- **Aditya:** ✅ P1–P3 done. Next is P4: `effects.py` (Effect Ledger), `targets.py` (Next-Month Target), and the Self-Check API + perception gap.
+- **Aditya:** ✅ P1–P4 done. Next: P5 fairness parity (stretch), then P6 proof (eval numbers are ready in `data/eval_report.json`; 20-student timing test).
 - **Om:** code done (see above). Remaining: add the key to `.env`, then run `python -m ai.check_gemini` and a real photo through `/capture/register`. Next is P3: Review Pack + `factcheck.py`.
 - **Ayush:** create the Vite React TS app in `frontend/` (see frontend/README.md), routing, and render the Student Journey from the mock
 
