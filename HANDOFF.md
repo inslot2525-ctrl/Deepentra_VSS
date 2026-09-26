@@ -23,15 +23,21 @@ Update this at every phase gate: what's done, what's in progress, what's next, a
 - `db.py` now uses an absolute DB path.
 - **Real-data anchoring:** baselines (academics %, attendance %, gender) come from 187 real rural students in the UCI Student Performance dataset (`data/external/`); see its README. New field `Student.source_ref` (not exposed by the API). **After pulling, run `python seed.py` once**, because the schema changed.
 
-### Om P1 (code done; live Gemini check pending the API key)
+### Om P1 (done, verified with a live key)
+- ⚠️ **Everyone: update your `.env`.** `gemini-2.5-flash` and `gemini-2.5-flash-lite` now return 404 "no longer available to new users". Use:
+  ```
+  GEMINI_MODEL=gemini-3.8-flash
+  GEMINI_LITE=gemini-3.5-flash-lite
+  ```
+  (`.env.example` and the defaults in `gemini.py` are updated.)
 - `ai/gemini.py` hardened:
   - only 429/5xx errors are retried (a bad model name fails fast)
-  - no wasted sleep after the last attempt
+  - Gemini gives bursty `503 high demand` errors (seen live). `call()` now tries the requested model twice, then falls back to Flash-Lite, and uses the backup key on the last try
   - falls back to the primary key when `GEMINI_API_KEY_BACKUP` is empty
   - handles dict/None `parsed`
   - use `main_model()` / `lite_model()`
-- `ai/check_gemini.py`: `cd backend && python -m ai.check_gemini` lists the Flash models the key can use and makes one live call to each of `GEMINI_MODEL` and `GEMINI_LITE`. **Run this at 9:30.** Note: `gemini-2.5-flash-lite` is announced to retire on 2026-10-20.
-- Register Lens (P2 item, started early) works end-to-end, with Gemini stubbed in tests:
+- `ai/check_gemini.py`: `cd backend && python -m ai.check_gemini` lists the Flash models the key can use and makes one live call to each of `GEMINI_MODEL` and `GEMINI_LITE`. Rerun it before the demo.
+- Register Lens (P2 item, started early) works end-to-end. **Live test:** a synthetic register image (3 students × 6 columns, with Devanagari digits) was read with 18/18 cells correct and 0 amber, in about 7–16 s; the cached rerun is instant. `/capture/register` returns 503 "try again" if Gemini is down:
   - `POST /capture/register` (multipart `image`; JPEG/PNG/WEBP/HEIC) returns a preview; nothing is saved at this step
   - `POST /capture/confirm` upserts rows into `Avlokan` with `source='register_lens'`
   - A cell is **amber** when:

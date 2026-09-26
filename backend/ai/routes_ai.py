@@ -1,5 +1,6 @@
 """AI API routes. Owner: Om. Prompts and schemas: docs/PLAN.md Part G."""
 from fastapi import APIRouter, Depends, HTTPException, UploadFile
+from google.genai import errors as genai_errors
 from sqlmodel import Session, select
 
 from ai import register_lens
@@ -29,8 +30,8 @@ async def capture_register(image: UploadFile, session: Session = Depends(get_ses
     known_ids = set(session.exec(select(Student.id)).all())
     try:
         return register_lens.read_register(data, mime, known_ids)
-    except RuntimeError as e:  # DEMO_MODE cache miss or missing key
-        raise HTTPException(503, str(e))
+    except (RuntimeError, genai_errors.APIError) as e:  # DEMO_MODE cache miss, missing key, Gemini overloaded
+        raise HTTPException(503, f"Register Lens unavailable, try again: {e}")
 
 
 @router.post("/capture/confirm")

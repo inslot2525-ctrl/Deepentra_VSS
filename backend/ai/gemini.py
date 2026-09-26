@@ -15,11 +15,11 @@ _clients: dict = {}
 
 
 def main_model() -> str:
-    return os.getenv("GEMINI_MODEL") or "gemini-2.5-flash"
+    return os.getenv("GEMINI_MODEL") or "gemini-3.8-flash"
 
 
 def lite_model() -> str:
-    return os.getenv("GEMINI_LITE") or "gemini-2.5-flash-lite"
+    return os.getenv("GEMINI_LITE") or "gemini-3.5-flash-lite"
 
 
 def _get_client(backup: bool = False):
@@ -69,16 +69,18 @@ def call(key_parts, contents, schema=None, model=None, tools=None, system=None, 
     if schema:
         cfg.response_mime_type, cfg.response_schema = "application/json", schema
 
-    attempts = 4
-    for attempt in range(attempts):
+    # Gemini returns 503 "high demand" in bursts, often per model: two tries on the requested model,
+    # then fall back to Flash-Lite, and use the backup key on the last try.
+    m = model or main_model()
+    plan = [(m, False), (m, False), (lite_model(), False), (lite_model(), True)]
+    for i, (use_model, backup) in enumerate(plan):
         try:
-            client = _get_client(backup=attempt == attempts - 1)  # last try uses the backup key
-            r = client.models.generate_content(model=model or main_model(), contents=contents, config=cfg)
+            r = _get_client(backup).models.generate_content(model=use_model, contents=contents, config=cfg)
             out = _to_json(r, schema)
             with open(path, "w", encoding="utf-8") as f:
                 json.dump(out, f, ensure_ascii=False)
             return out
         except Exception as e:
-            if attempt == attempts - 1 or not _retryable(e):
+            if i == len(plan) - 1 or not _retryable(e):
                 raise
-            time.sleep(2 ** attempt * 3)  # 3s, 6s, 12s
+            time.sleep(2 ** i * 2)  # 2s, 4s, 8s

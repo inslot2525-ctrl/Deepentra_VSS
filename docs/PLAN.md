@@ -159,8 +159,8 @@ npm create vite@latest frontend -- --template react-ts && cd frontend && npm i r
 ```
 GEMINI_API_KEY=...
 GEMINI_API_KEY_BACKUP=...
-GEMINI_MODEL=gemini-2.5-flash       # verify at 9:30
-GEMINI_LITE=gemini-2.5-flash-lite
+GEMINI_MODEL=gemini-3.8-flash       # verified: 2.5 models are closed to new keys
+GEMINI_LITE=gemini-3.5-flash-lite
 DEMO_MODE=0
 ```
 
