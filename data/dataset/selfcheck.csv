@@ -1,0 +1,23 @@
+﻿id,student_id,month,yoga_self,studies_self,hard_thing_mr,hard_thing_en,themes
+1,S012,Oct,3,3,घरची आठवण येते,I miss home,"[""homesickness""]"
+2,S017,Oct,3,3,घरी पैशांची अडचण आहे,There is a money problem at home,"[""finances"", ""family""]"
+3,S046,Oct,3,3,कामाचे तास जास्त आहेत,The work hours are too long,"[""workload""]"
+4,S051,Oct,3,2,इंग्रजीत शिकवलेले समजत नाही,I don't understand lessons taught in English,"[""academics_difficulty""]"
+5,S047,Oct,3,2,कॉलेजचा अभ्यास कठीण वाटतो,College studies feel hard,"[""academics_difficulty""]"
+6,S026,Oct,3,3,घरची आठवण येते,I miss home,"[""homesickness""]"
+7,S008,Oct,3,2,इंग्रजीत शिकवलेले समजत नाही,I don't understand lessons taught in English,"[""academics_difficulty""]"
+8,S059,Oct,3,2,कामाचे तास जास्त आहेत,The work hours are too long,"[""workload""]"
+9,S058,Oct,1,2,इंग्रजीत शिकवलेले समजत नाही,I don't understand lessons taught in English,"[""academics_difficulty""]"
+10,S022,Oct,2,1,घरी पैशांची अडचण आहे,There is a money problem at home,"[""finances"", ""family""]"
+11,S056,Oct,2,3,सगळं ठीक आहे,Everything is fine,[]
+12,S028,Oct,1,2,सगळं ठीक आहे,Everything is fine,[]
+13,S001,Oct,3,3,कामाचे तास जास्त आहेत,The work hours are too long,"[""workload""]"
+14,S027,Oct,2,2,कामाचे तास जास्त आहेत,The work hours are too long,"[""workload""]"
+15,S024,Oct,3,3,इंग्रजीत शिकवलेले समजत नाही,I don't understand lessons taught in English,"[""academics_difficulty""]"
+16,S049,Oct,3,2,घरी पैशांची अडचण आहे,There is a money problem at home,"[""finances"", ""family""]"
+17,S060,Oct,3,3,तब्येत बरी नव्हती,My health was not good,"[""health""]"
+18,S032,Oct,3,3,इंग्रजीत शिकवलेले समजत नाही,I don't understand lessons taught in English,"[""academics_difficulty""]"
+19,S007,Oct,2,2,घरची आठवण येते,I miss home,"[""homesickness""]"
+20,S018,Oct,3,1,कॉलेजचा अभ्यास कठीण वाटतो,College studies feel hard,"[""academics_difficulty""]"
+21,S013,Oct,3,3,घरी पैशांची अडचण आहे,There is a money problem at home,"[""finances"", ""family""]"
+22,S012,Dec,3,1,,,[]
