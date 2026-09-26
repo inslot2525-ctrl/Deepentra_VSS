@@ -1,0 +1,75 @@
+"""Data model (docs/PLAN.md Part D). Owner: Aditya. Change fields only by agreement; the frontend contract depends on them."""
+from typing import Optional
+from sqlmodel import SQLModel, Field, Column, JSON
+
+MONTHS = ["Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+DIMENSIONS = [
+    "academics_pct", "class_attendance_pct", "yoga_days",
+    "earn_learn_hrs", "volunteering_count", "duty_completion_pct",
+]
+
+
+class Student(SQLModel, table=True):
+    id: str = Field(primary_key=True)          # e.g. "S012"
+    alias: str                                 # always ends with "(DUMMY)"
+    hostel: str
+    gender: str
+    year: str
+    course: str
+    cohort: str = "current"                    # "current" | "previous"
+    archetype: Optional[str] = None            # seeded ground-truth label (eval only; never shown in the UI)
+
+
+class Avlokan(SQLModel, table=True):
+    id: Optional[int] = Field(default=None, primary_key=True)
+    student_id: str = Field(index=True, foreign_key="student.id")
+    month: str
+    academics_pct: Optional[float] = None
+    class_attendance_pct: Optional[float] = None
+    yoga_days: Optional[float] = None
+    earn_learn_hrs: Optional[float] = None
+    volunteering_count: Optional[float] = None
+    duty_completion_pct: Optional[float] = None
+    remark: Optional[str] = None
+    source: str = "seed"                       # seed | form | csv | register_lens
+
+
+class Intervention(SQLModel, table=True):
+    id: Optional[int] = Field(default=None, primary_key=True)
+    student_id: str = Field(index=True, foreign_key="student.id")
+    month: str
+    type: str                                  # yoga_buddy | mentor_call | study_group | parent_call | other
+    note: str = ""
+    by: str = ""
+
+
+class Note(SQLModel, table=True):
+    id: Optional[int] = Field(default=None, primary_key=True)
+    student_id: str = Field(index=True, foreign_key="student.id")
+    month: str
+    text_mr: str = ""
+    text_en: str = ""
+    source: str = "form"                       # form | voice
+
+
+class SelfCheck(SQLModel, table=True):
+    id: Optional[int] = Field(default=None, primary_key=True)
+    student_id: str = Field(index=True, foreign_key="student.id")
+    month: str
+    yoga_self: int                             # 1 poor, 2 okay, 3 good
+    studies_self: int
+    hard_thing_mr: str = ""
+    hard_thing_en: str = ""
+    themes: list[str] = Field(default_factory=list, sa_column=Column(JSON))
+
+
+class Flag(SQLModel, table=True):
+    id: Optional[int] = Field(default=None, primary_key=True)
+    student_id: str = Field(index=True, foreign_key="student.id")
+    type: str                                  # repeated_decline | sudden_change | missing_participation | improved_after_intervention
+    dimension: str
+    months: list[str] = Field(default_factory=list, sa_column=Column(JSON))
+    values: list[float] = Field(default_factory=list, sa_column=Column(JSON))
+    rule: str
+    status: str = "open"                       # open | dismissed
+    dismiss_reason: Optional[str] = None

@@ -32,7 +32,23 @@ Read this first. The full plan is in `docs/PLAN.md`; the current status is in `H
 | `frontend/` | Ayush | all pages |
 | `docs/`, `CLAUDE.md` | anyone, but say so in the team chat | |
 
-`backend/main.py` is shared. Add routes via `APIRouter` in your own module and include them in `main.py` with a one-line change, so you don't collide with a teammate.
+`backend/main.py` is already wired. Aditya's endpoints go in `backend/routes_core.py` and Om's in `backend/ai/routes_ai.py`; both routers are already included, so **no one needs to edit `main.py`**. Every endpoint exists as a stub that returns 501 "TODO". Replace the stub body; don't rename paths.
+
+## Architecture (docs/PLAN.md Part D)
+```
+backend/
+  main.py            wired app (don't edit)        db.py        SQLite engine + session
+  models.py          tables: Student, Avlokan, Intervention, Note, SelfCheck, Flag (the contract)
+  config.yaml        flag thresholds, normalisation, target goal, top_k
+  routes_core.py     Aditya: /students, /journey, /flags, /interventions, /lookalikes, /target, /gap, /selfcheck, /insights/*
+  seed.py flags.py similarity.py effects.py targets.py fairness.py eval.py     Aditya
+  ai/routes_ai.py    Om: /capture/register, /capture/confirm, /voice, /ask, /review/{id}, /students/{id}/meeting-card, /tone
+  ai/gemini.py       Om: the ONLY Gemini entry point (cache, retry, backup key, DEMO_MODE)
+  ai/register_lens.py voice.py tools.py copilot.py review_pack.py factcheck.py selfcheck.py tone.py    Om
+frontend/            Ayush: Vite React TS app; mock data in src/mocks/journey_S012.json (matches the Journey contract)
+data/                register photos, voice clip, cache/ (git-ignored), eval_report.json
+```
+Each stub file's docstring states its spec and points to the relevant part of docs/PLAN.md.
 
 ## The API contract is fixed. Change it only by agreement.
 The journey JSON is in `docs/PLAN.md` Part D. The frontend builds against mocks in `frontend/src/mocks/` until the backend is ready.

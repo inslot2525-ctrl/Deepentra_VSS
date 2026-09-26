@@ -1,0 +1,30 @@
+# Flag thresholds (docs/PLAN.md Part E). Tunable per hostel. Days/hours are normalised to 0-100 before rules run.
+flags:
+  repeated_decline:
+    min_consecutive_drops: 2
+    min_drop_pts: 3
+    slope_3m_pts_per_month: -4
+  sudden_change:
+    sigma_multiplier: 2
+    min_abs_change_pts: 15
+  missing_participation:
+    yoga_days_below: 4
+    earn_learn_hrs_zero: true
+    volunteering_zero_months: 2
+  improved_after_intervention:
+    window_months: 2
+    min_gain_pts: 10
+
+normalise:
+  yoga_days_max: 30
+  earn_learn_hrs_max: 40
+  volunteering_count_max: 8
+
+targets:
+  humane_yoga_goal_days: 12
+
+lookalikes:
+  top_k: 5
+
+fairness:
+  highlight_ratio: 1.5

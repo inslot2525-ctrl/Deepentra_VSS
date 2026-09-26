@@ -1,0 +1,153 @@
+{
+  "student": {
+    "id": "S012",
+    "alias": "Rahul P. (DUMMY)",
+    "hostel": "H2",
+    "gender": "M",
+    "year": "FY",
+    "course": "B.Sc"
+  },
+  "months": [
+    "Jul",
+    "Aug",
+    "Sep",
+    "Oct",
+    "Nov",
+    "Dec"
+  ],
+  "series": {
+    "academics_pct": [
+      72,
+      70,
+      68,
+      58,
+      61,
+      66
+    ],
+    "class_attendance_pct": [
+      92,
+      90,
+      86,
+      74,
+      80,
+      88
+    ],
+    "yoga_days": [
+      22,
+      20,
+      9,
+      4,
+      12,
+      19
+    ],
+    "earn_learn_hrs": [
+      24,
+      22,
+      20,
+      12,
+      18,
+      22
+    ],
+    "volunteering_count": [
+      3,
+      3,
+      2,
+      0,
+      1,
+      2
+    ],
+    "duty_completion_pct": [
+      95,
+      95,
+      90,
+      70,
+      85,
+      92
+    ]
+  },
+  "flags": [
+    {
+      "id": 7,
+      "type": "repeated_decline",
+      "dimension": "yoga_days",
+      "months": [
+        "Aug",
+        "Sep",
+        "Oct"
+      ],
+      "values": [
+        20,
+        9,
+        4
+      ],
+      "rule": "2+ consecutive drops >= 3",
+      "status": "open"
+    },
+    {
+      "id": 8,
+      "type": "sudden_change",
+      "dimension": "academics_pct",
+      "months": [
+        "Sep",
+        "Oct"
+      ],
+      "values": [
+        68,
+        58
+      ],
+      "rule": "|change| > max(2 sigma, 15 pts)",
+      "status": "open"
+    },
+    {
+      "id": 9,
+      "type": "improved_after_intervention",
+      "dimension": "yoga_days",
+      "months": [
+        "Nov",
+        "Dec"
+      ],
+      "values": [
+        12,
+        19
+      ],
+      "rule": "mean(post 2) - mean(pre 2) >= 10",
+      "status": "open"
+    }
+  ],
+  "interventions": [
+    {
+      "month": "Oct",
+      "type": "yoga_buddy",
+      "note": "Paired with S031 for morning yoga",
+      "by": "Mentor A"
+    }
+  ],
+  "notes": [
+    {
+      "month": "Oct",
+      "text_mr": "राहुलला योगासाठी मित्रासोबत जोडले.",
+      "text_en": "Paired Rahul with a friend for yoga.",
+      "source": "voice"
+    }
+  ],
+  "selfchecks": [
+    {
+      "month": "Oct",
+      "yoga_self": 3,
+      "studies_self": 3,
+      "hard_thing_mr": "घरची आठवण येते",
+      "hard_thing_en": "I miss home",
+      "themes": [
+        "homesickness"
+      ]
+    }
+  ],
+  "targets": [
+    {
+      "flag_id": 7,
+      "dimension": "yoga_days",
+      "month": "Nov",
+      "clear_if": ">= 12"
+    }
+  ]
+}

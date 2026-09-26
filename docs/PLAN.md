@@ -1,5 +1,5 @@
 # Avlokan Setu: Build Plan, Ideation, Roadmap and AI Playbook
-**Team FORT: Aditya Chimurkar, Ayush Soma, Om Agnihotri**
+**Team FORT: Aditya Chimurkar, Om Soma, Ayush Agnihotri**
 **Event:** deepEntra BuildFest, 26 Sep 2026, VSS, SB Road, Pune (report by 9:30 AM)
 **Problem:** HES-01, VSS Avlokan Intelligence & Student Development Early-Warning System
 **Constraints:** about 8 hours · React + FastAPI · Gemini free tier is the only AI
@@ -90,7 +90,7 @@ Hero student **S012 Rahul P. (DUMMY)**:
 
 ## Part C: Phase-wise roadmap for tomorrow
 Build window assumed ≈ 10:00–18:00; shift everything if the organisers announce different timings.
-**Roles:** Aditya does backend + analytics · Ayush does frontend · Om does AI modules. Collaboration runs through the shared GitHub repo plus CLAUDE.md and HANDOFF.md.
+**Roles:** Aditya does core backend + analytics (`backend/`) · Om does the AI backend (`backend/ai/`) · Ayush does frontend (`frontend/`). Collaboration runs through the shared GitHub repo plus CLAUDE.md and HANDOFF.md.
 
 | Phase | Time | Goal | Aditya | Ayush | Om | **Gate (must be true to move on)** |
 |---|---|---|---|---|---|---|
@@ -135,14 +135,16 @@ Build window assumed ≈ 10:00–18:00; shift everything if the organisers annou
 
 ### Folder layout
 ```
-avlokan-setu/
-  CLAUDE.md  HANDOFF.md  docs/PLAN.md  .env.example  .gitignore
-  backend/
-    main.py · db.py · models.py · seed.py · config.yaml
-    flags.py · similarity.py · effects.py · targets.py · fairness.py · eval.py
-    ai/gemini.py · ai/register_lens.py · ai/voice.py · ai/copilot.py · ai/tools.py
-    ai/review_pack.py · ai/factcheck.py · ai/selfcheck.py · ai/tone.py
-  frontend/  (Vite + React + TS + Tailwind + Recharts)
+Deepentra_VSS/   (https://github.com/inslot2525-ctrl/Deepentra_VSS)
+  CLAUDE.md  HANDOFF.md  docs/PLAN.md  docs/ROADMAP.md  .env.example  .gitignore
+  backend/                                   (Aditya + Om)
+    main.py        both routers already wired; nobody edits it
+    db.py · models.py · config.yaml
+    routes_core.py (Aditya)  seed.py · flags.py · similarity.py · effects.py · targets.py · fairness.py · eval.py
+    ai/routes_ai.py (Om)     ai/gemini.py · register_lens.py · voice.py · tools.py · copilot.py
+                             review_pack.py · factcheck.py · selfcheck.py · tone.py
+  frontend/                                  (Ayush: Vite + React + TS + Tailwind + Recharts)
+    src/mocks/journey_S012.json   hero student mock (matches the Journey contract)
     pages: Overview · Student · Capture · SelfCheck · Ask · Review · Insights
   data/      register_clean.jpg · register_messy.jpg · voice_demo.webm · cache/*.json · eval_report.json
 ```
