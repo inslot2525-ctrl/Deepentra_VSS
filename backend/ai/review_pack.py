@@ -101,6 +101,7 @@ def generate(j: dict) -> dict:
         schema=ReviewPack,
         system=SYSTEM,
         model=gemini.lite_model(),
+        demo_key=["review", data["student"]["id"], PROMPT_VERSION],
     )
 
 

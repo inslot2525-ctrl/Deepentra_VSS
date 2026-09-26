@@ -64,6 +64,7 @@ def check_tone(text: str, student_id: Optional[str] = None, series: Optional[dic
               + (f"Student {student_id}'s record, by dimension and month (missing months left out):\n"
                  f"{json.dumps(record, ensure_ascii=False)}" if record else "No record provided: the rewrite has no numbers."))
     out = gemini.call(["tone", text, student_id, str(series), PROMPT_VERSION], prompt, schema=ToneCheck,
+                      demo_key=["tone", text, student_id, PROMPT_VERSION],
                       system=SYSTEM, model=gemini.lite_model(), temperature=0)
 
     issues = list(out.get("issues", []))

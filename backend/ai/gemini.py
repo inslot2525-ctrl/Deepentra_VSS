@@ -57,19 +57,35 @@ def cache_key(key_parts) -> str:
     return hashlib.sha256(json.dumps(key_parts, default=str, ensure_ascii=False).encode()).hexdigest()[:16]
 
 
+def _save(path: str, out):
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(out, f, ensure_ascii=False)
+
+
 def call(key_parts, contents, schema=None, model=None, tools=None, system=None, temperature=0.2,
-         timeout_s=15, postprocess=None):
+         timeout_s=15, postprocess=None, demo_key=None):
     """key_parts: a small JSON-able list identifying the request (e.g. ["lens", image_md5]).
     The same key_parts return the same cached answer, so include everything that changes the output.
     timeout_s: per attempt. Gemini normally answers in 1-5 s but sometimes hangs; a short timeout moves on sooner.
-    postprocess(response) -> JSON-able: what to cache instead of the text/schema (e.g. tool-call history)."""
+    postprocess(response) -> JSON-able: what to cache instead of the text/schema (e.g. tool-call history).
+    demo_key: a stable key WITHOUT the data fingerprint (e.g. ["ask", question]). Every answer is also stored
+    under it, and in DEMO_MODE only, an exact-key miss falls back to it. That way a demo action that changes
+    the data (saving a voice note) can't cause a cache miss mid-demo. Callers re-check fallback answers
+    against the live DB (factcheck / receipt verifier), so a stale number shows up as unverified."""
     from google.genai import types
 
     path = os.path.join(CACHE, f"{cache_key(key_parts)}.json")
+    demo_path = os.path.join(CACHE, f"demo_{cache_key(demo_key)}.json") if demo_key else None
     if os.path.exists(path):
         with open(path, encoding="utf-8") as f:
-            return json.load(f)
+            out = json.load(f)
+        if demo_path and not os.path.exists(demo_path):
+            _save(demo_path, out)
+        return out
     if os.getenv("DEMO_MODE") == "1":
+        if demo_path and os.path.exists(demo_path):
+            with open(demo_path, encoding="utf-8") as f:
+                return json.load(f)
         raise RuntimeError(f"DEMO_MODE: no cached response for {key_parts[:1]}")
 
     cfg = types.GenerateContentConfig(system_instruction=system, tools=tools, temperature=temperature,
@@ -85,8 +101,9 @@ def call(key_parts, contents, schema=None, model=None, tools=None, system=None, 
         try:
             r = _get_client(backup).models.generate_content(model=use_model, contents=contents, config=cfg)
             out = postprocess(r) if postprocess else _to_json(r, schema)
-            with open(path, "w", encoding="utf-8") as f:
-                json.dump(out, f, ensure_ascii=False)
+            _save(path, out)
+            if demo_path:
+                _save(demo_path, out)  # the latest live answer wins
             return out
         except Exception as e:
             if i == len(plan) - 1 or not _retryable(e):

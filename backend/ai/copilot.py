@@ -116,6 +116,20 @@ def verify(text: str, tool_outputs: list) -> dict:
     }
 
 
+def _fresh_outputs(raw: dict) -> list:
+    """Re-run the tool calls Gemini made against the live DB (they're cheap read-only queries), so receipts are
+    checked against today's data even when the answer came from the cache. Falls back to the recorded outputs
+    only if a call can't be replayed."""
+    by_name = {f.__name__: f for f in tools.TOOLS}
+    fresh = []
+    for c in raw.get("tool_calls", []):
+        try:
+            fresh.append({"name": c["name"], "response": {"result": by_name[c["name"]](**c["args"])}})
+        except Exception:  # noqa: BLE001
+            return raw.get("tool_outputs", [])
+    return fresh
+
+
 def ask(question: str) -> dict:
     question = (question or "").strip()
     if not question:
@@ -132,8 +146,9 @@ def ask(question: str) -> dict:
         model=gemini.lite_model(),
         timeout_s=20,
         postprocess=_postprocess,
+        demo_key=["ask", question, PROMPT_VERSION],
     )
-    out = verify(raw["text"], raw["tool_outputs"])
+    out = verify(raw["text"], _fresh_outputs(raw))
     out["tools_used"] = raw["tool_calls"]
     out["model"] = gemini.lite_model()
     return out

@@ -2,7 +2,7 @@
 
 Update this at every phase gate: what's done, what's in progress, what's next, and how to run it.
 
-## Status: VSS review cycle integrated (Aditya), from VSS member feedback · P5 AI (Om) done: voice notes + Tone Guard
+## Status: VSS review cycle integrated (Aditya), from VSS member feedback · P6 AI (Om): offline demo ready (python -m ai.prewarm)
 
 ### What VSS told us
 A monthly grade card is generated, and the cards accumulate over 6 months. At the six-month re-interview the mentor decides whether the student stays (misbehaviour and no attendance are the main reasons to leave) and writes a report/suggestion.
@@ -79,6 +79,23 @@ A monthly grade card is generated, and the cards accumulate over 6 months. At th
   - Answers are cached per question + a data fingerprint, so they never go stale after edits.
 - **`gemini.py`**: the SDK's hidden retries are now off (one call had taken 76 s). There is a per-call timeout (15 s for text, 45 s for Register Lens), and then the fallback to Flash-Lite.
 - **Aditya:** `demo_check.py` crashes on Windows consoles at the "→" character (cp1252). Run it with `PYTHONIOENCODING=utf-8`, or add `sys.stdout.reconfigure(encoding="utf-8")` at the top. With that, E (Ask), F (Review) and J (Meeting Card) PASS. F2 "0 removed" is honest: the model now gets the numbers right, so we're not forcing an error.
+
+### Om P6 (offline demo ready)
+- **`python -m ai.prewarm`** (from `backend/`, needs the key, about 1 min) warms every demo input:
+  - Ask: `DEMO_QUESTIONS`, including demo_check's Marathi question
+  - Review Pack for S012/S008/S017/S003/S025, plus the Meeting Card
+  - the voice clip (not saved)
+  - Tone Guard: `DEMO_NOTES`
+  - self-check texts
+  - register photos, once they exist
+  - Result: 20/20 warmed. Then `DEMO_MODE=1 python demo_check.py` gives Core ALL PASS, and E/F/J PASS **offline**.
+  - **Run prewarm on the laptop that runs the demo**, because `data/cache/` is git-ignored.
+- **Ayush:** use `ai/prewarm.py`'s `DEMO_QUESTIONS` as the Ask page's suggestion chips and `DEMO_NOTES` for the Tone Guard demo. Any other question returns 503 in DEMO_MODE; show "offline: try a suggested question".
+- **Demo actions can't break offline mode.** Every answer is also stored under a stable demo key without the data fingerprint. So after the voice note, the intervention or a register confirm changes the data, Ask/Review/Tone still load in `DEMO_MODE`, and they're re-checked against the live DB:
+  - `/ask` now replays Gemini's recorded tool calls against the live DB before verifying receipts (always, not just offline);
+  - the Review Pack is fact-checked live, as before.
+  - Tested offline with no network: voice note saved, `parent_call` logged, then S012 Oct yoga corrected 4→5 via `/capture/confirm`. Ask marks the "4 days" sentence red, and the Review **removes 2 sentences ("yoga_days in Oct is 5, not 4")**.
+  - **That's the real "This sentence was removed" demo moment:** correct a register value, then open the review.
 
 ### Om P5 (done, live-tested)
 - **Bol voice notes**: `POST /voice?student_id=S012[&month=Oct][&save=true][&confirm_name=false]`, multipart `audio` (mp3/webm/wav/m4a/ogg).
