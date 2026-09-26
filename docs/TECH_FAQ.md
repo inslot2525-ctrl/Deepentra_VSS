@@ -11,8 +11,8 @@ are in [JUDGE_FAQ.md](JUDGE_FAQ.md). File paths are relative to the repo root.
 
 | Layer | Tech |
 |---|---|
-| Backend | Python 3.11+, FastAPI, SQLModel on SQLite, pandas/numpy |
-| AI | Google Gemini via `google-genai`: `gemini-3.5-flash-lite` for most calls, `gemini-3.8-flash` for voice |
+| Backend | Python 3.11+, FastAPI, SQLModel on SQLite; data processing uses only the Python standard library (`csv`, `re`, `statistics`); no pandas |
+| AI | Google Gemini via `google-genai`: `gemini-3.5-flash-lite` for most calls, `gemini-3.8-flash` for voice and register photos |
 | Frontend | Vite, React 19, TypeScript, Tailwind v4, Recharts, react-router |
 
 Model names live in `.env`, not in the code.

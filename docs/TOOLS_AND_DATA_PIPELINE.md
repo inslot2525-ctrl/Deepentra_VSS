@@ -23,8 +23,22 @@ Formulas are in [TECH_EXPLAINED.md](TECH_EXPLAINED.md); short answers are in [TE
 | **python-dotenv** | Loads the API key and model names from `.env` | Secrets stay out of the code and out of git |
 | **`csv`, `statistics`, `hashlib`, `re`** (Python standard library) | CSV parsing, means and standard deviations, cache keys, text checks | No heavy dependencies needed for the maths |
 
-`pandas` and `numpy` are listed in `requirements.txt` from the original plan, but the core maths uses only the standard
-library.
+> **Is pandas used? No.** `pandas` and `numpy` are listed in `requirements.txt` from the original plan, but **no code
+> imports them**. All data processing (CSV parsing, cleaning, validation, flag maths) uses the Python standard library,
+> with Pydantic/SQLModel for typed records. Why: the data is small (about 8k monthly rows), every rule is simple
+> row-by-row arithmetic, and plain Python keeps each step readable and easy to explain line by line.
+
+**Which library does which processing step:**
+
+| Step | Photo upload | CSV upload |
+|---|---|---|
+| Receive the file | FastAPI `UploadFile` (python-multipart) | same |
+| Read the table | **Gemini vision** (`google-genai`) → JSON forced into a **Pydantic** schema (`TableRead`) | Python **`csv`** (`csv.Sniffer` detects the delimiter) + `bytes.decode` (UTF-8 / cp1252) |
+| Map columns | Gemini's suggestion, checked against the allowed fields + **`re`** synonym patterns | **`re`** + exact-name lookup (no AI) |
+| Clean values | **`re`** (first number in the text) + `str.translate` (Devanagari → Arabic digits) | same |
+| Validate | plain Python rules in `register_lens.validate()` (range, type, duplicates, student, month) | same function |
+| Store | **SQLModel** → SQLite, after the mentor confirms | same |
+| Analyse (flags etc.) | **`statistics`** (mean, population std-dev), plain arithmetic | same |
 
 ## 1.2 AI
 
@@ -256,6 +270,11 @@ layout. It goes through the same validation and confirmation.
 **"What about duplicates?"**
 The same student and month twice with the same value: kept once. With different values: marked amber showing both,
 and the mentor decides.
+
+**"Do you use pandas for cleaning?"**
+No. It's plain Python: `csv` to parse, `re` and `str.translate` to clean (digits, IDs, months), and our own
+validation function. The same function checks photos and CSVs. The data is small and the rules are simple, so every step is
+readable and auditable. See the table in section 1.1.
 
 **"Where is the data stored? Is it secure?"**
 A local SQLite database; only the student ID (never the name) is sent to the AI; the API key is in a git-ignored
