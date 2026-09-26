@@ -117,15 +117,17 @@ def _series(rng, archetype, target, recovers=False, real=None):
             pts["yoga_days"][m] = -100                # clipped to 0 below, then 0-3 days added
             pts["earn_learn_hrs"][m] = -100
     elif archetype in ("recovered", "decliner"):
+        slope = rng.uniform(9, 20)                    # pts/month; some declines are as steep as the hero's
+        drop = 3 * slope
         for m in (1, 2, 3):                           # Aug-Oct decline
-            t[m] += -9 * m + rng.uniform(-1, 1)
+            t[m] += -slope * m + rng.uniform(-1, 1)
         iv_month = 3                                  # intervention in Oct
         if recovers or archetype == "recovered":
-            t[4] += -27 + rng.uniform(12, 16)
-            t[5] += -27 + rng.uniform(18, 24)
+            t[4] += -drop + drop * rng.uniform(0.45, 0.6)
+            t[5] += -drop + drop * rng.uniform(0.65, 0.9)
         else:
-            t[4] += -27 - rng.uniform(0, 4)
-            t[5] += -27 - rng.uniform(0, 6)
+            t[4] += -drop - rng.uniform(0, 4)
+            t[5] += -drop - rng.uniform(0, 6)
 
     out = {}
     for d in DIMENSIONS:

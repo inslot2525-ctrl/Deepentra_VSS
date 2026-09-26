@@ -3,6 +3,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from sqlmodel import Session, select
 
 import flags as flag_engine
+import similarity
 from db import get_session
 from models import DIMENSIONS, MONTHS, Avlokan, Flag, Intervention, Note, SelfCheck, Student
 
@@ -135,8 +136,15 @@ def add_intervention(payload: dict, session: Session = Depends(get_session)):
 
 # ---- P3 / P4 ----
 @router.get("/students/{student_id}/lookalikes")
-def lookalikes(student_id: str, k: int = 5):
-    _todo("lookalikes")  # similarity.py
+def lookalikes(student_id: str, k: int = 5, upto: str = "", session: Session = Depends(get_session)):
+    """Look-alike Journeys (C): past students whose journey matched this one up to `upto` (default: end of the
+    latest open decline flag), what happened next on the key dimension, and which interventions they got.
+    Context only, never a prediction."""
+    if session.get(Student, student_id) is None:
+        raise HTTPException(status_code=404, detail=f"Student {student_id} not found")
+    if upto and upto not in MONTHS:
+        raise HTTPException(status_code=422, detail=f"upto must be one of {MONTHS}")
+    return similarity.lookalikes(session, student_id, k=k, upto=upto or None)
 
 
 @router.get("/students/{student_id}/target")

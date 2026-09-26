@@ -17,31 +17,34 @@
     },
     "missing_participation": {
       "tp": 6,
+      "fp": 1,
+      "fn": 0,
+      "precision": 0.857,
+      "recall": 1.0
+    },
+    "improved_after_intervention": {
+      "tp": 8,
       "fp": 0,
       "fn": 0,
       "precision": 1.0,
       "recall": 1.0
-    },
-    "improved_after_intervention": {
-      "tp": 7,
-      "fp": 0,
-      "fn": 1,
-      "precision": 1.0,
-      "recall": 0.875
     }
   },
   "calm_students": 32,
-  "calm_students_with_any_flag": 1,
+  "calm_students_with_any_flag": 3,
   "false_alarm_ids": [
-    "S044"
+    "S018",
+    "S054",
+    "S056"
   ],
   "unexpected_flags_by_archetype": {
-    "noisy_normal": 2
+    "noisy_normal": 3
   },
   "co_occurring_flags": {
+    "recovered:sudden_change": 3,
+    "recovered:missing_participation": 1,
     "disengaged:sudden_change": 6,
-    "disengaged:repeated_decline": 6,
-    "sudden_drop:repeated_decline": 4,
-    "recovered:sudden_change": 1
+    "disengaged:repeated_decline": 5,
+    "sudden_drop:repeated_decline": 4
   }
 }

@@ -28,7 +28,7 @@ EXPECTED = {
 ALLOWED = {
     "disengaged": {"sudden_change", "repeated_decline"},
     "sudden_drop": {"repeated_decline"},
-    "recovered": {"sudden_change"},
+    "recovered": {"sudden_change", "missing_participation"},   # a steep fall can take yoga below 4 days
 }
 TYPES = ["repeated_decline", "sudden_change", "missing_participation", "improved_after_intervention"]
 REPORT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "eval_report.json")

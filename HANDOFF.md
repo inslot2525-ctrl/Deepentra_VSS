@@ -2,7 +2,19 @@
 
 Update this at every phase gate: what's done, what's in progress, what's next, and how to run it.
 
-## Status: P2 backend (Aditya) done
+## Status: P3 backend (Aditya) done
+
+### Aditya P3 (done)
+- `similarity.py` + `GET /students/{id}/lookalikes?k=5&upto=Oct`: Look-alike Journeys.
+  - Compares the student's months Jul..`upto` (default: end of their latest open decline flag) against the 120 previous-cohort students. It matches on *shape* (change since July) more than level; the key dimension counts double.
+  - Returns `key_dimension`/`key_label`, `compared_months`, `outcome_months`, `student_key_series`, and `matches[]`, each with `{student, distance (ordering only), matched_on[], outcome, key_series (raw Jul..Dec, for sparklines), interventions[]}`. Also `what_helped` ({type: {n, recovered}}), a plain-language `summary`, and a "not a prediction" `note`.
+  - `outcome` is one of: recovered · stayed low · declined further · no real dip · unknown.
+- The seed now gives past declines varied steepness (9–20 pts/month), so steep cases like the hero have real look-alikes. Hero S012 still has exactly 3 yoga flags.
+- Honest data point for the demo: Rahul's 5 look-alikes are 1 recovered (after a mentor call) and 4 stayed low (2 with no intervention). The "which intervention works" line comes from the Effect Ledger (P4), which uses all past students, not these 5.
+- eval (updated): across 4 random datasets, precision 0.75–1.0, recall 0.94–1.0, 2–5 of 32 calm students flagged.
+- **Ayush:** new mock `frontend/src/mocks/lookalikes_S012.json` (real API output); `journey_S012.json` refreshed (new flag ids).
+
+## Earlier: P2 backend (Aditya) done
 
 ### Aditya P2 (done)
 - `flags.py`: 4 deterministic rules (thresholds in `config.yaml`). Each flag stores raw months + values and a plain-language `rule` sentence, which is the evidence card text. Flags are recomputed at startup; dismissals survive recomputation.
@@ -73,7 +85,7 @@ Every row has all 6 dimensions in `cells`. Show `reasons` on hover. A null value
 - `frontend/src/mocks/journey_S012.json`: hero student mock matching the Journey contract
 
 ### Next (P1 Foundation, 10:00–11:00)
-- **Aditya:** ✅ P1 and P2 done. Next is P3: `similarity.py` (look-alikes) + `/students/{id}/lookalikes`.
+- **Aditya:** ✅ P1–P3 done. Next is P4: `effects.py` (Effect Ledger), `targets.py` (Next-Month Target), and the Self-Check API + perception gap.
 - **Om:** code done (see above). Remaining: add the key to `.env`, then run `python -m ai.check_gemini` and a real photo through `/capture/register`. Next is P3: Review Pack + `factcheck.py`.
 - **Ayush:** create the Vite React TS app in `frontend/` (see frontend/README.md), routing, and render the Student Journey from the mock
 
