@@ -3,7 +3,8 @@ from fastapi import APIRouter, Depends, HTTPException, UploadFile
 from google.genai import errors as genai_errors
 from sqlmodel import Session, select
 
-from ai import register_lens
+import flags
+from ai import register_lens, review_pack
 from db import get_session
 from models import DIMENSIONS, Avlokan, Student
 
@@ -40,7 +41,7 @@ def capture_confirm(payload: dict, session: Session = Depends(get_session)):
 
     Payload: {rows: [{student_id, month, <dimension>: number|null, ...}]}. A null or missing dimension leaves
     any existing value alone. An existing (student_id, month) row is updated; otherwise a new one is created.
-    Returns {saved, created, updated}.
+    Flags are recomputed for every saved student. Returns {saved, created, updated, open_flags}.
     """
     rows = payload.get("rows") or []
     known_ids = set(session.exec(select(Student.id)).all())
@@ -70,7 +71,13 @@ def capture_confirm(payload: dict, session: Session = Depends(get_session)):
         row.source = "register_lens"
         session.add(row)
     session.commit()
-    return {"saved": created + updated, "created": created, "updated": updated}
+
+    # New register data should raise (or clear) flags straight away.
+    open_flags = 0
+    for sid in sorted({r["student_id"] for r in rows}):
+        open_flags += sum(f.status == "open" for f in flags.recompute_student(session, sid, commit=False))
+    session.commit()
+    return {"saved": created + updated, "created": created, "updated": updated, "open_flags": open_flags}
 
 
 @router.post("/voice")
@@ -86,15 +93,23 @@ def ask(payload: dict):
 
 
 @router.post("/review/{student_id}")
-def review(student_id: str):
-    """Fact-checked Review Pack (F): {sections, removed[]}. See review_pack.py + factcheck.py."""
-    _todo("review")
+def review(student_id: str, session: Session = Depends(get_session)):
+    """Fact-checked Review Pack (F): {student, sections, questions_for_mentor_meeting, removed[], stats}.
+    See review_pack.py + factcheck.py. Each sentence: {text_en, text_mr, status: verified|quote|opinion,
+    claims: [{dimension, month, value, recorded, ok}]}; removed[] items add `section` and `reasons`."""
+    try:
+        return review_pack.build_review(session, student_id)
+    except (RuntimeError, genai_errors.APIError) as e:
+        raise HTTPException(503, f"Review Pack unavailable, try again: {e}")
 
 
 @router.get("/students/{student_id}/meeting-card")
-def meeting_card(student_id: str):
+def meeting_card(student_id: str, session: Session = Depends(get_session)):
     """Mentor Meeting Card (J): reuses verified review sentences + look-alike + target."""
-    _todo("meeting_card")
+    try:
+        return review_pack.meeting_card(session, student_id)
+    except (RuntimeError, genai_errors.APIError) as e:
+        raise HTTPException(503, f"Meeting Card unavailable, try again: {e}")
 
 
 @router.post("/tone")

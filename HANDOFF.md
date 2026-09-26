@@ -2,7 +2,35 @@
 
 Update this at every phase gate: what's done, what's in progress, what's next, and how to run it.
 
-## Status: P4 backend (Aditya) done
+## Status: P4 backend (Aditya) done · P3 AI (Om) done
+
+### Om P3 (done, live-tested)
+- **Fact-checked Review Pack**: `POST /review/{id}` (`ai/review_pack.py` + `ai/factcheck.py`).
+  - Gemini **Flash-Lite** (3–5 s) writes bilingual sentences, each with its claims. Only the student ID, never the name, is sent to Gemini.
+  - `factcheck.py` (deterministic) re-checks every sentence against the DB **on every request**, even when the Gemini answer is cached. A sentence is removed if any of these fail:
+    - a claim ≠ the record (±0.5)
+    - a number in the EN or MR text isn't backed by a claim
+    - the Marathi numbers differ from the English ones
+    - a number is written as a word
+    - a quote isn't the student's or mentor's recorded words
+    - a guardrail word appears (score, risk, dropout, continuation, mental-health labels…)
+  - Questions with numbers or guardrail words are removed too.
+  - Response:
+    ```
+    {student, sections: {strengths, concerns, interventions_and_effect, student_voice},
+     questions_for_mentor_meeting[], removed[], stats, model, note}
+    ```
+    - Each sentence: `{text_en, text_mr, status: verified|quote|opinion, claims: [{dimension, month, value, recorded, ok}], reasons[]}`
+    - `removed[]` items add `section` + `reasons` (show them in the "Removed by fact-check" drawer)
+- **Proof numbers (Part J)**: 5 review packs (S012, S008, S017, S003, S025) gave 41 sentences: 34 verified, 2 quotes, 4 opinion, 1 removed, 39 claims checked. The removal was a real catch: "98% duty completion in Dec", but the record says 97. Earlier prompt versions had many removals (numbers written as words, invented thresholds). Each of these made us tighten the prompt, not loosen the checker.
+- **Meeting Card**: `GET /students/{id}/meeting-card` returns `{student, strengths[2], evidence[2], student_voice[1], questions[2], lookalike: {summary, example, what_helped, note}, targets, removed_count, note}`. It reuses the verified review sentences, the look-alikes and Aditya's targets.
+- `/capture/confirm` now calls `flags.recompute_student` for each saved student and returns `open_flags` (as Aditya asked). Verified: changing S012 Oct yoga 4→14 shortens the decline flag.
+- **Demo idea (real, not staged):** correct a register value via Capture, then reload the Review. The data fingerprint changes, the review regenerates, and every sentence is re-checked against the new record.
+- Changing `SYSTEM` in `review_pack.py`? Bump `PROMPT_VERSION` so cached reviews regenerate.
+
+### Om next (P4)
+- `ai/selfcheck.py`: `tag(text) -> {hard_thing_en, themes, needs_human_followup}` (Flash-Lite, G.4), picked up by Aditya's `POST /selfcheck`
+- Ask Avlokan: `ai/tools.py` + `ai/copilot.py` + receipt verifier (`POST /ask`)
 
 ### Aditya P4 (done)
 - **Effect Ledger**: `effects.py` + `GET /insights/effects`. For each intervention type in the previous cohort, it compares the change on the student's most-declined area (2 months after vs 2 up to it) with the 3 most similar unhelped students. Returns rows `{type, n_treated, n_controls, treated_change_pts, control_change_pts, effect_pts, treated_recovered_pct, control_recovered_pct, dimensions}` plus `headline` and `method`. Current headline: "Yoga buddy: +21 pts vs −4 pts for similar students who got no intervention (n=8, indicative)".
