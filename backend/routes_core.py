@@ -3,6 +3,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from sqlmodel import Session, select
 
 import flags as flag_engine
+import effects as effect_ledger
 import similarity
 from db import get_session
 from models import DIMENSIONS, MONTHS, Avlokan, Flag, Intervention, Note, SelfCheck, Student
@@ -163,8 +164,10 @@ def add_selfcheck(payload: dict):
 
 
 @router.get("/insights/effects")
-def effects():
-    _todo("effects")  # effects.py
+def effects(session: Session = Depends(get_session)):
+    """Intervention Effect Ledger (D): per intervention type, change on the struggling area vs similar unhelped
+    students (previous cohort), with n and recovery rates. Indicative only."""
+    return effect_ledger.ledger(session)
 
 
 @router.get("/insights/fairness")

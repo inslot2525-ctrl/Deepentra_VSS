@@ -1,0 +1,64 @@
+{
+  "cohort": "previous",
+  "window_months": 2,
+  "interventions": [
+    {
+      "type": "yoga_buddy",
+      "n_treated": 8,
+      "n_controls": 24,
+      "dimensions": {
+        "Academics %": 2,
+        "Yoga days": 6
+      },
+      "treated_change_pts": 20.6,
+      "control_change_pts": -4.0,
+      "effect_pts": 24.6,
+      "treated_recovered_pct": 100,
+      "control_recovered_pct": 17
+    },
+    {
+      "type": "study_group",
+      "n_treated": 3,
+      "n_controls": 9,
+      "dimensions": {
+        "Academics %": 3
+      },
+      "treated_change_pts": 3.7,
+      "control_change_pts": -9.9,
+      "effect_pts": 13.6,
+      "treated_recovered_pct": 33,
+      "control_recovered_pct": 0
+    },
+    {
+      "type": "parent_call",
+      "n_treated": 13,
+      "n_controls": 39,
+      "dimensions": {
+        "Academics %": 3,
+        "Yoga days": 10
+      },
+      "treated_change_pts": 7.5,
+      "control_change_pts": -5.9,
+      "effect_pts": 13.4,
+      "treated_recovered_pct": 62,
+      "control_recovered_pct": 13
+    },
+    {
+      "type": "mentor_call",
+      "n_treated": 8,
+      "n_controls": 24,
+      "dimensions": {
+        "Academics %": 1,
+        "Yoga days": 7
+      },
+      "treated_change_pts": 2.4,
+      "control_change_pts": -8.2,
+      "effect_pts": 10.5,
+      "treated_recovered_pct": 38,
+      "control_recovered_pct": 4
+    }
+  ],
+  "headline": "Yoga buddy: +21 pts on the struggling area vs -4 pts for similar students who got no intervention (n=8, indicative)",
+  "method": "Change = average of the 2 months after the intervention minus the 2 months up to it, on each student's most-declined area (0-100 pts). Controls: the 3 most similar unhelped students per treated student. Small groups: indicative, not proof.",
+  "recovered_means": "the area rose by at least 10 pts after the intervention month"
+}
