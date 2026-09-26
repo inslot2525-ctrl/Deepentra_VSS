@@ -280,3 +280,50 @@ def list_decisions(student_id: str, session: Session = Depends(get_session)):
     from models import MentorDecision
     return [d.model_dump() for d in session.exec(select(MentorDecision).where(MentorDecision.student_id == student_id)
                                                  .order_by(MentorDecision.id.desc())).all()]
+
+
+# ---- dashboard helpers ----
+@router.get("/insights/trends")
+def cohort_trends(session: Session = Depends(get_session)):
+    """Monthly cohort averages per dimension (current cohort) and concern flags raised per month, by type."""
+    import statistics
+    ids = session.exec(select(Student.id).where(Student.cohort == "current")).all()
+    rows = session.exec(select(Avlokan).where(Avlokan.student_id.in_(ids))).all()
+    averages = []
+    for m in MONTHS:
+        mr = [r for r in rows if r.month == m]
+        averages.append({"month": m, "records": len(mr),
+                         **{d: round(statistics.mean(v for r in mr if (v := getattr(r, d)) is not None), 1)
+                            for d in DIMENSIONS if any(getattr(r, d) is not None for r in mr)},
+                         "conduct_incidents": sum((r.conduct_incidents or 0) for r in mr)})
+    raised = {m: {} for m in MONTHS}
+    for f in session.exec(select(Flag).where(Flag.student_id.in_(ids))).all():
+        if not f.months or f.type == "improved_after_intervention":
+            continue
+        # the month the flag first became true: a decline needs its 3rd month, a sudden change its 2nd,
+        # a conduct concern its 2nd incident month (or the month of a 2+ incident), missing participation its 1st
+        raised_at = {"repeated_decline": min(2, len(f.months) - 1), "sudden_change": 1,
+                     "conduct_concern": 1 if len(f.months) > 1 else 0}.get(f.type, 0)
+        month = f.months[min(raised_at, len(f.months) - 1)]
+        raised[month][f.type] = raised[month].get(f.type, 0) + 1
+    return {"averages": averages, "flags_raised": [{"month": m, **raised[m]} for m in MONTHS]}
+
+
+@router.get("/insights/eval")
+def eval_report():
+    """The latest flag accuracy report (python eval.py) and the robustness proof (python eval.py --robustness)."""
+    import json
+    import os
+    base = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data")
+    out = {}
+    try:
+        with open(os.path.join(base, "eval_report.json"), encoding="utf-8") as f:
+            out["report"] = json.load(f)
+    except OSError:
+        out["report"] = None
+    try:
+        with open(os.path.join(base, "proof.md"), encoding="utf-8") as f:
+            out["proof_md"] = f.read()
+    except OSError:
+        out["proof_md"] = None
+    return out
