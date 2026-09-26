@@ -32,7 +32,7 @@ function DimChart({ dim, journey }: { dim: Dimension; journey: Journey }) {
             {journey.interventions.map((iv, i) => (
               <ReferenceLine key={i} x={iv.month} stroke="#1e8e4e" strokeDasharray="4 3" label={{ value: pretty(iv.type), fontSize: 10, fill: '#1e8e4e', position: 'insideTopRight' }} />
             ))}
-            <Line type="monotone" dataKey="v" stroke={color} strokeWidth={2.5} dot={{ r: 3.5, fill: '#fff', strokeWidth: 2 }} connectNulls={false} />
+            <Line type="monotone" dataKey="v" stroke={color} strokeWidth={2.5} dot={{ r: 3.5, fill: '#fff', strokeWidth: 2 }} connectNulls={false} isAnimationActive={false} />
           </LineChart>
         </ResponsiveContainer>
       </div>
