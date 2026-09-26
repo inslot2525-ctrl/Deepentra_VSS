@@ -5,6 +5,7 @@ from sqlmodel import Session, select
 import flags as flag_engine
 import effects as effect_ledger
 import similarity
+import targets as target_engine
 from db import get_session
 from models import DIMENSIONS, MONTHS, Avlokan, Flag, Intervention, Note, SelfCheck, Student
 
@@ -64,7 +65,7 @@ def journey(student_id: str, session: Session = Depends(get_session)):
         "interventions": interventions,
         "notes": notes,
         "selfchecks": selfchecks,
-        "targets": [],                       # filled by targets.py (P4)
+        "targets": target_engine.targets_for(session, student_id),
     }
 
 
@@ -149,8 +150,12 @@ def lookalikes(student_id: str, k: int = 5, upto: str = "", session: Session = D
 
 
 @router.get("/students/{student_id}/target")
-def targets(student_id: str):
-    _todo("targets")  # targets.py
+def targets(student_id: str, session: Session = Depends(get_session)):
+    """Next-Month Target (I): for each open concern flag, the value next month that would clear it, and whether
+    it was met if that month's record already exists. Goals, not orders."""
+    if session.get(Student, student_id) is None:
+        raise HTTPException(status_code=404, detail=f"Student {student_id} not found")
+    return target_engine.targets_for(session, student_id)
 
 
 @router.get("/students/{student_id}/gap")

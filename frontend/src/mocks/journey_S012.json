@@ -68,15 +68,6 @@
   "missing_months": [],
   "flags": [
     {
-      "dimension": "yoga_days",
-      "id": 373,
-      "values": [
-        22.0,
-        20.0,
-        9.0,
-        4.0
-      ],
-      "status": "open",
       "type": "repeated_decline",
       "months": [
         "Jul",
@@ -85,34 +76,34 @@
         "Oct"
       ],
       "rule": "Yoga days fell 3 months in a row: 22 → 20 → 9 → 4 (Jul–Oct); each drop ≥ 3 pts, total ≥ 15 pts",
-      "dismiss_reason": null
+      "dismiss_reason": null,
+      "dimension": "yoga_days",
+      "id": 748,
+      "values": [
+        22.0,
+        20.0,
+        9.0,
+        4.0
+      ],
+      "status": "open"
     },
     {
-      "dimension": "yoga_days",
-      "id": 374,
-      "values": [
-        20.0,
-        9.0
-      ],
-      "status": "open",
       "type": "sudden_change",
       "months": [
         "Aug",
         "Sep"
       ],
       "rule": "Yoga days dropped 20 → 9 in Sep (37 pts, above this student's usual variation of 18 pts)",
-      "dismiss_reason": null
+      "dismiss_reason": null,
+      "dimension": "yoga_days",
+      "id": 749,
+      "values": [
+        20.0,
+        9.0
+      ],
+      "status": "open"
     },
     {
-      "dimension": "yoga_days",
-      "id": 375,
-      "values": [
-        9.0,
-        4.0,
-        12.0,
-        19.0
-      ],
-      "status": "open",
       "type": "improved_after_intervention",
       "months": [
         "Sep",
@@ -121,43 +112,58 @@
         "Dec"
       ],
       "rule": "Yoga days improved after 'yoga buddy' in Oct: 9 4 → 12 19 (+30 pts, 2-month average)",
-      "dismiss_reason": null
+      "dismiss_reason": null,
+      "dimension": "yoga_days",
+      "id": 750,
+      "values": [
+        9.0,
+        4.0,
+        12.0,
+        19.0
+      ],
+      "status": "open"
     }
   ],
   "interventions": [
     {
       "month": "Oct",
+      "note": "Paired with S031 for morning yoga",
       "type": "yoga_buddy",
-      "by": "Mentor A",
-      "note": "Paired with S031 for morning yoga"
+      "by": "Mentor A"
     }
   ],
   "notes": [
     {
-      "text_mr": "राहुलला योगासाठी मित्रासोबत जोडले.",
-      "source": "voice",
       "month": "Oct",
-      "text_en": "Paired Rahul with a friend for yoga."
+      "text_en": "Paired Rahul with a friend for yoga.",
+      "text_mr": "राहुलला योगासाठी मित्रासोबत जोडले.",
+      "source": "voice"
     }
   ],
   "selfchecks": [
     {
-      "month": "Oct",
-      "studies_self": 3,
-      "hard_thing_en": "I miss home",
       "yoga_self": 3,
       "hard_thing_mr": "घरची आठवण येते",
       "themes": [
         "homesickness"
-      ]
+      ],
+      "month": "Oct",
+      "studies_self": 3,
+      "hard_thing_en": "I miss home"
     }
   ],
   "targets": [
     {
-      "flag_id": 373,
+      "flag_id": 748,
+      "flag_type": "repeated_decline",
       "dimension": "yoga_days",
+      "label": "Yoga days",
       "month": "Nov",
-      "clear_if": ">= 12"
+      "clear_if": ">= 12",
+      "goal": 12,
+      "actual": 12.0,
+      "status": "met",
+      "text": "12 yoga days or more in Nov would clear this flag."
     }
   ]
 }
