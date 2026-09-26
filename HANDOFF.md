@@ -17,7 +17,7 @@ Update this at every phase gate: what's done, what's in progress, what's next, a
 ## Earlier: P1 backend (Aditya) done
 
 ### Aditya P1 (done)
-- `seed.py`: 60 current + 120 previous students, 1,319 rows. Hero S012 matches `frontend/src/mocks/journey_S012.json` exactly (verified). 21 Oct self-checks (6 seeded gaps). S015 and S024 have a missing Nov record. The API auto-seeds when the DB is empty; `python seed.py` recreates it.
+- `seed.py`: 60 current + 120 previous students, 1,319 rows. Hero S012 matches `frontend/src/mocks/journey_S012.json` exactly (verified). 21 Oct self-checks (6 seeded gaps). S008 and S017 have a missing Nov record. The API auto-seeds when the DB is empty; `python seed.py` recreates it.
 - `GET /students` (`?hostel=&year=&cohort=current|previous`) returns id, alias, hostel, gender, year, course, open_flags.
 - `GET /students/{id}/journey` returns the Journey contract plus `missing_months`; series values are `null` where a record is missing. flags and targets are empty until P2/P4.
 - `db.py` now uses an absolute DB path.
