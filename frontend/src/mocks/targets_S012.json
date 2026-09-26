@@ -1,0 +1,14 @@
+[
+  {
+    "flag_id": 298,
+    "flag_type": "repeated_decline",
+    "dimension": "yoga_days",
+    "label": "Yoga days",
+    "month": "Nov",
+    "clear_if": ">= 12",
+    "goal": 12,
+    "actual": 12.0,
+    "status": "met",
+    "text": "12 yoga days or more in Nov would clear this flag."
+  }
+]

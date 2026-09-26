@@ -2,8 +2,10 @@
 
 A student counts as "predicted T" if the engine raises at least one flag of type T for them, and as "actually T"
 if their seeded archetype should produce T. Writes data/eval_report.json and prints a table.
-Run: python eval.py
+Run: python eval.py                 (current DB -> data/eval_report.json)
+     python eval.py --robustness    (4 freshly generated datasets -> data/proof.md, the numbers for the pitch)
 """
+import sys
 import json
 import os
 from collections import Counter
@@ -66,7 +68,62 @@ def evaluate(session: Session) -> dict:
     }
 
 
+def robustness(seeds=(42, 1, 2, 3)) -> str:
+    """Re-generates the cohort with different random seeds (in memory) and reports the range of each metric."""
+    from sqlmodel import SQLModel, create_engine
+    import seed as seeder
+    results = []
+    original = seeder.SEED
+    for sd in seeds:
+        seeder.SEED = sd
+        eng = create_engine("sqlite://")
+        SQLModel.metadata.create_all(eng)
+        with Session(eng) as s:
+            seeder.seed(s)
+            results.append((sd, evaluate(s)))
+    seeder.SEED = original
+
+    def rng(vals):
+        vals = [v for v in vals if v is not None]
+        lo, hi = min(vals), max(vals)
+        return f"{lo:.2f}" if lo == hi else f"{lo:.2f}–{hi:.2f}"
+
+    def pct(vals):
+        vals = [v for v in vals if v is not None]
+        lo, hi = round(100 * min(vals)), round(100 * max(vals))
+        return f"{lo}%" if lo == hi else f"{lo}–{hi}%"
+
+    lines = ["# Proof: early-warning flag accuracy", "",
+             f"Measured on {len(seeds)} independently generated cohorts (60 students each, seeds {', '.join(map(str, seeds))}).",
+             "Each cohort has planted patterns with known answers; baselines are anchored to real rural students (UCI dataset).", "",
+             "| Flag | Precision | Recall |", "|---|---|---|"]
+    for t in TYPES:
+        lines.append(f"| {t.replace('_', ' ')} | {rng([r['per_type'][t]['precision'] for _, r in results])} "
+                     f"| {rng([r['per_type'][t]['recall'] for _, r in results])} |")
+    calm = [r["calm_students_with_any_flag"] for _, r in results]
+    lines += ["", f"Calm students (steady / noisy-but-normal) wrongly flagged: {min(calm)}–{max(calm)} of {results[0][1]['calm_students']}.",
+              "", "## Lines for the pitch",
+              f"- \"Across {len(seeds)} test cohorts, our flags caught {pct([r['per_type']['repeated_decline']['recall'] for _, r in results])} "
+              f"of planted declines, and {pct([r['per_type']['repeated_decline']['precision'] for _, r in results])} of decline flags were correct.\"",
+              f"- \"Only {min(calm)}–{max(calm)} of {results[0][1]['calm_students']} students with normal ups and downs were flagged.\"",
+              "- \"Every flag shows its rule, months and values, so a mentor can check it in seconds.\"",
+              "- Honest caveat: the data is synthetic (real Avlokan records are private); the patterns were planted, so this shows the rules work as designed, not real-world accuracy.",
+              "", "| Seed | " + " | ".join(t.split('_')[0] + " P/R" for t in TYPES) + " | calm flagged |",
+              "|---|" + "---|" * (len(TYPES) + 1)]
+    for sd, r in results:
+        lines.append(f"| {sd} | " + " | ".join(f"{r['per_type'][t]['precision']}/{r['per_type'][t]['recall']}" for t in TYPES)
+                     + f" | {r['calm_students_with_any_flag']}/{r['calm_students']} |")
+    return "\n".join(lines) + "\n"
+
+
 if __name__ == "__main__":
+    if "--robustness" in sys.argv:
+        md = robustness()
+        out = os.path.join(os.path.dirname(REPORT), "proof.md")
+        with open(out, "w", encoding="utf-8") as f:
+            f.write(md)
+        print(md)
+        sys.exit(0)
     init_db()
     with Session(engine) as s:
         report = evaluate(s)

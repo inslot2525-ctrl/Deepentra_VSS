@@ -1,0 +1,2122 @@
+[
+  {
+    "student_id": "S008",
+    "id": 235,
+    "dimension": "yoga_days",
+    "values": [
+      19.0,
+      18.0,
+      1.0,
+      0.0
+    ],
+    "status": "open",
+    "type": "repeated_decline",
+    "months": [
+      "Jul",
+      "Aug",
+      "Sep",
+      "Oct"
+    ],
+    "rule": "Yoga days fell 3 months in a row: 19 → 18 → 1 → 0 (Jul–Oct); each drop ≥ 3 pts, total ≥ 15 pts",
+    "dismiss_reason": null,
+    "student": {
+      "id": "S008",
+      "alias": "Nikhil K. (DUMMY)",
+      "hostel": "H2",
+      "gender": "M",
+      "year": "TY",
+      "course": "Diploma"
+    },
+    "student_open_flags": 6
+  },
+  {
+    "student_id": "S037",
+    "id": 267,
+    "dimension": "yoga_days",
+    "values": [
+      3.0,
+      0.0,
+      1.0,
+      1.0
+    ],
+    "status": "open",
+    "type": "missing_participation",
+    "months": [
+      "Sep",
+      "Oct",
+      "Nov",
+      "Dec"
+    ],
+    "rule": "Yoga days below 4 in Sep, Oct, Nov, Dec",
+    "dismiss_reason": null,
+    "student": {
+      "id": "S037",
+      "alias": "Pallavi B. (DUMMY)",
+      "hostel": "H2",
+      "gender": "F",
+      "year": "TY",
+      "course": "B.Sc"
+    },
+    "student_open_flags": 6
+  },
+  {
+    "student_id": "S037",
+    "id": 268,
+    "dimension": "earn_learn_hrs",
+    "values": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "status": "open",
+    "type": "missing_participation",
+    "months": [
+      "Sep",
+      "Oct",
+      "Nov",
+      "Dec"
+    ],
+    "rule": "No Earn & Learn hours in Sep, Oct, Nov, Dec",
+    "dismiss_reason": null,
+    "student": {
+      "id": "S037",
+      "alias": "Pallavi B. (DUMMY)",
+      "hostel": "H2",
+      "gender": "F",
+      "year": "TY",
+      "course": "B.Sc"
+    },
+    "student_open_flags": 6
+  },
+  {
+    "student_id": "S047",
+    "id": 279,
+    "dimension": "yoga_days",
+    "values": [
+      2.0,
+      2.0,
+      1.0,
+      2.0
+    ],
+    "status": "open",
+    "type": "missing_participation",
+    "months": [
+      "Sep",
+      "Oct",
+      "Nov",
+      "Dec"
+    ],
+    "rule": "Yoga days below 4 in Sep, Oct, Nov, Dec",
+    "dismiss_reason": null,
+    "student": {
+      "id": "S047",
+      "alias": "Aniket M. (DUMMY)",
+      "hostel": "H4",
+      "gender": "M",
+      "year": "SY",
+      "course": "B.Com"
+    },
+    "student_open_flags": 6
+  },
+  {
+    "student_id": "S047",
+    "id": 280,
+    "dimension": "earn_learn_hrs",
+    "values": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "status": "open",
+    "type": "missing_participation",
+    "months": [
+      "Sep",
+      "Oct",
+      "Nov",
+      "Dec"
+    ],
+    "rule": "No Earn & Learn hours in Sep, Oct, Nov, Dec",
+    "dismiss_reason": null,
+    "student": {
+      "id": "S047",
+      "alias": "Aniket M. (DUMMY)",
+      "hostel": "H4",
+      "gender": "M",
+      "year": "SY",
+      "course": "B.Com"
+    },
+    "student_open_flags": 6
+  },
+  {
+    "student_id": "S008",
+    "id": 238,
+    "dimension": "yoga_days",
+    "values": [
+      1.0,
+      0.0,
+      3.0
+    ],
+    "status": "open",
+    "type": "missing_participation",
+    "months": [
+      "Sep",
+      "Oct",
+      "Dec"
+    ],
+    "rule": "Yoga days below 4 in Sep, Oct, Dec",
+    "dismiss_reason": null,
+    "student": {
+      "id": "S008",
+      "alias": "Nikhil K. (DUMMY)",
+      "hostel": "H2",
+      "gender": "M",
+      "year": "TY",
+      "course": "Diploma"
+    },
+    "student_open_flags": 6
+  },
+  {
+    "student_id": "S008",
+    "id": 239,
+    "dimension": "earn_learn_hrs",
+    "values": [
+      0,
+      0,
+      0
+    ],
+    "status": "open",
+    "type": "missing_participation",
+    "months": [
+      "Sep",
+      "Oct",
+      "Dec"
+    ],
+    "rule": "No Earn & Learn hours in Sep, Oct, Dec",
+    "dismiss_reason": null,
+    "student": {
+      "id": "S008",
+      "alias": "Nikhil K. (DUMMY)",
+      "hostel": "H2",
+      "gender": "M",
+      "year": "TY",
+      "course": "Diploma"
+    },
+    "student_open_flags": 6
+  },
+  {
+    "student_id": "S017",
+    "id": 249,
+    "dimension": "yoga_days",
+    "values": [
+      18.0,
+      17.0,
+      0.0
+    ],
+    "status": "open",
+    "type": "repeated_decline",
+    "months": [
+      "Jul",
+      "Aug",
+      "Sep"
+    ],
+    "rule": "Yoga days fell 2 months in a row: 18 → 17 → 0 (Jul–Sep); each drop ≥ 3 pts, total ≥ 15 pts",
+    "dismiss_reason": null,
+    "student": {
+      "id": "S017",
+      "alias": "Mahesh C. (DUMMY)",
+      "hostel": "H4",
+      "gender": "M",
+      "year": "FY",
+      "course": "B.Com"
+    },
+    "student_open_flags": 6
+  },
+  {
+    "student_id": "S017",
+    "id": 252,
+    "dimension": "yoga_days",
+    "values": [
+      0.0,
+      3.0,
+      2.0
+    ],
+    "status": "open",
+    "type": "missing_participation",
+    "months": [
+      "Sep",
+      "Oct",
+      "Dec"
+    ],
+    "rule": "Yoga days below 4 in Sep, Oct, Dec",
+    "dismiss_reason": null,
+    "student": {
+      "id": "S017",
+      "alias": "Mahesh C. (DUMMY)",
+      "hostel": "H4",
+      "gender": "M",
+      "year": "FY",
+      "course": "B.Com"
+    },
+    "student_open_flags": 6
+  },
+  {
+    "student_id": "S017",
+    "id": 253,
+    "dimension": "earn_learn_hrs",
+    "values": [
+      0,
+      0,
+      0
+    ],
+    "status": "open",
+    "type": "missing_participation",
+    "months": [
+      "Sep",
+      "Oct",
+      "Dec"
+    ],
+    "rule": "No Earn & Learn hours in Sep, Oct, Dec",
+    "dismiss_reason": null,
+    "student": {
+      "id": "S017",
+      "alias": "Mahesh C. (DUMMY)",
+      "hostel": "H4",
+      "gender": "M",
+      "year": "FY",
+      "course": "B.Com"
+    },
+    "student_open_flags": 6
+  },
+  {
+    "student_id": "S037",
+    "id": 263,
+    "dimension": "yoga_days",
+    "values": [
+      24.0,
+      3.0,
+      0.0
+    ],
+    "status": "open",
+    "type": "repeated_decline",
+    "months": [
+      "Aug",
+      "Sep",
+      "Oct"
+    ],
+    "rule": "Yoga days fell 2 months in a row: 24 → 3 → 0 (Aug–Oct); each drop ≥ 3 pts, total ≥ 15 pts",
+    "dismiss_reason": null,
+    "student": {
+      "id": "S037",
+      "alias": "Pallavi B. (DUMMY)",
+      "hostel": "H2",
+      "gender": "F",
+      "year": "TY",
+      "course": "B.Sc"
+    },
+    "student_open_flags": 6
+  },
+  {
+    "student_id": "S037",
+    "id": 264,
+    "dimension": "earn_learn_hrs",
+    "values": [
+      22.0,
+      20.0,
+      0.0
+    ],
+    "status": "open",
+    "type": "repeated_decline",
+    "months": [
+      "Jul",
+      "Aug",
+      "Sep"
+    ],
+    "rule": "Earn & Learn hours fell 2 months in a row: 22 → 20 → 0 (Jul–Sep); each drop ≥ 3 pts, total ≥ 15 pts",
+    "dismiss_reason": null,
+    "student": {
+      "id": "S037",
+      "alias": "Pallavi B. (DUMMY)",
+      "hostel": "H2",
+      "gender": "F",
+      "year": "TY",
+      "course": "B.Sc"
+    },
+    "student_open_flags": 6
+  },
+  {
+    "student_id": "S047",
+    "id": 275,
+    "dimension": "yoga_days",
+    "values": [
+      19.0,
+      18.0,
+      2.0
+    ],
+    "status": "open",
+    "type": "repeated_decline",
+    "months": [
+      "Jul",
+      "Aug",
+      "Sep"
+    ],
+    "rule": "Yoga days fell 2 months in a row: 19 → 18 → 2 (Jul–Sep); each drop ≥ 3 pts, total ≥ 15 pts",
+    "dismiss_reason": null,
+    "student": {
+      "id": "S047",
+      "alias": "Aniket M. (DUMMY)",
+      "hostel": "H4",
+      "gender": "M",
+      "year": "SY",
+      "course": "B.Com"
+    },
+    "student_open_flags": 6
+  },
+  {
+    "student_id": "S047",
+    "id": 276,
+    "dimension": "earn_learn_hrs",
+    "values": [
+      23.0,
+      21.0,
+      0.0
+    ],
+    "status": "open",
+    "type": "repeated_decline",
+    "months": [
+      "Jul",
+      "Aug",
+      "Sep"
+    ],
+    "rule": "Earn & Learn hours fell 2 months in a row: 23 → 21 → 0 (Jul–Sep); each drop ≥ 3 pts, total ≥ 15 pts",
+    "dismiss_reason": null,
+    "student": {
+      "id": "S047",
+      "alias": "Aniket M. (DUMMY)",
+      "hostel": "H4",
+      "gender": "M",
+      "year": "SY",
+      "course": "B.Com"
+    },
+    "student_open_flags": 6
+  },
+  {
+    "student_id": "S008",
+    "id": 236,
+    "dimension": "yoga_days",
+    "values": [
+      18.0,
+      1.0
+    ],
+    "status": "open",
+    "type": "sudden_change",
+    "months": [
+      "Aug",
+      "Sep"
+    ],
+    "rule": "Yoga days dropped 18 → 1 in Sep (57 pts, above this student's usual variation of 18 pts)",
+    "dismiss_reason": null,
+    "student": {
+      "id": "S008",
+      "alias": "Nikhil K. (DUMMY)",
+      "hostel": "H2",
+      "gender": "M",
+      "year": "TY",
+      "course": "Diploma"
+    },
+    "student_open_flags": 6
+  },
+  {
+    "student_id": "S008",
+    "id": 237,
+    "dimension": "earn_learn_hrs",
+    "values": [
+      20.0,
+      0.0
+    ],
+    "status": "open",
+    "type": "sudden_change",
+    "months": [
+      "Aug",
+      "Sep"
+    ],
+    "rule": "Earn & Learn hours dropped 20 → 0 in Sep (50 pts, above this student's usual variation of 18 pts)",
+    "dismiss_reason": null,
+    "student": {
+      "id": "S008",
+      "alias": "Nikhil K. (DUMMY)",
+      "hostel": "H2",
+      "gender": "M",
+      "year": "TY",
+      "course": "Diploma"
+    },
+    "student_open_flags": 6
+  },
+  {
+    "student_id": "S017",
+    "id": 250,
+    "dimension": "yoga_days",
+    "values": [
+      17.0,
+      0.0
+    ],
+    "status": "open",
+    "type": "sudden_change",
+    "months": [
+      "Aug",
+      "Sep"
+    ],
+    "rule": "Yoga days dropped 17 → 0 in Sep (57 pts, above this student's usual variation of 18 pts)",
+    "dismiss_reason": null,
+    "student": {
+      "id": "S017",
+      "alias": "Mahesh C. (DUMMY)",
+      "hostel": "H4",
+      "gender": "M",
+      "year": "FY",
+      "course": "B.Com"
+    },
+    "student_open_flags": 6
+  },
+  {
+    "student_id": "S017",
+    "id": 251,
+    "dimension": "earn_learn_hrs",
+    "values": [
+      32.0,
+      0.0
+    ],
+    "status": "open",
+    "type": "sudden_change",
+    "months": [
+      "Aug",
+      "Sep"
+    ],
+    "rule": "Earn & Learn hours dropped 32 → 0 in Sep (80 pts, above this student's usual variation of 18 pts)",
+    "dismiss_reason": null,
+    "student": {
+      "id": "S017",
+      "alias": "Mahesh C. (DUMMY)",
+      "hostel": "H4",
+      "gender": "M",
+      "year": "FY",
+      "course": "B.Com"
+    },
+    "student_open_flags": 6
+  },
+  {
+    "student_id": "S037",
+    "id": 265,
+    "dimension": "yoga_days",
+    "values": [
+      24.0,
+      3.0
+    ],
+    "status": "open",
+    "type": "sudden_change",
+    "months": [
+      "Aug",
+      "Sep"
+    ],
+    "rule": "Yoga days dropped 24 → 3 in Sep (70 pts, above this student's usual variation of 18 pts)",
+    "dismiss_reason": null,
+    "student": {
+      "id": "S037",
+      "alias": "Pallavi B. (DUMMY)",
+      "hostel": "H2",
+      "gender": "F",
+      "year": "TY",
+      "course": "B.Sc"
+    },
+    "student_open_flags": 6
+  },
+  {
+    "student_id": "S037",
+    "id": 266,
+    "dimension": "earn_learn_hrs",
+    "values": [
+      20.0,
+      0.0
+    ],
+    "status": "open",
+    "type": "sudden_change",
+    "months": [
+      "Aug",
+      "Sep"
+    ],
+    "rule": "Earn & Learn hours dropped 20 → 0 in Sep (50 pts, above this student's usual variation of 18 pts)",
+    "dismiss_reason": null,
+    "student": {
+      "id": "S037",
+      "alias": "Pallavi B. (DUMMY)",
+      "hostel": "H2",
+      "gender": "F",
+      "year": "TY",
+      "course": "B.Sc"
+    },
+    "student_open_flags": 6
+  },
+  {
+    "student_id": "S047",
+    "id": 277,
+    "dimension": "yoga_days",
+    "values": [
+      18.0,
+      2.0
+    ],
+    "status": "open",
+    "type": "sudden_change",
+    "months": [
+      "Aug",
+      "Sep"
+    ],
+    "rule": "Yoga days dropped 18 → 2 in Sep (53 pts, above this student's usual variation of 18 pts)",
+    "dismiss_reason": null,
+    "student": {
+      "id": "S047",
+      "alias": "Aniket M. (DUMMY)",
+      "hostel": "H4",
+      "gender": "M",
+      "year": "SY",
+      "course": "B.Com"
+    },
+    "student_open_flags": 6
+  },
+  {
+    "student_id": "S047",
+    "id": 278,
+    "dimension": "earn_learn_hrs",
+    "values": [
+      21.0,
+      0.0
+    ],
+    "status": "open",
+    "type": "sudden_change",
+    "months": [
+      "Aug",
+      "Sep"
+    ],
+    "rule": "Earn & Learn hours dropped 21 → 0 in Sep (52 pts, above this student's usual variation of 18 pts)",
+    "dismiss_reason": null,
+    "student": {
+      "id": "S047",
+      "alias": "Aniket M. (DUMMY)",
+      "hostel": "H4",
+      "gender": "M",
+      "year": "SY",
+      "course": "B.Com"
+    },
+    "student_open_flags": 6
+  },
+  {
+    "student_id": "S008",
+    "id": 240,
+    "dimension": "record",
+    "values": [],
+    "status": "open",
+    "type": "missing_participation",
+    "months": [
+      "Nov"
+    ],
+    "rule": "No Avlokan record for Nov",
+    "dismiss_reason": null,
+    "student": {
+      "id": "S008",
+      "alias": "Nikhil K. (DUMMY)",
+      "hostel": "H2",
+      "gender": "M",
+      "year": "TY",
+      "course": "Diploma"
+    },
+    "student_open_flags": 6
+  },
+  {
+    "student_id": "S017",
+    "id": 254,
+    "dimension": "record",
+    "values": [],
+    "status": "open",
+    "type": "missing_participation",
+    "months": [
+      "Nov"
+    ],
+    "rule": "No Avlokan record for Nov",
+    "dismiss_reason": null,
+    "student": {
+      "id": "S017",
+      "alias": "Mahesh C. (DUMMY)",
+      "hostel": "H4",
+      "gender": "M",
+      "year": "FY",
+      "course": "B.Com"
+    },
+    "student_open_flags": 6
+  },
+  {
+    "student_id": "S051",
+    "id": 286,
+    "dimension": "yoga_days",
+    "values": [
+      2.0,
+      1.0,
+      2.0,
+      1.0
+    ],
+    "status": "open",
+    "type": "missing_participation",
+    "months": [
+      "Sep",
+      "Oct",
+      "Nov",
+      "Dec"
+    ],
+    "rule": "Yoga days below 4 in Sep, Oct, Nov, Dec",
+    "dismiss_reason": null,
+    "student": {
+      "id": "S051",
+      "alias": "Ashwini N. (DUMMY)",
+      "hostel": "H1",
+      "gender": "F",
+      "year": "FY",
+      "course": "Diploma"
+    },
+    "student_open_flags": 5
+  },
+  {
+    "student_id": "S051",
+    "id": 287,
+    "dimension": "earn_learn_hrs",
+    "values": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "status": "open",
+    "type": "missing_participation",
+    "months": [
+      "Sep",
+      "Oct",
+      "Nov",
+      "Dec"
+    ],
+    "rule": "No Earn & Learn hours in Sep, Oct, Nov, Dec",
+    "dismiss_reason": null,
+    "student": {
+      "id": "S051",
+      "alias": "Ashwini N. (DUMMY)",
+      "hostel": "H1",
+      "gender": "F",
+      "year": "FY",
+      "course": "Diploma"
+    },
+    "student_open_flags": 5
+  },
+  {
+    "student_id": "S051",
+    "id": 283,
+    "dimension": "yoga_days",
+    "values": [
+      21.0,
+      2.0,
+      1.0
+    ],
+    "status": "open",
+    "type": "repeated_decline",
+    "months": [
+      "Aug",
+      "Sep",
+      "Oct"
+    ],
+    "rule": "Yoga days fell 2 months in a row: 21 → 2 → 1 (Aug–Oct); each drop ≥ 3 pts, total ≥ 15 pts",
+    "dismiss_reason": null,
+    "student": {
+      "id": "S051",
+      "alias": "Ashwini N. (DUMMY)",
+      "hostel": "H1",
+      "gender": "F",
+      "year": "FY",
+      "course": "Diploma"
+    },
+    "student_open_flags": 5
+  },
+  {
+    "student_id": "S051",
+    "id": 284,
+    "dimension": "yoga_days",
+    "values": [
+      21.0,
+      2.0
+    ],
+    "status": "open",
+    "type": "sudden_change",
+    "months": [
+      "Aug",
+      "Sep"
+    ],
+    "rule": "Yoga days dropped 21 → 2 in Sep (63 pts, above this student's usual variation of 18 pts)",
+    "dismiss_reason": null,
+    "student": {
+      "id": "S051",
+      "alias": "Ashwini N. (DUMMY)",
+      "hostel": "H1",
+      "gender": "F",
+      "year": "FY",
+      "course": "Diploma"
+    },
+    "student_open_flags": 5
+  },
+  {
+    "student_id": "S051",
+    "id": 285,
+    "dimension": "earn_learn_hrs",
+    "values": [
+      32.0,
+      0.0
+    ],
+    "status": "open",
+    "type": "sudden_change",
+    "months": [
+      "Aug",
+      "Sep"
+    ],
+    "rule": "Earn & Learn hours dropped 32 → 0 in Sep (80 pts, above this student's usual variation of 18 pts)",
+    "dismiss_reason": null,
+    "student": {
+      "id": "S051",
+      "alias": "Ashwini N. (DUMMY)",
+      "hostel": "H1",
+      "gender": "F",
+      "year": "FY",
+      "course": "Diploma"
+    },
+    "student_open_flags": 5
+  },
+  {
+    "student_id": "S002",
+    "id": 226,
+    "dimension": "yoga_days",
+    "values": [
+      20.0,
+      13.0,
+      7.0,
+      1.0
+    ],
+    "status": "open",
+    "type": "repeated_decline",
+    "months": [
+      "Jul",
+      "Aug",
+      "Sep",
+      "Oct"
+    ],
+    "rule": "Yoga days fell 3 months in a row: 20 → 13 → 7 → 1 (Jul–Oct); each drop ≥ 3 pts, total ≥ 15 pts",
+    "dismiss_reason": null,
+    "student": {
+      "id": "S002",
+      "alias": "Neha B. (DUMMY)",
+      "hostel": "H3",
+      "gender": "F",
+      "year": "FY",
+      "course": "B.Sc"
+    },
+    "student_open_flags": 4
+  },
+  {
+    "student_id": "S002",
+    "id": 229,
+    "dimension": "yoga_days",
+    "values": [
+      7.0,
+      1.0,
+      10.0,
+      16.0
+    ],
+    "status": "open",
+    "type": "improved_after_intervention",
+    "months": [
+      "Sep",
+      "Oct",
+      "Nov",
+      "Dec"
+    ],
+    "rule": "Yoga days improved after 'yoga buddy' in Oct: 7 1 → 10 16 (+30 pts, 2-month average)",
+    "dismiss_reason": null,
+    "student": {
+      "id": "S002",
+      "alias": "Neha B. (DUMMY)",
+      "hostel": "H3",
+      "gender": "F",
+      "year": "FY",
+      "course": "B.Sc"
+    },
+    "student_open_flags": 4
+  },
+  {
+    "student_id": "S057",
+    "id": 296,
+    "dimension": "yoga_days",
+    "values": [
+      2.0,
+      3.0,
+      0.0,
+      2.0
+    ],
+    "status": "open",
+    "type": "missing_participation",
+    "months": [
+      "Sep",
+      "Oct",
+      "Nov",
+      "Dec"
+    ],
+    "rule": "Yoga days below 4 in Sep, Oct, Nov, Dec",
+    "dismiss_reason": null,
+    "student": {
+      "id": "S057",
+      "alias": "Komal P. (DUMMY)",
+      "hostel": "H3",
+      "gender": "F",
+      "year": "FY",
+      "course": "B.A"
+    },
+    "student_open_flags": 4
+  },
+  {
+    "student_id": "S057",
+    "id": 297,
+    "dimension": "earn_learn_hrs",
+    "values": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "status": "open",
+    "type": "missing_participation",
+    "months": [
+      "Sep",
+      "Oct",
+      "Nov",
+      "Dec"
+    ],
+    "rule": "No Earn & Learn hours in Sep, Oct, Nov, Dec",
+    "dismiss_reason": null,
+    "student": {
+      "id": "S057",
+      "alias": "Komal P. (DUMMY)",
+      "hostel": "H3",
+      "gender": "F",
+      "year": "FY",
+      "course": "B.A"
+    },
+    "student_open_flags": 4
+  },
+  {
+    "student_id": "S002",
+    "id": 227,
+    "dimension": "yoga_days",
+    "values": [
+      20.0,
+      13.0
+    ],
+    "status": "open",
+    "type": "sudden_change",
+    "months": [
+      "Jul",
+      "Aug"
+    ],
+    "rule": "Yoga days dropped 20 → 13 in Aug (23 pts, above this student's usual variation of 18 pts)",
+    "dismiss_reason": null,
+    "student": {
+      "id": "S002",
+      "alias": "Neha B. (DUMMY)",
+      "hostel": "H3",
+      "gender": "F",
+      "year": "FY",
+      "course": "B.Sc"
+    },
+    "student_open_flags": 4
+  },
+  {
+    "student_id": "S057",
+    "id": 294,
+    "dimension": "yoga_days",
+    "values": [
+      19.0,
+      2.0
+    ],
+    "status": "open",
+    "type": "sudden_change",
+    "months": [
+      "Aug",
+      "Sep"
+    ],
+    "rule": "Yoga days dropped 19 → 2 in Sep (57 pts, above this student's usual variation of 18 pts)",
+    "dismiss_reason": null,
+    "student": {
+      "id": "S057",
+      "alias": "Komal P. (DUMMY)",
+      "hostel": "H3",
+      "gender": "F",
+      "year": "FY",
+      "course": "B.A"
+    },
+    "student_open_flags": 4
+  },
+  {
+    "student_id": "S057",
+    "id": 295,
+    "dimension": "earn_learn_hrs",
+    "values": [
+      17.0,
+      0.0
+    ],
+    "status": "open",
+    "type": "sudden_change",
+    "months": [
+      "Aug",
+      "Sep"
+    ],
+    "rule": "Earn & Learn hours dropped 17 → 0 in Sep (42 pts, above this student's usual variation of 18 pts)",
+    "dismiss_reason": null,
+    "student": {
+      "id": "S057",
+      "alias": "Komal P. (DUMMY)",
+      "hostel": "H3",
+      "gender": "F",
+      "year": "FY",
+      "course": "B.A"
+    },
+    "student_open_flags": 4
+  },
+  {
+    "student_id": "S002",
+    "id": 228,
+    "dimension": "yoga_days",
+    "values": [
+      1.0
+    ],
+    "status": "open",
+    "type": "missing_participation",
+    "months": [
+      "Oct"
+    ],
+    "rule": "Yoga days below 4 in Oct",
+    "dismiss_reason": null,
+    "student": {
+      "id": "S002",
+      "alias": "Neha B. (DUMMY)",
+      "hostel": "H3",
+      "gender": "F",
+      "year": "FY",
+      "course": "B.Sc"
+    },
+    "student_open_flags": 4
+  },
+  {
+    "student_id": "S003",
+    "id": 230,
+    "dimension": "yoga_days",
+    "values": [
+      23.0,
+      17.0,
+      11.0,
+      6.0
+    ],
+    "status": "open",
+    "type": "repeated_decline",
+    "months": [
+      "Jul",
+      "Aug",
+      "Sep",
+      "Oct"
+    ],
+    "rule": "Yoga days fell 3 months in a row: 23 → 17 → 11 → 6 (Jul–Oct); each drop ≥ 3 pts, total ≥ 15 pts",
+    "dismiss_reason": null,
+    "student": {
+      "id": "S003",
+      "alias": "Komal C. (DUMMY)",
+      "hostel": "H2",
+      "gender": "F",
+      "year": "SY",
+      "course": "B.A"
+    },
+    "student_open_flags": 3
+  },
+  {
+    "student_id": "S003",
+    "id": 232,
+    "dimension": "yoga_days",
+    "values": [
+      11.0,
+      6.0,
+      15.0,
+      19.0
+    ],
+    "status": "open",
+    "type": "improved_after_intervention",
+    "months": [
+      "Sep",
+      "Oct",
+      "Nov",
+      "Dec"
+    ],
+    "rule": "Yoga days improved after 'yoga buddy' in Oct: 11 6 → 15 19 (+28 pts, 2-month average)",
+    "dismiss_reason": null,
+    "student": {
+      "id": "S003",
+      "alias": "Komal C. (DUMMY)",
+      "hostel": "H2",
+      "gender": "F",
+      "year": "SY",
+      "course": "B.A"
+    },
+    "student_open_flags": 3
+  },
+  {
+    "student_id": "S012",
+    "id": 298,
+    "dimension": "yoga_days",
+    "values": [
+      22.0,
+      20.0,
+      9.0,
+      4.0
+    ],
+    "status": "open",
+    "type": "repeated_decline",
+    "months": [
+      "Jul",
+      "Aug",
+      "Sep",
+      "Oct"
+    ],
+    "rule": "Yoga days fell 3 months in a row: 22 → 20 → 9 → 4 (Jul–Oct); each drop ≥ 3 pts, total ≥ 15 pts",
+    "dismiss_reason": null,
+    "student": {
+      "id": "S012",
+      "alias": "Rahul P. (DUMMY)",
+      "hostel": "H2",
+      "gender": "M",
+      "year": "FY",
+      "course": "B.Sc"
+    },
+    "student_open_flags": 3
+  },
+  {
+    "student_id": "S012",
+    "id": 300,
+    "dimension": "yoga_days",
+    "values": [
+      9.0,
+      4.0,
+      12.0,
+      19.0
+    ],
+    "status": "open",
+    "type": "improved_after_intervention",
+    "months": [
+      "Sep",
+      "Oct",
+      "Nov",
+      "Dec"
+    ],
+    "rule": "Yoga days improved after 'yoga buddy' in Oct: 9 4 → 12 19 (+30 pts, 2-month average)",
+    "dismiss_reason": null,
+    "student": {
+      "id": "S012",
+      "alias": "Rahul P. (DUMMY)",
+      "hostel": "H2",
+      "gender": "M",
+      "year": "FY",
+      "course": "B.Sc"
+    },
+    "student_open_flags": 3
+  },
+  {
+    "student_id": "S003",
+    "id": 231,
+    "dimension": "yoga_days",
+    "values": [
+      23.0,
+      17.0
+    ],
+    "status": "open",
+    "type": "sudden_change",
+    "months": [
+      "Jul",
+      "Aug"
+    ],
+    "rule": "Yoga days dropped 23 → 17 in Aug (20 pts, above this student's usual variation of 18 pts)",
+    "dismiss_reason": null,
+    "student": {
+      "id": "S003",
+      "alias": "Komal C. (DUMMY)",
+      "hostel": "H2",
+      "gender": "F",
+      "year": "SY",
+      "course": "B.A"
+    },
+    "student_open_flags": 3
+  },
+  {
+    "student_id": "S012",
+    "id": 299,
+    "dimension": "yoga_days",
+    "values": [
+      20.0,
+      9.0
+    ],
+    "status": "open",
+    "type": "sudden_change",
+    "months": [
+      "Aug",
+      "Sep"
+    ],
+    "rule": "Yoga days dropped 20 → 9 in Sep (37 pts, above this student's usual variation of 18 pts)",
+    "dismiss_reason": null,
+    "student": {
+      "id": "S012",
+      "alias": "Rahul P. (DUMMY)",
+      "hostel": "H2",
+      "gender": "M",
+      "year": "FY",
+      "course": "B.Sc"
+    },
+    "student_open_flags": 3
+  },
+  {
+    "student_id": "S006",
+    "id": 233,
+    "dimension": "yoga_days",
+    "values": [
+      16.0,
+      13.0,
+      9.0,
+      5.0
+    ],
+    "status": "open",
+    "type": "repeated_decline",
+    "months": [
+      "Jul",
+      "Aug",
+      "Sep",
+      "Oct"
+    ],
+    "rule": "Yoga days fell 3 months in a row: 16 → 13 → 9 → 5 (Jul–Oct); each drop ≥ 3 pts, total ≥ 15 pts",
+    "dismiss_reason": null,
+    "student": {
+      "id": "S006",
+      "alias": "Pooja C. (DUMMY)",
+      "hostel": "H4",
+      "gender": "F",
+      "year": "FY",
+      "course": "B.Com"
+    },
+    "student_open_flags": 2
+  },
+  {
+    "student_id": "S006",
+    "id": 234,
+    "dimension": "yoga_days",
+    "values": [
+      9.0,
+      5.0,
+      12.0,
+      14.0
+    ],
+    "status": "open",
+    "type": "improved_after_intervention",
+    "months": [
+      "Sep",
+      "Oct",
+      "Nov",
+      "Dec"
+    ],
+    "rule": "Yoga days improved after 'mentor call' in Oct: 9 5 → 12 14 (+20 pts, 2-month average)",
+    "dismiss_reason": null,
+    "student": {
+      "id": "S006",
+      "alias": "Pooja C. (DUMMY)",
+      "hostel": "H4",
+      "gender": "F",
+      "year": "FY",
+      "course": "B.Com"
+    },
+    "student_open_flags": 2
+  },
+  {
+    "student_id": "S010",
+    "id": 243,
+    "dimension": "yoga_days",
+    "values": [
+      29.0,
+      25.0,
+      21.0,
+      18.0
+    ],
+    "status": "open",
+    "type": "repeated_decline",
+    "months": [
+      "Jul",
+      "Aug",
+      "Sep",
+      "Oct"
+    ],
+    "rule": "Yoga days fell 3 months in a row: 29 → 25 → 21 → 18 (Jul–Oct); each drop ≥ 3 pts, total ≥ 15 pts",
+    "dismiss_reason": null,
+    "student": {
+      "id": "S010",
+      "alias": "Ganesh J. (DUMMY)",
+      "hostel": "H1",
+      "gender": "M",
+      "year": "FY",
+      "course": "Diploma"
+    },
+    "student_open_flags": 2
+  },
+  {
+    "student_id": "S010",
+    "id": 244,
+    "dimension": "yoga_days",
+    "values": [
+      21.0,
+      18.0,
+      23.0,
+      25.0
+    ],
+    "status": "open",
+    "type": "improved_after_intervention",
+    "months": [
+      "Sep",
+      "Oct",
+      "Nov",
+      "Dec"
+    ],
+    "rule": "Yoga days improved after 'mentor call' in Oct: 21 18 → 23 25 (+15 pts, 2-month average)",
+    "dismiss_reason": null,
+    "student": {
+      "id": "S010",
+      "alias": "Ganesh J. (DUMMY)",
+      "hostel": "H1",
+      "gender": "M",
+      "year": "FY",
+      "course": "Diploma"
+    },
+    "student_open_flags": 2
+  },
+  {
+    "student_id": "S011",
+    "id": 245,
+    "dimension": "yoga_days",
+    "values": [
+      22.0,
+      18.0,
+      14.0,
+      10.0
+    ],
+    "status": "open",
+    "type": "repeated_decline",
+    "months": [
+      "Jul",
+      "Aug",
+      "Sep",
+      "Oct"
+    ],
+    "rule": "Yoga days fell 3 months in a row: 22 → 18 → 14 → 10 (Jul–Oct); each drop ≥ 3 pts, total ≥ 15 pts",
+    "dismiss_reason": null,
+    "student": {
+      "id": "S011",
+      "alias": "Yogesh C. (DUMMY)",
+      "hostel": "H2",
+      "gender": "M",
+      "year": "SY",
+      "course": "B.Pharm"
+    },
+    "student_open_flags": 2
+  },
+  {
+    "student_id": "S011",
+    "id": 246,
+    "dimension": "yoga_days",
+    "values": [
+      14.0,
+      10.0,
+      15.0,
+      19.0
+    ],
+    "status": "open",
+    "type": "improved_after_intervention",
+    "months": [
+      "Sep",
+      "Oct",
+      "Nov",
+      "Dec"
+    ],
+    "rule": "Yoga days improved after 'mentor call' in Oct: 14 10 → 15 19 (+17 pts, 2-month average)",
+    "dismiss_reason": null,
+    "student": {
+      "id": "S011",
+      "alias": "Yogesh C. (DUMMY)",
+      "hostel": "H2",
+      "gender": "M",
+      "year": "SY",
+      "course": "B.Pharm"
+    },
+    "student_open_flags": 2
+  },
+  {
+    "student_id": "S038",
+    "id": 269,
+    "dimension": "yoga_days",
+    "values": [
+      21.0,
+      17.0,
+      13.0,
+      9.0
+    ],
+    "status": "open",
+    "type": "repeated_decline",
+    "months": [
+      "Jul",
+      "Aug",
+      "Sep",
+      "Oct"
+    ],
+    "rule": "Yoga days fell 3 months in a row: 21 → 17 → 13 → 9 (Jul–Oct); each drop ≥ 3 pts, total ≥ 15 pts",
+    "dismiss_reason": null,
+    "student": {
+      "id": "S038",
+      "alias": "Priya C. (DUMMY)",
+      "hostel": "H1",
+      "gender": "F",
+      "year": "SY",
+      "course": "Diploma"
+    },
+    "student_open_flags": 2
+  },
+  {
+    "student_id": "S038",
+    "id": 270,
+    "dimension": "yoga_days",
+    "values": [
+      13.0,
+      9.0,
+      15.0,
+      17.0
+    ],
+    "status": "open",
+    "type": "improved_after_intervention",
+    "months": [
+      "Sep",
+      "Oct",
+      "Nov",
+      "Dec"
+    ],
+    "rule": "Yoga days improved after 'yoga buddy' in Oct: 13 9 → 15 17 (+17 pts, 2-month average)",
+    "dismiss_reason": null,
+    "student": {
+      "id": "S038",
+      "alias": "Priya C. (DUMMY)",
+      "hostel": "H1",
+      "gender": "F",
+      "year": "SY",
+      "course": "Diploma"
+    },
+    "student_open_flags": 2
+  },
+  {
+    "student_id": "S053",
+    "id": 289,
+    "dimension": "yoga_days",
+    "values": [
+      24.0,
+      20.0,
+      16.0,
+      14.0
+    ],
+    "status": "open",
+    "type": "repeated_decline",
+    "months": [
+      "Jul",
+      "Aug",
+      "Sep",
+      "Oct"
+    ],
+    "rule": "Yoga days fell 3 months in a row: 24 → 20 → 16 → 14 (Jul–Oct); each drop ≥ 3 pts, total ≥ 15 pts",
+    "dismiss_reason": null,
+    "student": {
+      "id": "S053",
+      "alias": "Tushar S. (DUMMY)",
+      "hostel": "H3",
+      "gender": "M",
+      "year": "TY",
+      "course": "Diploma"
+    },
+    "student_open_flags": 2
+  },
+  {
+    "student_id": "S053",
+    "id": 290,
+    "dimension": "yoga_days",
+    "values": [
+      16.0,
+      14.0,
+      19.0,
+      22.0
+    ],
+    "status": "open",
+    "type": "improved_after_intervention",
+    "months": [
+      "Sep",
+      "Oct",
+      "Nov",
+      "Dec"
+    ],
+    "rule": "Yoga days improved after 'mentor call' in Oct: 16 14 → 19 22 (+18 pts, 2-month average)",
+    "dismiss_reason": null,
+    "student": {
+      "id": "S053",
+      "alias": "Tushar S. (DUMMY)",
+      "hostel": "H3",
+      "gender": "M",
+      "year": "TY",
+      "course": "Diploma"
+    },
+    "student_open_flags": 2
+  },
+  {
+    "student_id": "S009",
+    "id": 241,
+    "dimension": "earn_learn_hrs",
+    "values": [
+      29.0,
+      19.0,
+      17.0
+    ],
+    "status": "open",
+    "type": "repeated_decline",
+    "months": [
+      "Aug",
+      "Sep",
+      "Oct"
+    ],
+    "rule": "Earn & Learn hours fell 2 months in a row: 29 → 19 → 17 (Aug–Oct); each drop ≥ 3 pts, total ≥ 15 pts",
+    "dismiss_reason": null,
+    "student": {
+      "id": "S009",
+      "alias": "Vaibhav N. (DUMMY)",
+      "hostel": "H4",
+      "gender": "M",
+      "year": "SY",
+      "course": "B.Sc"
+    },
+    "student_open_flags": 2
+  },
+  {
+    "student_id": "S014",
+    "id": 247,
+    "dimension": "class_attendance_pct",
+    "values": [
+      97.0,
+      69.0,
+      65.0
+    ],
+    "status": "open",
+    "type": "repeated_decline",
+    "months": [
+      "Sep",
+      "Oct",
+      "Nov"
+    ],
+    "rule": "Class attendance % fell 2 months in a row: 97 → 69 → 65 (Sep–Nov); each drop ≥ 3 pts, total ≥ 15 pts",
+    "dismiss_reason": null,
+    "student": {
+      "id": "S014",
+      "alias": "Ganesh C. (DUMMY)",
+      "hostel": "H3",
+      "gender": "M",
+      "year": "SY",
+      "course": "B.A"
+    },
+    "student_open_flags": 2
+  },
+  {
+    "student_id": "S025",
+    "id": 260,
+    "dimension": "earn_learn_hrs",
+    "values": [
+      17.0,
+      7.0,
+      5.0
+    ],
+    "status": "open",
+    "type": "repeated_decline",
+    "months": [
+      "Sep",
+      "Oct",
+      "Nov"
+    ],
+    "rule": "Earn & Learn hours fell 2 months in a row: 17 → 7 → 5 (Sep–Nov); each drop ≥ 3 pts, total ≥ 15 pts",
+    "dismiss_reason": null,
+    "student": {
+      "id": "S025",
+      "alias": "Aniket G. (DUMMY)",
+      "hostel": "H3",
+      "gender": "M",
+      "year": "TY",
+      "course": "Diploma"
+    },
+    "student_open_flags": 2
+  },
+  {
+    "student_id": "S048",
+    "id": 281,
+    "dimension": "yoga_days",
+    "values": [
+      21.0,
+      20.0,
+      11.0
+    ],
+    "status": "open",
+    "type": "repeated_decline",
+    "months": [
+      "Aug",
+      "Sep",
+      "Oct"
+    ],
+    "rule": "Yoga days fell 2 months in a row: 21 → 20 → 11 (Aug–Oct); each drop ≥ 3 pts, total ≥ 15 pts",
+    "dismiss_reason": null,
+    "student": {
+      "id": "S048",
+      "alias": "Manisha J. (DUMMY)",
+      "hostel": "H3",
+      "gender": "F",
+      "year": "TY",
+      "course": "B.Pharm"
+    },
+    "student_open_flags": 2
+  },
+  {
+    "student_id": "S009",
+    "id": 242,
+    "dimension": "earn_learn_hrs",
+    "values": [
+      29.0,
+      19.0
+    ],
+    "status": "open",
+    "type": "sudden_change",
+    "months": [
+      "Aug",
+      "Sep"
+    ],
+    "rule": "Earn & Learn hours dropped 29 → 19 in Sep (25 pts, above this student's usual variation of 18 pts)",
+    "dismiss_reason": null,
+    "student": {
+      "id": "S009",
+      "alias": "Vaibhav N. (DUMMY)",
+      "hostel": "H4",
+      "gender": "M",
+      "year": "SY",
+      "course": "B.Sc"
+    },
+    "student_open_flags": 2
+  },
+  {
+    "student_id": "S014",
+    "id": 248,
+    "dimension": "class_attendance_pct",
+    "values": [
+      97.0,
+      69.0
+    ],
+    "status": "open",
+    "type": "sudden_change",
+    "months": [
+      "Sep",
+      "Oct"
+    ],
+    "rule": "Class attendance % dropped 97 → 69 in Oct (28 pts, above this student's usual variation of 18 pts)",
+    "dismiss_reason": null,
+    "student": {
+      "id": "S014",
+      "alias": "Ganesh C. (DUMMY)",
+      "hostel": "H3",
+      "gender": "M",
+      "year": "SY",
+      "course": "B.A"
+    },
+    "student_open_flags": 2
+  },
+  {
+    "student_id": "S025",
+    "id": 261,
+    "dimension": "earn_learn_hrs",
+    "values": [
+      17.0,
+      7.0
+    ],
+    "status": "open",
+    "type": "sudden_change",
+    "months": [
+      "Sep",
+      "Oct"
+    ],
+    "rule": "Earn & Learn hours dropped 17 → 7 in Oct (25 pts, above this student's usual variation of 18 pts)",
+    "dismiss_reason": null,
+    "student": {
+      "id": "S025",
+      "alias": "Aniket G. (DUMMY)",
+      "hostel": "H3",
+      "gender": "M",
+      "year": "TY",
+      "course": "Diploma"
+    },
+    "student_open_flags": 2
+  },
+  {
+    "student_id": "S048",
+    "id": 282,
+    "dimension": "yoga_days",
+    "values": [
+      20.0,
+      11.0
+    ],
+    "status": "open",
+    "type": "sudden_change",
+    "months": [
+      "Sep",
+      "Oct"
+    ],
+    "rule": "Yoga days dropped 20 → 11 in Oct (30 pts, above this student's usual variation of 18 pts)",
+    "dismiss_reason": null,
+    "student": {
+      "id": "S048",
+      "alias": "Manisha J. (DUMMY)",
+      "hostel": "H3",
+      "gender": "F",
+      "year": "TY",
+      "course": "B.Pharm"
+    },
+    "student_open_flags": 2
+  },
+  {
+    "student_id": "S054",
+    "id": 291,
+    "dimension": "yoga_days",
+    "values": [
+      21.0,
+      15.0
+    ],
+    "status": "open",
+    "type": "sudden_change",
+    "months": [
+      "Oct",
+      "Nov"
+    ],
+    "rule": "Yoga days dropped 21 → 15 in Nov (20 pts, above this student's usual variation of 18 pts)",
+    "dismiss_reason": null,
+    "student": {
+      "id": "S054",
+      "alias": "Vaibhav C. (DUMMY)",
+      "hostel": "H2",
+      "gender": "M",
+      "year": "FY",
+      "course": "Diploma"
+    },
+    "student_open_flags": 2
+  },
+  {
+    "student_id": "S054",
+    "id": 292,
+    "dimension": "volunteering_count",
+    "values": [
+      2.0,
+      0.0
+    ],
+    "status": "open",
+    "type": "sudden_change",
+    "months": [
+      "Sep",
+      "Oct"
+    ],
+    "rule": "Volunteering dropped 2 → 0 in Oct (25 pts, above this student's usual variation of 18 pts)",
+    "dismiss_reason": null,
+    "student": {
+      "id": "S054",
+      "alias": "Vaibhav C. (DUMMY)",
+      "hostel": "H2",
+      "gender": "M",
+      "year": "FY",
+      "course": "Diploma"
+    },
+    "student_open_flags": 2
+  },
+  {
+    "student_id": "S020",
+    "id": 257,
+    "dimension": "class_attendance_pct",
+    "values": [
+      96.0,
+      93.0,
+      90.0,
+      79.0,
+      72.0,
+      69.0
+    ],
+    "status": "open",
+    "type": "repeated_decline",
+    "months": [
+      "Jul",
+      "Aug",
+      "Sep",
+      "Oct",
+      "Nov",
+      "Dec"
+    ],
+    "rule": "Class attendance % fell 5 months in a row: 96 → 93 → 90 → 79 → 72 → 69 (Jul–Dec); each drop ≥ 3 pts, total ≥ 15 pts",
+    "dismiss_reason": null,
+    "student": {
+      "id": "S020",
+      "alias": "Priya C. (DUMMY)",
+      "hostel": "H4",
+      "gender": "F",
+      "year": "FY",
+      "course": "B.Pharm"
+    },
+    "student_open_flags": 1
+  },
+  {
+    "student_id": "S021",
+    "id": 258,
+    "dimension": "yoga_days",
+    "values": [
+      21.0,
+      19.0,
+      17.0,
+      16.0,
+      14.0,
+      12.0
+    ],
+    "status": "open",
+    "type": "repeated_decline",
+    "months": [
+      "Jul",
+      "Aug",
+      "Sep",
+      "Oct",
+      "Nov",
+      "Dec"
+    ],
+    "rule": "Yoga days fell 5 months in a row: 21 → 19 → 17 → 16 → 14 → 12 (Jul–Dec); each drop ≥ 3 pts, total ≥ 15 pts",
+    "dismiss_reason": null,
+    "student": {
+      "id": "S021",
+      "alias": "Vaishnavi J. (DUMMY)",
+      "hostel": "H3",
+      "gender": "F",
+      "year": "TY",
+      "course": "Diploma"
+    },
+    "student_open_flags": 1
+  },
+  {
+    "student_id": "S046",
+    "id": 274,
+    "dimension": "yoga_days",
+    "values": [
+      19.0,
+      18.0,
+      16.0,
+      13.0,
+      12.0,
+      9.0
+    ],
+    "status": "open",
+    "type": "repeated_decline",
+    "months": [
+      "Jul",
+      "Aug",
+      "Sep",
+      "Oct",
+      "Nov",
+      "Dec"
+    ],
+    "rule": "Yoga days fell 5 months in a row: 19 → 18 → 16 → 13 → 12 → 9 (Jul–Dec); each drop ≥ 3 pts, total ≥ 15 pts",
+    "dismiss_reason": null,
+    "student": {
+      "id": "S046",
+      "alias": "Pooja W. (DUMMY)",
+      "hostel": "H2",
+      "gender": "F",
+      "year": "FY",
+      "course": "B.A"
+    },
+    "student_open_flags": 1
+  },
+  {
+    "student_id": "S019",
+    "id": 256,
+    "dimension": "yoga_days",
+    "values": [
+      22.0,
+      20.0,
+      18.0,
+      15.0,
+      13.0
+    ],
+    "status": "open",
+    "type": "repeated_decline",
+    "months": [
+      "Aug",
+      "Sep",
+      "Oct",
+      "Nov",
+      "Dec"
+    ],
+    "rule": "Yoga days fell 4 months in a row: 22 → 20 → 18 → 15 → 13 (Aug–Dec); each drop ≥ 3 pts, total ≥ 15 pts",
+    "dismiss_reason": null,
+    "student": {
+      "id": "S019",
+      "alias": "Priya N. (DUMMY)",
+      "hostel": "H4",
+      "gender": "F",
+      "year": "SY",
+      "course": "Diploma"
+    },
+    "student_open_flags": 1
+  },
+  {
+    "student_id": "S023",
+    "id": 259,
+    "dimension": "yoga_days",
+    "values": [
+      18.0,
+      16.0,
+      15.0,
+      13.0,
+      10.0
+    ],
+    "status": "open",
+    "type": "repeated_decline",
+    "months": [
+      "Aug",
+      "Sep",
+      "Oct",
+      "Nov",
+      "Dec"
+    ],
+    "rule": "Yoga days fell 4 months in a row: 18 → 16 → 15 → 13 → 10 (Aug–Dec); each drop ≥ 3 pts, total ≥ 15 pts",
+    "dismiss_reason": null,
+    "student": {
+      "id": "S023",
+      "alias": "Sagar B. (DUMMY)",
+      "hostel": "H3",
+      "gender": "M",
+      "year": "SY",
+      "course": "B.Sc"
+    },
+    "student_open_flags": 1
+  },
+  {
+    "student_id": "S026",
+    "id": 262,
+    "dimension": "academics_pct",
+    "values": [
+      52.0,
+      43.0,
+      36.0,
+      29.0,
+      25.0
+    ],
+    "status": "open",
+    "type": "repeated_decline",
+    "months": [
+      "Aug",
+      "Sep",
+      "Oct",
+      "Nov",
+      "Dec"
+    ],
+    "rule": "Academics % fell 4 months in a row: 52 → 43 → 36 → 29 → 25 (Aug–Dec); each drop ≥ 3 pts, total ≥ 15 pts",
+    "dismiss_reason": null,
+    "student": {
+      "id": "S026",
+      "alias": "Rutuja D. (DUMMY)",
+      "hostel": "H4",
+      "gender": "F",
+      "year": "FY",
+      "course": "B.A"
+    },
+    "student_open_flags": 1
+  },
+  {
+    "student_id": "S040",
+    "id": 272,
+    "dimension": "class_attendance_pct",
+    "values": [
+      90.0,
+      83.0,
+      75.0,
+      69.0,
+      60.0
+    ],
+    "status": "open",
+    "type": "repeated_decline",
+    "months": [
+      "Aug",
+      "Sep",
+      "Oct",
+      "Nov",
+      "Dec"
+    ],
+    "rule": "Class attendance % fell 4 months in a row: 90 → 83 → 75 → 69 → 60 (Aug–Dec); each drop ≥ 3 pts, total ≥ 15 pts",
+    "dismiss_reason": null,
+    "student": {
+      "id": "S040",
+      "alias": "Rupali G. (DUMMY)",
+      "hostel": "H4",
+      "gender": "F",
+      "year": "TY",
+      "course": "B.Pharm"
+    },
+    "student_open_flags": 1
+  },
+  {
+    "student_id": "S041",
+    "id": 273,
+    "dimension": "earn_learn_hrs",
+    "values": [
+      23.0,
+      19.0,
+      16.0
+    ],
+    "status": "open",
+    "type": "repeated_decline",
+    "months": [
+      "Aug",
+      "Sep",
+      "Oct"
+    ],
+    "rule": "Earn & Learn hours fell 2 months in a row: 23 → 19 → 16 (Aug–Oct); each drop ≥ 3 pts, total ≥ 15 pts",
+    "dismiss_reason": null,
+    "student": {
+      "id": "S041",
+      "alias": "Pallavi M. (DUMMY)",
+      "hostel": "H1",
+      "gender": "F",
+      "year": "SY",
+      "course": "B.E"
+    },
+    "student_open_flags": 1
+  },
+  {
+    "student_id": "S056",
+    "id": 293,
+    "dimension": "duty_completion_pct",
+    "values": [
+      98.0,
+      88.0,
+      83.0
+    ],
+    "status": "open",
+    "type": "repeated_decline",
+    "months": [
+      "Aug",
+      "Sep",
+      "Oct"
+    ],
+    "rule": "Hostel duty % fell 2 months in a row: 98 → 88 → 83 (Aug–Oct); each drop ≥ 3 pts, total ≥ 15 pts",
+    "dismiss_reason": null,
+    "student": {
+      "id": "S056",
+      "alias": "Kajal P. (DUMMY)",
+      "hostel": "H3",
+      "gender": "F",
+      "year": "TY",
+      "course": "B.Com"
+    },
+    "student_open_flags": 1
+  },
+  {
+    "student_id": "S018",
+    "id": 255,
+    "dimension": "volunteering_count",
+    "values": [
+      0.0,
+      0.0
+    ],
+    "status": "open",
+    "type": "missing_participation",
+    "months": [
+      "Oct",
+      "Nov"
+    ],
+    "rule": "No volunteering for 2 months in a row (Oct, Nov)",
+    "dismiss_reason": null,
+    "student": {
+      "id": "S018",
+      "alias": "Sagar W. (DUMMY)",
+      "hostel": "H3",
+      "gender": "M",
+      "year": "FY",
+      "course": "B.E"
+    },
+    "student_open_flags": 1
+  },
+  {
+    "student_id": "S039",
+    "id": 271,
+    "dimension": "earn_learn_hrs",
+    "values": [
+      23.0,
+      13.0
+    ],
+    "status": "open",
+    "type": "sudden_change",
+    "months": [
+      "Sep",
+      "Oct"
+    ],
+    "rule": "Earn & Learn hours dropped 23 → 13 in Oct (25 pts, above this student's usual variation of 18 pts)",
+    "dismiss_reason": null,
+    "student": {
+      "id": "S039",
+      "alias": "Vaishnavi C. (DUMMY)",
+      "hostel": "H2",
+      "gender": "F",
+      "year": "FY",
+      "course": "B.A"
+    },
+    "student_open_flags": 1
+  },
+  {
+    "student_id": "S052",
+    "id": 288,
+    "dimension": "earn_learn_hrs",
+    "values": [
+      16.0,
+      6.0
+    ],
+    "status": "open",
+    "type": "sudden_change",
+    "months": [
+      "Sep",
+      "Oct"
+    ],
+    "rule": "Earn & Learn hours dropped 16 → 6 in Oct (25 pts, above this student's usual variation of 18 pts)",
+    "dismiss_reason": null,
+    "student": {
+      "id": "S052",
+      "alias": "Pallavi W. (DUMMY)",
+      "hostel": "H1",
+      "gender": "F",
+      "year": "FY",
+      "course": "B.A"
+    },
+    "student_open_flags": 1
+  }
+]

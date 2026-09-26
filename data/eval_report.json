@@ -41,8 +41,8 @@
     "noisy_normal": 3
   },
   "co_occurring_flags": {
-    "recovered:missing_participation": 1,
     "recovered:sudden_change": 3,
+    "recovered:missing_participation": 1,
     "disengaged:sudden_change": 6,
     "disengaged:repeated_decline": 5,
     "sudden_drop:repeated_decline": 4

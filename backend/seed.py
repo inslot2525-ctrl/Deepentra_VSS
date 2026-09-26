@@ -226,23 +226,25 @@ def seed(session: Session):
                               hard_thing_mr=mr, hard_thing_en=en, themes=th))
 
     # ---- previous cohort (look-alikes + effect ledger) ----
+    # Its own random stream, so edits to the current cohort never reshuffle the past (keeps demo numbers stable).
+    prng = random.Random(SEED * 1000 + 1)
     prev_mix = ["steady"] * 40 + ["noisy_normal"] * 24 + ["decliner"] * 56
-    rng.shuffle(prev_mix)
+    prng.shuffle(prev_mix)
     for i, arch in enumerate(prev_mix, start=1):
         sid = f"P{i:03d}"
         iv_type = None
-        if arch == "decliner" and rng.random() < 0.55:
-            iv_type = rng.choice(list(k for k in RECOVERY_P if k))
-        recovers = arch == "decliner" and rng.random() < RECOVERY_P[iv_type]
+        if arch == "decliner" and prng.random() < 0.55:
+            iv_type = prng.choice(list(k for k in RECOVERY_P if k))
+        recovers = arch == "decliner" and prng.random() < RECOVERY_P[iv_type]
         label = arch if arch != "decliner" else ("recovered" if recovers else "gradual_decline")
         real = next_real()
-        st = _student(rng, sid, "previous", label, real)
-        target = "academics_pct" if iv_type == "study_group" else rng.choice(["yoga_days", "yoga_days", "academics_pct"])
-        series, _ = _series(rng, arch, target, recovers=recovers, real=real)
+        st = _student(prng, sid, "previous", label, real)
+        target = "academics_pct" if iv_type == "study_group" else prng.choice(["yoga_days", "yoga_days", "academics_pct"])
+        series, _ = _series(prng, arch, target, recovers=recovers, real=real)
         objs += [st, *_rows(sid, series)]
         if iv_type:
             objs.append(Intervention(student_id=sid, month="Oct", type=iv_type, note="Previous-cohort intervention",
-                                     by=rng.choice(["Mentor A", "Mentor B", "Mentor C"])))
+                                     by=prng.choice(["Mentor A", "Mentor B", "Mentor C"])))
 
     session.add_all(objs)
     session.commit()

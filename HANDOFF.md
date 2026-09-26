@@ -2,7 +2,17 @@
 
 Update this at every phase gate: what's done, what's in progress, what's next, and how to run it.
 
-## Status: P5 backend (Aditya) done: all core endpoints implemented
+## Status: P6 prep (Aditya) done: proof kit + demo check ready
+
+### Aditya P6 prep (done)
+- **`python demo_check.py`**: walks the hero demo story through the API and prints PASS/WARN/FAIL per step. It's read-only. **Run it before every rehearsal.** Core steps: ALL PASS. The AI steps show WARN until built or cached: Register Lens needs `data/register_clean.jpg`; `/voice`, `/ask` and `/tone` are still stubs; Review/Meeting Card need a key or cache. With `DEMO_MODE=1` it proves the offline demo works, which is the P6 gate.
+- **`python eval.py --robustness`** writes `data/proof.md`: accuracy across 4 generated cohorts, plus ready-made pitch lines. Decline flags caught 94–100% of planted declines, 75–94% of decline flags were correct, and 2–5 of 32 normal students were flagged. It includes the honest caveat (synthetic, planted patterns).
+- **Timing test kit**: `python timing_test.py` writes `data/timing_test/` (register_20.csv = today's spreadsheet, answer_key.csv, results.csv, README.md). 20 fixed students: 10 need attention including S012, 10 calm. **Run it once Ayush's Overview works.**
+- **Stable demo numbers**: the previous cohort now has its own random stream, so changing the current cohort no longer reshuffles the look-alikes or the ledger. The ledger headline is now "Yoga buddy: +17 pts vs −8 pts for similar unhelped students (n=9, indicative)". Rahul's look-alikes: 2 of 5 recovered. Still circular (planted odds): pitch the method, not the numbers.
+- **`python make_mocks.py`** regenerates every mock in `frontend/src/mocks/` from the real API (students, flags, journey, look-alikes, gap, targets, effects, fairness). **Ayush:** all mocks were refreshed just now; run this yourself any time the backend changes.
+- **Everyone: run `python seed.py` after pulling** (the data changed).
+
+## Earlier: P5 backend (Aditya) done: all core endpoints implemented
 
 ### Aditya P5 (done)
 - **Fairness parity**: `fairness.py` + `GET /insights/fairness`. For hostel / gender / year / course, it returns `rows[] {value, n, flagged, rate_pct, ratio_to_overall, too_small, highlight}` plus `overall_flagged_pct`, `highlights[]`, `summary` and `note`. A group is highlighted above 1.5x the overall rate (config) when n ≥ 5. It audits the rules, not the students.

@@ -68,16 +68,7 @@
   "missing_months": [],
   "flags": [
     {
-      "months": [
-        "Jul",
-        "Aug",
-        "Sep",
-        "Oct"
-      ],
-      "type": "repeated_decline",
-      "rule": "Yoga days fell 3 months in a row: 22 → 20 → 9 → 4 (Jul–Oct); each drop ≥ 3 pts, total ≥ 15 pts",
-      "dismiss_reason": null,
-      "id": 223,
+      "id": 298,
       "dimension": "yoga_days",
       "values": [
         22.0,
@@ -85,35 +76,35 @@
         9.0,
         4.0
       ],
-      "status": "open"
+      "status": "open",
+      "type": "repeated_decline",
+      "months": [
+        "Jul",
+        "Aug",
+        "Sep",
+        "Oct"
+      ],
+      "rule": "Yoga days fell 3 months in a row: 22 → 20 → 9 → 4 (Jul–Oct); each drop ≥ 3 pts, total ≥ 15 pts",
+      "dismiss_reason": null
     },
     {
-      "months": [
-        "Aug",
-        "Sep"
-      ],
-      "type": "sudden_change",
-      "rule": "Yoga days dropped 20 → 9 in Sep (37 pts, above this student's usual variation of 18 pts)",
-      "dismiss_reason": null,
-      "id": 224,
+      "id": 299,
       "dimension": "yoga_days",
       "values": [
         20.0,
         9.0
       ],
-      "status": "open"
+      "status": "open",
+      "type": "sudden_change",
+      "months": [
+        "Aug",
+        "Sep"
+      ],
+      "rule": "Yoga days dropped 20 → 9 in Sep (37 pts, above this student's usual variation of 18 pts)",
+      "dismiss_reason": null
     },
     {
-      "months": [
-        "Sep",
-        "Oct",
-        "Nov",
-        "Dec"
-      ],
-      "type": "improved_after_intervention",
-      "rule": "Yoga days improved after 'yoga buddy' in Oct: 9 4 → 12 19 (+30 pts, 2-month average)",
-      "dismiss_reason": null,
-      "id": 225,
+      "id": 300,
       "dimension": "yoga_days",
       "values": [
         9.0,
@@ -121,40 +112,49 @@
         12.0,
         19.0
       ],
-      "status": "open"
+      "status": "open",
+      "type": "improved_after_intervention",
+      "months": [
+        "Sep",
+        "Oct",
+        "Nov",
+        "Dec"
+      ],
+      "rule": "Yoga days improved after 'yoga buddy' in Oct: 9 4 → 12 19 (+30 pts, 2-month average)",
+      "dismiss_reason": null
     }
   ],
   "interventions": [
     {
-      "note": "Paired with S031 for morning yoga",
-      "month": "Oct",
       "type": "yoga_buddy",
-      "by": "Mentor A"
+      "by": "Mentor A",
+      "month": "Oct",
+      "note": "Paired with S031 for morning yoga"
     }
   ],
   "notes": [
     {
-      "month": "Oct",
-      "text_en": "Paired Rahul with a friend for yoga.",
       "text_mr": "राहुलला योगासाठी मित्रासोबत जोडले.",
-      "source": "voice"
+      "source": "voice",
+      "text_en": "Paired Rahul with a friend for yoga.",
+      "month": "Oct"
     }
   ],
   "selfchecks": [
     {
+      "month": "Oct",
+      "studies_self": 3,
+      "hard_thing_en": "I miss home",
       "yoga_self": 3,
       "hard_thing_mr": "घरची आठवण येते",
       "themes": [
         "homesickness"
-      ],
-      "studies_self": 3,
-      "month": "Oct",
-      "hard_thing_en": "I miss home"
+      ]
     }
   ],
   "targets": [
     {
-      "flag_id": 223,
+      "flag_id": 298,
       "flag_type": "repeated_decline",
       "dimension": "yoga_days",
       "label": "Yoga days",

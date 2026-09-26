@@ -1,0 +1,542 @@
+[
+  {
+    "id": "S001",
+    "alias": "Kiran G. (DUMMY)",
+    "hostel": "H1",
+    "gender": "M",
+    "year": "FY",
+    "course": "B.Pharm",
+    "open_flags": 0
+  },
+  {
+    "id": "S002",
+    "alias": "Neha B. (DUMMY)",
+    "hostel": "H3",
+    "gender": "F",
+    "year": "FY",
+    "course": "B.Sc",
+    "open_flags": 4
+  },
+  {
+    "id": "S003",
+    "alias": "Komal C. (DUMMY)",
+    "hostel": "H2",
+    "gender": "F",
+    "year": "SY",
+    "course": "B.A",
+    "open_flags": 3
+  },
+  {
+    "id": "S004",
+    "alias": "Ashwini W. (DUMMY)",
+    "hostel": "H1",
+    "gender": "F",
+    "year": "SY",
+    "course": "B.Sc",
+    "open_flags": 0
+  },
+  {
+    "id": "S005",
+    "alias": "Aarti T. (DUMMY)",
+    "hostel": "H1",
+    "gender": "F",
+    "year": "TY",
+    "course": "B.A",
+    "open_flags": 0
+  },
+  {
+    "id": "S006",
+    "alias": "Pooja C. (DUMMY)",
+    "hostel": "H4",
+    "gender": "F",
+    "year": "FY",
+    "course": "B.Com",
+    "open_flags": 2
+  },
+  {
+    "id": "S007",
+    "alias": "Suraj J. (DUMMY)",
+    "hostel": "H4",
+    "gender": "M",
+    "year": "SY",
+    "course": "Diploma",
+    "open_flags": 0
+  },
+  {
+    "id": "S008",
+    "alias": "Nikhil K. (DUMMY)",
+    "hostel": "H2",
+    "gender": "M",
+    "year": "TY",
+    "course": "Diploma",
+    "open_flags": 6
+  },
+  {
+    "id": "S009",
+    "alias": "Vaibhav N. (DUMMY)",
+    "hostel": "H4",
+    "gender": "M",
+    "year": "SY",
+    "course": "B.Sc",
+    "open_flags": 2
+  },
+  {
+    "id": "S010",
+    "alias": "Ganesh J. (DUMMY)",
+    "hostel": "H1",
+    "gender": "M",
+    "year": "FY",
+    "course": "Diploma",
+    "open_flags": 2
+  },
+  {
+    "id": "S011",
+    "alias": "Yogesh C. (DUMMY)",
+    "hostel": "H2",
+    "gender": "M",
+    "year": "SY",
+    "course": "B.Pharm",
+    "open_flags": 2
+  },
+  {
+    "id": "S012",
+    "alias": "Rahul P. (DUMMY)",
+    "hostel": "H2",
+    "gender": "M",
+    "year": "FY",
+    "course": "B.Sc",
+    "open_flags": 3
+  },
+  {
+    "id": "S013",
+    "alias": "Sagar N. (DUMMY)",
+    "hostel": "H1",
+    "gender": "M",
+    "year": "SY",
+    "course": "B.A",
+    "open_flags": 0
+  },
+  {
+    "id": "S014",
+    "alias": "Ganesh C. (DUMMY)",
+    "hostel": "H3",
+    "gender": "M",
+    "year": "SY",
+    "course": "B.A",
+    "open_flags": 2
+  },
+  {
+    "id": "S015",
+    "alias": "Aarti T. (DUMMY)",
+    "hostel": "H4",
+    "gender": "F",
+    "year": "TY",
+    "course": "B.Sc",
+    "open_flags": 0
+  },
+  {
+    "id": "S016",
+    "alias": "Ajay N. (DUMMY)",
+    "hostel": "H1",
+    "gender": "M",
+    "year": "FY",
+    "course": "B.E",
+    "open_flags": 0
+  },
+  {
+    "id": "S017",
+    "alias": "Mahesh C. (DUMMY)",
+    "hostel": "H4",
+    "gender": "M",
+    "year": "FY",
+    "course": "B.Com",
+    "open_flags": 6
+  },
+  {
+    "id": "S018",
+    "alias": "Sagar W. (DUMMY)",
+    "hostel": "H3",
+    "gender": "M",
+    "year": "FY",
+    "course": "B.E",
+    "open_flags": 1
+  },
+  {
+    "id": "S019",
+    "alias": "Priya N. (DUMMY)",
+    "hostel": "H4",
+    "gender": "F",
+    "year": "SY",
+    "course": "Diploma",
+    "open_flags": 1
+  },
+  {
+    "id": "S020",
+    "alias": "Priya C. (DUMMY)",
+    "hostel": "H4",
+    "gender": "F",
+    "year": "FY",
+    "course": "B.Pharm",
+    "open_flags": 1
+  },
+  {
+    "id": "S021",
+    "alias": "Vaishnavi J. (DUMMY)",
+    "hostel": "H3",
+    "gender": "F",
+    "year": "TY",
+    "course": "Diploma",
+    "open_flags": 1
+  },
+  {
+    "id": "S022",
+    "alias": "Ashwini S. (DUMMY)",
+    "hostel": "H4",
+    "gender": "F",
+    "year": "TY",
+    "course": "B.A",
+    "open_flags": 0
+  },
+  {
+    "id": "S023",
+    "alias": "Sagar B. (DUMMY)",
+    "hostel": "H3",
+    "gender": "M",
+    "year": "SY",
+    "course": "B.Sc",
+    "open_flags": 1
+  },
+  {
+    "id": "S024",
+    "alias": "Swati W. (DUMMY)",
+    "hostel": "H1",
+    "gender": "F",
+    "year": "SY",
+    "course": "Diploma",
+    "open_flags": 0
+  },
+  {
+    "id": "S025",
+    "alias": "Aniket G. (DUMMY)",
+    "hostel": "H3",
+    "gender": "M",
+    "year": "TY",
+    "course": "Diploma",
+    "open_flags": 2
+  },
+  {
+    "id": "S026",
+    "alias": "Rutuja D. (DUMMY)",
+    "hostel": "H4",
+    "gender": "F",
+    "year": "FY",
+    "course": "B.A",
+    "open_flags": 1
+  },
+  {
+    "id": "S027",
+    "alias": "Dipali B. (DUMMY)",
+    "hostel": "H3",
+    "gender": "F",
+    "year": "FY",
+    "course": "B.Sc",
+    "open_flags": 0
+  },
+  {
+    "id": "S028",
+    "alias": "Snehal C. (DUMMY)",
+    "hostel": "H4",
+    "gender": "F",
+    "year": "SY",
+    "course": "Diploma",
+    "open_flags": 0
+  },
+  {
+    "id": "S029",
+    "alias": "Manisha D. (DUMMY)",
+    "hostel": "H2",
+    "gender": "F",
+    "year": "SY",
+    "course": "Diploma",
+    "open_flags": 0
+  },
+  {
+    "id": "S030",
+    "alias": "Neha J. (DUMMY)",
+    "hostel": "H2",
+    "gender": "F",
+    "year": "TY",
+    "course": "B.A",
+    "open_flags": 0
+  },
+  {
+    "id": "S031",
+    "alias": "Pratik B. (DUMMY)",
+    "hostel": "H3",
+    "gender": "M",
+    "year": "SY",
+    "course": "Diploma",
+    "open_flags": 0
+  },
+  {
+    "id": "S032",
+    "alias": "Aarti P. (DUMMY)",
+    "hostel": "H3",
+    "gender": "F",
+    "year": "FY",
+    "course": "B.Com",
+    "open_flags": 0
+  },
+  {
+    "id": "S033",
+    "alias": "Pooja N. (DUMMY)",
+    "hostel": "H3",
+    "gender": "F",
+    "year": "SY",
+    "course": "B.Com",
+    "open_flags": 0
+  },
+  {
+    "id": "S034",
+    "alias": "Ganesh J. (DUMMY)",
+    "hostel": "H1",
+    "gender": "M",
+    "year": "SY",
+    "course": "B.Pharm",
+    "open_flags": 0
+  },
+  {
+    "id": "S035",
+    "alias": "Kajal D. (DUMMY)",
+    "hostel": "H3",
+    "gender": "F",
+    "year": "FY",
+    "course": "B.Sc",
+    "open_flags": 0
+  },
+  {
+    "id": "S036",
+    "alias": "Manisha D. (DUMMY)",
+    "hostel": "H4",
+    "gender": "F",
+    "year": "TY",
+    "course": "Diploma",
+    "open_flags": 0
+  },
+  {
+    "id": "S037",
+    "alias": "Pallavi B. (DUMMY)",
+    "hostel": "H2",
+    "gender": "F",
+    "year": "TY",
+    "course": "B.Sc",
+    "open_flags": 6
+  },
+  {
+    "id": "S038",
+    "alias": "Priya C. (DUMMY)",
+    "hostel": "H1",
+    "gender": "F",
+    "year": "SY",
+    "course": "Diploma",
+    "open_flags": 2
+  },
+  {
+    "id": "S039",
+    "alias": "Vaishnavi C. (DUMMY)",
+    "hostel": "H2",
+    "gender": "F",
+    "year": "FY",
+    "course": "B.A",
+    "open_flags": 1
+  },
+  {
+    "id": "S040",
+    "alias": "Rupali G. (DUMMY)",
+    "hostel": "H4",
+    "gender": "F",
+    "year": "TY",
+    "course": "B.Pharm",
+    "open_flags": 1
+  },
+  {
+    "id": "S041",
+    "alias": "Pallavi M. (DUMMY)",
+    "hostel": "H1",
+    "gender": "F",
+    "year": "SY",
+    "course": "B.E",
+    "open_flags": 1
+  },
+  {
+    "id": "S042",
+    "alias": "Ganesh W. (DUMMY)",
+    "hostel": "H1",
+    "gender": "M",
+    "year": "TY",
+    "course": "B.Pharm",
+    "open_flags": 0
+  },
+  {
+    "id": "S043",
+    "alias": "Ajay C. (DUMMY)",
+    "hostel": "H2",
+    "gender": "M",
+    "year": "TY",
+    "course": "Diploma",
+    "open_flags": 0
+  },
+  {
+    "id": "S044",
+    "alias": "Rutuja S. (DUMMY)",
+    "hostel": "H2",
+    "gender": "F",
+    "year": "TY",
+    "course": "Diploma",
+    "open_flags": 0
+  },
+  {
+    "id": "S045",
+    "alias": "Amol W. (DUMMY)",
+    "hostel": "H2",
+    "gender": "M",
+    "year": "SY",
+    "course": "B.A",
+    "open_flags": 0
+  },
+  {
+    "id": "S046",
+    "alias": "Pooja W. (DUMMY)",
+    "hostel": "H2",
+    "gender": "F",
+    "year": "FY",
+    "course": "B.A",
+    "open_flags": 1
+  },
+  {
+    "id": "S047",
+    "alias": "Aniket M. (DUMMY)",
+    "hostel": "H4",
+    "gender": "M",
+    "year": "SY",
+    "course": "B.Com",
+    "open_flags": 6
+  },
+  {
+    "id": "S048",
+    "alias": "Manisha J. (DUMMY)",
+    "hostel": "H3",
+    "gender": "F",
+    "year": "TY",
+    "course": "B.Pharm",
+    "open_flags": 2
+  },
+  {
+    "id": "S049",
+    "alias": "Dipali B. (DUMMY)",
+    "hostel": "H1",
+    "gender": "F",
+    "year": "FY",
+    "course": "B.E",
+    "open_flags": 0
+  },
+  {
+    "id": "S050",
+    "alias": "Sayali C. (DUMMY)",
+    "hostel": "H1",
+    "gender": "F",
+    "year": "TY",
+    "course": "B.Pharm",
+    "open_flags": 0
+  },
+  {
+    "id": "S051",
+    "alias": "Ashwini N. (DUMMY)",
+    "hostel": "H1",
+    "gender": "F",
+    "year": "FY",
+    "course": "Diploma",
+    "open_flags": 5
+  },
+  {
+    "id": "S052",
+    "alias": "Pallavi W. (DUMMY)",
+    "hostel": "H1",
+    "gender": "F",
+    "year": "FY",
+    "course": "B.A",
+    "open_flags": 1
+  },
+  {
+    "id": "S053",
+    "alias": "Tushar S. (DUMMY)",
+    "hostel": "H3",
+    "gender": "M",
+    "year": "TY",
+    "course": "Diploma",
+    "open_flags": 2
+  },
+  {
+    "id": "S054",
+    "alias": "Vaibhav C. (DUMMY)",
+    "hostel": "H2",
+    "gender": "M",
+    "year": "FY",
+    "course": "Diploma",
+    "open_flags": 2
+  },
+  {
+    "id": "S055",
+    "alias": "Priya G. (DUMMY)",
+    "hostel": "H4",
+    "gender": "F",
+    "year": "FY",
+    "course": "B.Sc",
+    "open_flags": 0
+  },
+  {
+    "id": "S056",
+    "alias": "Kajal P. (DUMMY)",
+    "hostel": "H3",
+    "gender": "F",
+    "year": "TY",
+    "course": "B.Com",
+    "open_flags": 1
+  },
+  {
+    "id": "S057",
+    "alias": "Komal P. (DUMMY)",
+    "hostel": "H3",
+    "gender": "F",
+    "year": "FY",
+    "course": "B.A",
+    "open_flags": 4
+  },
+  {
+    "id": "S058",
+    "alias": "Rutuja G. (DUMMY)",
+    "hostel": "H1",
+    "gender": "F",
+    "year": "SY",
+    "course": "B.A",
+    "open_flags": 0
+  },
+  {
+    "id": "S059",
+    "alias": "Prajakta S. (DUMMY)",
+    "hostel": "H4",
+    "gender": "F",
+    "year": "FY",
+    "course": "B.Sc",
+    "open_flags": 0
+  },
+  {
+    "id": "S060",
+    "alias": "Prajakta W. (DUMMY)",
+    "hostel": "H1",
+    "gender": "F",
+    "year": "TY",
+    "course": "Diploma",
+    "open_flags": 0
+  }
+]

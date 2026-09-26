@@ -1,0 +1,21 @@
+﻿student_id,name,needs_attention,reasons
+S003,Komal C. (DUMMY),YES,"Yoga days fell 3 months in a row: 23 → 17 → 11 → 6 (Jul–Oct); each drop ≥ 3 pts, total ≥ 15 pts | Yoga days dropped 23 → 17 in Aug (20 pts, above this student's usual variation of 18 pts)"
+S004,Ashwini W. (DUMMY),no,
+S005,Aarti T. (DUMMY),no,
+S006,Pooja C. (DUMMY),YES,"Yoga days fell 3 months in a row: 16 → 13 → 9 → 5 (Jul–Oct); each drop ≥ 3 pts, total ≥ 15 pts"
+S008,Nikhil K. (DUMMY),YES,"Yoga days fell 3 months in a row: 19 → 18 → 1 → 0 (Jul–Oct); each drop ≥ 3 pts, total ≥ 15 pts | Yoga days dropped 18 → 1 in Sep (57 pts, above this student's usual variation of 18 pts) | Earn & Learn hours dropped 20 → 0 in Sep (50 pts, above this student's usual variation of 18 pts) | Yoga days below 4 in Sep, Oct, Dec | No Earn & Learn hours in Sep, Oct, Dec | No Avlokan record for Nov"
+S009,Vaibhav N. (DUMMY),YES,"Earn & Learn hours fell 2 months in a row: 29 → 19 → 17 (Aug–Oct); each drop ≥ 3 pts, total ≥ 15 pts | Earn & Learn hours dropped 29 → 19 in Sep (25 pts, above this student's usual variation of 18 pts)"
+S012,Rahul P. (DUMMY),YES,"Yoga days fell 3 months in a row: 22 → 20 → 9 → 4 (Jul–Oct); each drop ≥ 3 pts, total ≥ 15 pts | Yoga days dropped 20 → 9 in Sep (37 pts, above this student's usual variation of 18 pts)"
+S016,Ajay N. (DUMMY),no,
+S019,Priya N. (DUMMY),YES,"Yoga days fell 4 months in a row: 22 → 20 → 18 → 15 → 13 (Aug–Dec); each drop ≥ 3 pts, total ≥ 15 pts"
+S020,Priya C. (DUMMY),YES,"Class attendance % fell 5 months in a row: 96 → 93 → 90 → 79 → 72 → 69 (Jul–Dec); each drop ≥ 3 pts, total ≥ 15 pts"
+S021,Vaishnavi J. (DUMMY),YES,"Yoga days fell 5 months in a row: 21 → 19 → 17 → 16 → 14 → 12 (Jul–Dec); each drop ≥ 3 pts, total ≥ 15 pts"
+S022,Ashwini S. (DUMMY),no,
+S031,Pratik B. (DUMMY),no,
+S034,Ganesh J. (DUMMY),no,
+S036,Manisha D. (DUMMY),no,
+S038,Priya C. (DUMMY),YES,"Yoga days fell 3 months in a row: 21 → 17 → 13 → 9 (Jul–Oct); each drop ≥ 3 pts, total ≥ 15 pts"
+S041,Pallavi M. (DUMMY),YES,"Earn & Learn hours fell 2 months in a row: 23 → 19 → 16 (Aug–Oct); each drop ≥ 3 pts, total ≥ 15 pts"
+S045,Amol W. (DUMMY),no,
+S049,Dipali B. (DUMMY),no,
+S059,Prajakta S. (DUMMY),no,

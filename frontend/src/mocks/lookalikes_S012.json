@@ -23,24 +23,24 @@
   "matches": [
     {
       "student": {
-        "id": "P082",
-        "alias": "Komal B. (DUMMY)",
+        "id": "P011",
+        "alias": "Snehal K. (DUMMY)",
         "hostel": "H2",
-        "year": "SY"
+        "year": "FY"
       },
-      "distance": 57.0,
+      "distance": 64.7,
       "matched_on": [
         "Yoga days",
-        "Academics %"
+        "Hostel duty %"
       ],
-      "outcome": "stayed low",
+      "outcome": "recovered",
       "key_series": [
-        19.0,
+        18.0,
         14.0,
-        8.0,
+        9.0,
         4.0,
-        2.0,
-        1.0
+        11.0,
+        16.0
       ],
       "interventions": [
         {
@@ -51,70 +51,75 @@
     },
     {
       "student": {
-        "id": "P027",
-        "alias": "Prajakta B. (DUMMY)",
-        "hostel": "H3",
-        "year": "TY"
+        "id": "P039",
+        "alias": "Swati J. (DUMMY)",
+        "hostel": "H1",
+        "year": "SY"
       },
-      "distance": 64.6,
+      "distance": 73.1,
+      "matched_on": [
+        "Yoga days",
+        "Class attendance %"
+      ],
+      "outcome": "recovered",
+      "key_series": [
+        20.0,
+        14.0,
+        8.0,
+        3.0,
+        13.0,
+        16.0
+      ],
+      "interventions": [
+        {
+          "month": "Oct",
+          "type": "mentor_call"
+        }
+      ]
+    },
+    {
+      "student": {
+        "id": "P036",
+        "alias": "Prajakta C. (DUMMY)",
+        "hostel": "H1",
+        "year": "SY"
+      },
+      "distance": 73.6,
       "matched_on": [
         "Yoga days",
         "Hostel duty %"
       ],
       "outcome": "stayed low",
       "key_series": [
-        20.0,
-        15.0,
+        24.0,
+        19.0,
+        14.0,
         9.0,
-        2.0,
-        2.0,
-        3.0
+        7.0,
+        9.0
       ],
       "interventions": []
     },
     {
       "student": {
-        "id": "P083",
-        "alias": "Snehal G. (DUMMY)",
-        "hostel": "H2",
-        "year": "FY"
-      },
-      "distance": 64.9,
-      "matched_on": [
-        "Yoga days",
-        "Class attendance %"
-      ],
-      "outcome": "stayed low",
-      "key_series": [
-        22.0,
-        17.0,
-        10.0,
-        4.0,
-        5.0,
-        4.0
-      ],
-      "interventions": []
-    },
-    {
-      "student": {
-        "id": "P071",
-        "alias": "Kajal W. (DUMMY)",
+        "id": "P096",
+        "alias": "Komal N. (DUMMY)",
         "hostel": "H1",
         "year": "FY"
       },
-      "distance": 71.0,
+      "distance": 74.1,
       "matched_on": [
         "Yoga days",
-        "Class attendance %"
+        "Hostel duty %"
       ],
       "outcome": "stayed low",
       "key_series": [
-        22.0,
-        18.0,
-        12.0,
-        7.0,
-        7.0,
-        7.0
+        21.0,
+        17.0,
+        11.0,
+        6.0,
+        6.0,
+        5.0
       ],
       "interventions": [
         {
@@ -125,37 +130,32 @@
     },
     {
       "student": {
-        "id": "P051",
-        "alias": "Komal B. (DUMMY)",
-        "hostel": "H4",
+        "id": "P107",
+        "alias": "Yogesh P. (DUMMY)",
+        "hostel": "H1",
         "year": "SY"
       },
-      "distance": 74.7,
+      "distance": 75.4,
       "matched_on": [
         "Yoga days",
-        "Class attendance %"
+        "Hostel duty %"
       ],
-      "outcome": "recovered",
+      "outcome": "stayed low",
       "key_series": [
-        19.0,
-        16.0,
-        10.0,
-        5.0,
+        17.0,
         13.0,
-        15.0
+        7.0,
+        3.0,
+        3.0,
+        3.0
       ],
-      "interventions": [
-        {
-          "month": "Oct",
-          "type": "mentor_call"
-        }
-      ]
+      "interventions": []
     }
   ],
   "what_helped": {
     "mentor_call": {
       "n": 2,
-      "recovered": 1
+      "recovered": 2
     },
     "no intervention": {
       "n": 2,
@@ -166,6 +166,6 @@
       "recovered": 0
     }
   },
-  "summary": "5 past students had a similar yoga days journey up to Oct; 1 recovered afterwards.",
+  "summary": "5 past students had a similar yoga days journey up to Oct; 2 recovered afterwards.",
   "note": "Similar past journeys from VSS history, for context only. This is not a prediction about this student."
 }
