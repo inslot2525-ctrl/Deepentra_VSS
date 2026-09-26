@@ -28,7 +28,11 @@ def _get_client(backup: bool = False):
     if not key:
         raise RuntimeError("GEMINI_API_KEY missing; copy .env.example to .env")
     if key not in _clients:
-        _clients[key] = genai.Client(api_key=key)
+        from google.genai import types
+        # The SDK's own retries stack on top of ours (one call took 76 s); turn them off so call() can
+        # move on to the fallback model quickly. The per-call timeout is set in call().
+        _clients[key] = genai.Client(api_key=key, http_options=types.HttpOptions(
+            retry_options=types.HttpRetryOptions(attempts=1)))
     return _clients[key]
 
 
@@ -53,9 +57,12 @@ def cache_key(key_parts) -> str:
     return hashlib.sha256(json.dumps(key_parts, default=str, ensure_ascii=False).encode()).hexdigest()[:16]
 
 
-def call(key_parts, contents, schema=None, model=None, tools=None, system=None, temperature=0.2):
+def call(key_parts, contents, schema=None, model=None, tools=None, system=None, temperature=0.2,
+         timeout_s=15, postprocess=None):
     """key_parts: a small JSON-able list identifying the request (e.g. ["lens", image_md5]).
-    The same key_parts return the same cached answer, so include everything that changes the output."""
+    The same key_parts return the same cached answer, so include everything that changes the output.
+    timeout_s: per attempt. Gemini normally answers in 1-5 s but sometimes hangs; a short timeout moves on sooner.
+    postprocess(response) -> JSON-able: what to cache instead of the text/schema (e.g. tool-call history)."""
     from google.genai import types
 
     path = os.path.join(CACHE, f"{cache_key(key_parts)}.json")
@@ -65,22 +72,23 @@ def call(key_parts, contents, schema=None, model=None, tools=None, system=None, 
     if os.getenv("DEMO_MODE") == "1":
         raise RuntimeError(f"DEMO_MODE: no cached response for {key_parts[:1]}")
 
-    cfg = types.GenerateContentConfig(system_instruction=system, tools=tools, temperature=temperature)
+    cfg = types.GenerateContentConfig(system_instruction=system, tools=tools, temperature=temperature,
+                                      http_options=types.HttpOptions(timeout=int(timeout_s * 1000)))
     if schema:
         cfg.response_mime_type, cfg.response_schema = "application/json", schema
 
-    # Gemini returns 503 "high demand" in bursts, often per model: two tries on the requested model,
-    # then fall back to Flash-Lite, and use the backup key on the last try.
+    # Gemini returns 503 "high demand" or hangs in bursts, often per model: two tries on the requested model,
+    # then fall back to Flash-Lite (the 4th try uses GEMINI_API_KEY_BACKUP if set, else the same key).
     m = model or main_model()
     plan = [(m, False), (m, False), (lite_model(), False), (lite_model(), True)]
     for i, (use_model, backup) in enumerate(plan):
         try:
             r = _get_client(backup).models.generate_content(model=use_model, contents=contents, config=cfg)
-            out = _to_json(r, schema)
+            out = postprocess(r) if postprocess else _to_json(r, schema)
             with open(path, "w", encoding="utf-8") as f:
                 json.dump(out, f, ensure_ascii=False)
             return out
         except Exception as e:
             if i == len(plan) - 1 or not _retryable(e):
                 raise
-            time.sleep(2 ** i * 2)  # 2s, 4s, 8s
+            time.sleep(i + 1)  # 1s, 2s, 3s: the fallback model, not waiting, is what helps

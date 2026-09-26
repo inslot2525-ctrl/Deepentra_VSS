@@ -4,7 +4,7 @@ from google.genai import errors as genai_errors
 from sqlmodel import Session, select
 
 import flags
-from ai import register_lens, review_pack
+from ai import copilot, register_lens, review_pack
 from db import get_session
 from models import DIMENSIONS, Avlokan, Student
 
@@ -88,8 +88,16 @@ async def voice(audio: UploadFile, student_id: str):
 
 @router.post("/ask")
 def ask(payload: dict):
-    """Ask Avlokan (E): {question} -> {answer, receipts[], unverified[]}. See copilot.py + tools.py."""
-    _todo("ask")
+    """Ask Avlokan (E): {question} -> {answer, sentences[], receipts[], unverified[], tools_used[], model}.
+    See copilot.py + tools.py. sentences[]: {text, refs[], ok, reasons[]}; show !ok sentences in red and
+    the banner "⚠ n claims unverified" when unverified is non-empty. receipts[]: {ref, parts[]} for the chips."""
+    q = (payload.get("question") or "").strip()
+    if not q:
+        raise HTTPException(422, "question is required")
+    try:
+        return copilot.ask(q)
+    except (RuntimeError, genai_errors.APIError) as e:
+        raise HTTPException(503, f"Ask Avlokan unavailable, try again: {e}")
 
 
 @router.post("/review/{student_id}")

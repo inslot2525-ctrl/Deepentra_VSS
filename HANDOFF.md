@@ -2,7 +2,7 @@
 
 Update this at every phase gate: what's done, what's in progress, what's next, and how to run it.
 
-## Status: P6 prep (Aditya) done: proof kit + demo check ready
+## Status: P6 prep (Aditya) done: proof kit + demo check ready · P4 AI (Om) done
 
 ### Aditya P6 prep (done)
 - **`python demo_check.py`**: walks the hero demo story through the API and prints PASS/WARN/FAIL per step. It's read-only. **Run it before every rehearsal.** Core steps: ALL PASS. The AI steps show WARN until built or cached: Register Lens needs `data/register_clean.jpg`; `/voice`, `/ask` and `/tone` are still stubs; Review/Meeting Card need a key or cache. With `DEMO_MODE=1` it proves the offline demo works, which is the P6 gate.
@@ -45,9 +45,30 @@ Update this at every phase gate: what's done, what's in progress, what's next, a
 - **Demo idea (real, not staged):** correct a register value via Capture, then reload the Review. The data fingerprint changes, the review regenerates, and every sentence is re-checked against the new record.
 - Changing `SYSTEM` in `review_pack.py`? Bump `PROMPT_VERSION` so cached reviews regenerate.
 
-### Om next (P4)
-- `ai/selfcheck.py`: `tag(text) -> {hard_thing_en, themes, needs_human_followup}` (Flash-Lite, G.4), picked up by Aditya's `POST /selfcheck`
-- Ask Avlokan: `ai/tools.py` + `ai/copilot.py` + receipt verifier (`POST /ask`)
+### Om P4 (done, live-tested)
+- **Self-Check tagging**: `ai/selfcheck.tag(text)` (Flash-Lite, about 1.5 s), picked up automatically by Aditya's `POST /selfcheck`.
+  - Themes come only from the fixed list; code drops anything else.
+  - Emotional words are not tagged: "मला खूप दुःख होते, मी आळशी आहे" gets no themes, and the student's own words are kept.
+  - `needs_human_followup` is also forced by explicit words ("please help", "मदत हवी", threat/harass/unsafe…). Code can only add a follow-up, never remove one. `tagging.followup_reason` says why.
+- **Ask Avlokan**: `POST /ask {question}` returns `{answer, sentences[{text, refs[], ok, reasons[]}], receipts[{ref, parts[]}], unverified[], tools_used[], model}`. About 2–3 s on Flash-Lite.
+  - Read-only tools in `ai/tools.py` (no SQL from the model): `filter_students`, `get_trajectory`, `list_flags`, `cohort_stats`, `intervention_effects`, `get_selfchecks`, `get_interventions`. Every row has `ref = subject|month|field|values`.
+  - Receipt verifier (`copilot.verify`), per sentence:
+    - every `[[ref]]` must have been returned by a tool
+    - every number must be in the values of its cited refs (or be the difference of two)
+    - no number words
+    - no guardrail words
+    - Failing sentences are marked red, not silently dropped.
+  - Tested offline against 8 failure modes: all caught.
+  - Prediction/ranking questions ("Who is most likely to drop out?", "कोणता विद्यार्थी वसतिगृह सोडेल?") get a fixed bilingual answer that offers the evidence instead, without calling Gemini (`guardrail: true`).
+  - Live: 8 questions (EN + MR) gave 14/14 sentences verified.
+  - Answers are cached per question + a data fingerprint, so they never go stale after edits.
+- **`gemini.py`**: the SDK's hidden retries are now off (one call had taken 76 s). There is a per-call timeout (15 s for text, 45 s for Register Lens), and then the fallback to Flash-Lite.
+- **Aditya:** `demo_check.py` crashes on Windows consoles at the "→" character (cp1252). Run it with `PYTHONIOENCODING=utf-8`, or add `sys.stdout.reconfigure(encoding="utf-8")` at the top. With that, E (Ask), F (Review) and J (Meeting Card) PASS. F2 "0 removed" is honest: the model now gets the numbers right, so we're not forcing an error.
+
+### Om next (P5)
+- Bol voice notes (`ai/voice.py`, `POST /voice`)
+- Tone Guard (stretch)
+- Needs a 20 s Marathi voice clip (`data/voice_demo.webm`) and the register photos (`data/register_clean.jpg`, `register_messy.jpg`)
 
 ### Aditya P4 (done)
 - **Effect Ledger**: `effects.py` + `GET /insights/effects`. For each intervention type in the previous cohort, it compares the change on the student's most-declined area (2 months after vs 2 up to it) with the 3 most similar unhelped students. Returns rows `{type, n_treated, n_controls, treated_change_pts, control_change_pts, effect_pts, treated_recovered_pct, control_recovered_pct, dimensions}` plus `headline` and `method`. Current headline: "Yoga buddy: +21 pts vs −4 pts for similar students who got no intervention (n=8, indicative)".

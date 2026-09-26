@@ -134,6 +134,7 @@ def extract(image_bytes: bytes, mime_type: str = "image/jpeg") -> dict:
         schema=Extraction,
         system=SYSTEM,
         temperature=0,
+        timeout_s=45,  # a photo takes longer than text
     )
 
 
