@@ -51,8 +51,8 @@ Earn & Learn /40 h, volunteering /8) so one rule fits every dimension.
 
 | Flag | Rule |
 |---|---|
-| repeated_decline | 2+ consecutive monthly drops of ≥ 3 pts, or a 3-month slope ≤ −4 pts/month |
-| sudden_change | \|Δ\| > max(2 × std of the student's own previous changes, 15 pts) |
+| repeated_decline | 2+ consecutive monthly drops, each ≥ 3 pts, and a total fall ≥ 15 pts |
+| sudden_change | a drop > max(2 × std of the student's own previous changes, 18 pts) |
 | missing_participation | yoga < 4 days, Earn & Learn = 0, volunteering = 0 for 2 months, or a missing record |
 | improved_after_intervention | mean of 2 months after − mean of 2 months before ≥ 10 pts |
 | conduct_concern | 2+ incidents in one month, or incidents in 2+ months (a one-off never flags) |
