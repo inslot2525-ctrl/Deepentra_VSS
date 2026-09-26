@@ -28,8 +28,8 @@ Read this first. The full plan is in `docs/PLAN.md`; the current status is in `H
 | Folder | Owner | Contents |
 |---|---|---|
 | `backend/` (except `ai/`) | Aditya | models, seed, flags, similarity, effects, targets, eval, routes |
-| `backend/ai/` | Ayush | gemini client, register lens, voice, copilot, review pack, factcheck, selfcheck, tone |
-| `frontend/` | Om | all pages |
+| `backend/ai/` | Om | gemini client, register lens, voice, copilot, review pack, factcheck, selfcheck, tone |
+| `frontend/` | Ayush | all pages |
 | `docs/`, `CLAUDE.md` | anyone, but say so in the team chat | |
 
 `backend/main.py` is shared. Add routes via `APIRouter` in your own module and include them in `main.py` with a one-line change, so you don't collide with a teammate.

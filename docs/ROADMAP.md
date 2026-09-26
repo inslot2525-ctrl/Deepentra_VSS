@@ -1,5 +1,5 @@
 *AVLOKAN SETU: BuildFest Roadmap (26 Sep)*
-Team FORT: Aditya (backend) · Om (frontend) · Ayush (AI)
+Team FORT: Aditya (backend) · Ayush (frontend) · Om (AI)
 Idea: paper register + Marathi voice → evidence-backed support conversations. NO score, mentor decides.
 
 *MUST (demo spine)*
@@ -15,39 +15,39 @@ Idea: paper register + Marathi voice → evidence-backed support conversations. 
 
 *P0 Tonight*
 • Aditya: repo + CLAUDE.md + PLAN; seed draft
-• Om: Vite shell
-• Ayush: 2 Gemini keys; register photos; voice clip
+• Ayush: Vite shell
+• Om: 2 Gemini keys; register photos; voice clip
 ✅ Gate: everyone runs hello-world
 
 *P1 10:00–11:00 Foundation*
 • Aditya: FastAPI + models + seed (hero S012)
-• Om: routing + mock JSON
-• Ayush: gemini.py (cache, DEMO_MODE)
+• Ayush: routing + mock JSON
+• Om: gemini.py (cache, DEMO_MODE)
 ✅ Gate: /students/S012/journey works; UI renders the mock
 
 *P2 11:00–12:45 Core loop*
 • Aditya: flags + /journey
-• Om: Overview + Journey charts + evidence cards
-• Ayush: Register Lens
+• Ayush: Overview + Journey charts + evidence cards
+• Om: Register Lens
 ✅ Gate: click a flag → evidence; photo → rows
 
 *Lunch 12:45–13:15:* commit + push
 
 *P3 13:15–14:45 Signature AI I*
 • Aditya: look-alikes
-• Om: confirm grid + look-alike panel
-• Ayush: Review Pack + fact-check
+• Ayush: confirm grid + look-alike panel
+• Om: Review Pack + fact-check
 ✅ Gate: look-alikes shown; ✓ and one removed sentence
 
 *P4 14:45–16:15 Signature AI II*
 • Aditya: effect ledger, targets, self-check API
-• Om: Ask chat + Meeting Card print
-• Ayush: Ask Avlokan + receipt verifier; self-check tags
+• Ayush: Ask chat + Meeting Card print
+• Om: Ask Avlokan + receipt verifier; self-check tags
 ✅ Gate: Marathi answer with receipts; card prints
 
 *P5 16:15–17:00 Extras*
-• Om: gap view + Insights
-• Ayush: voice notes (tone guard if there's time)
+• Ayush: gap view + Insights
+• Om: voice notes (tone guard if there's time)
 🛑 *17:00 FEATURE FREEZE*
 
 *P6 17:00–17:45 Proof*

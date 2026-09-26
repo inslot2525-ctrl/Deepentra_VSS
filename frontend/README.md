@@ -1,4 +1,4 @@
-# Frontend (owner: Om)
+# Frontend (owner: Ayush)
 
 Create the app here in P1:
 ```bash

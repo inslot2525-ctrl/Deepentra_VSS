@@ -1,5 +1,5 @@
 # Avlokan Setu: Build Plan, Ideation, Roadmap and AI Playbook
-**Team FORT: Aditya Chimurkar, Om Soma, Ayush Agnihotri**
+**Team FORT: Aditya Chimurkar, Ayush Soma, Om Agnihotri**
 **Event:** deepEntra BuildFest, 26 Sep 2026, VSS, SB Road, Pune (report by 9:30 AM)
 **Problem:** HES-01, VSS Avlokan Intelligence & Student Development Early-Warning System
 **Constraints:** about 8 hours · React + FastAPI · Gemini free tier is the only AI
@@ -90,9 +90,9 @@ Hero student **S012 Rahul P. (DUMMY)**:
 
 ## Part C: Phase-wise roadmap for tomorrow
 Build window assumed ≈ 10:00–18:00; shift everything if the organisers announce different timings.
-**Roles:** Aditya does backend + analytics · Om does frontend · Ayush does AI modules. Collaboration runs through the shared GitHub repo plus CLAUDE.md and HANDOFF.md.
+**Roles:** Aditya does backend + analytics · Ayush does frontend · Om does AI modules. Collaboration runs through the shared GitHub repo plus CLAUDE.md and HANDOFF.md.
 
-| Phase | Time | Goal | Aditya | Om | Ayush | **Gate (must be true to move on)** |
+| Phase | Time | Goal | Aditya | Ayush | Om | **Gate (must be true to move on)** |
 |---|---|---|---|---|---|---|
 | **P0 Tonight** | — | Remove day-of friction | Repo + CLAUDE.md + docs/PLAN.md; `seed.py` draft (if rules allow) | Vite + Tailwind shell | 2 Gemini keys tested; register photos (clean + messy); 20 s Marathi voice clip | Everyone can clone and run hello-world; keys work |
 | **P1 Foundation** | 10:00–11:00 | Contracts + data | FastAPI skeleton, models, seed (60 + 120 students, hero S012) | Routing, layout, mock journey JSON | `gemini.py` (cache, retry, DEMO_MODE); verify model names | `GET /students/S012/journey` returns seeded data; the UI renders the mock |
@@ -179,11 +179,11 @@ DEMO_MODE=0
 | GET | `/students` · `/students/{id}/journey` · `/flags?status=open` | Aditya |
 | POST | `/flags/{id}/dismiss` {reason} · `/interventions` | Aditya |
 | GET | `/students/{id}/lookalikes` · `/students/{id}/target` · `/insights/effects` · `/insights/fairness` | Aditya |
-| POST/GET | `/selfcheck` · `/students/{id}/gap` | Aditya (storage + gap), Ayush (theme tagging) |
-| POST | `/capture/register` (image) → preview · `/capture/confirm` | Ayush |
-| POST | `/voice` (audio) · `/ask` · `/review/{id}` · `/students/{id}/meeting-card` · `/tone` | Ayush |
+| POST/GET | `/selfcheck` · `/students/{id}/gap` | Aditya (storage + gap), Om (theme tagging) |
+| POST | `/capture/register` (image) → preview · `/capture/confirm` | Om |
+| POST | `/voice` (audio) · `/ask` · `/review/{id}` · `/students/{id}/meeting-card` · `/tone` | Om |
 
-**Journey JSON contract** (agree on it in P1 so Om can mock it):
+**Journey JSON contract** (agree on it in P1 so Ayush can mock it):
 ```json
 { "student": {"id":"S012","alias":"Rahul P. (DUMMY)","hostel":"H2","year":"FY","course":"B.Sc"},
   "months": ["Jul","Aug","Sep","Oct","Nov","Dec"],
@@ -374,7 +374,7 @@ speculative language. Suggest a rewrite that states observable facts (use the da
 
 ---
 
-## Part H: Screens (Om)
+## Part H: Screens (Ayush)
 1. **Overview:**
    - KPI chips at the top.
    - Flag queue cards: student, flag-type colour, one-line evidence, "View".
