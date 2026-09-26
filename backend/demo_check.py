@@ -84,8 +84,13 @@ def run():
                         files={"image": ("register_clean.jpg", f, "image/jpeg")})
         else:
             check("A. Register Lens", False, "data/register_clean.jpg missing: add the demo photo", ai=True)
-        ai_step(c, "B. Voice note", "post", f"/voice?student_id={HERO}",
-                files={"audio": ("note.webm", b"", "audio/webm")})
+        clip = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "voice_demo.mp3")
+        if os.path.exists(clip):
+            with open(clip, "rb") as f:   # save=false: the check stays read-only
+                ai_step(c, "B. Voice note (data/voice_demo.mp3)", "post", f"/voice?student_id={HERO}&month=Oct&save=false",
+                        files={"audio": ("voice_demo.mp3", f, "audio/mpeg")})
+        else:
+            check("B. Voice note", False, "data/voice_demo.mp3 missing", ai=True)
         ai_step(c, "E. Ask Avlokan (Marathi)", "post", "/ask",
                 json={"question": "कोणत्या विद्यार्थ्यांचा योग सहभाग सलग दोन महिने कमी झाला?"})
         rp = ai_step(c, "F. Fact-checked Review Pack", "post", f"/review/{HERO}")
