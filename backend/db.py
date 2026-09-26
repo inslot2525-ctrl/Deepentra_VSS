@@ -1,13 +1,19 @@
 """SQLite engine + session helper. Owner: Aditya."""
-from sqlmodel import SQLModel, Session, create_engine
+import os
 
-DB_URL = "sqlite:///avlokan.db"
-engine = create_engine(DB_URL, connect_args={"check_same_thread": False})
+from sqlmodel import SQLModel, Session, create_engine, select
+
+DB_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "avlokan.db")
+engine = create_engine(f"sqlite:///{DB_PATH}", connect_args={"check_same_thread": False})
 
 
 def init_db():
     import models  # noqa: F401  (registers tables)
     SQLModel.metadata.create_all(engine)
+    with Session(engine) as s:
+        if s.exec(select(models.Student)).first() is None:
+            import seed
+            seed.seed(s)
 
 
 def get_session():
