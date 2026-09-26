@@ -1,0 +1,9 @@
+fastapi
+uvicorn[standard]
+sqlmodel
+pandas
+numpy
+pyyaml
+python-multipart
+python-dotenv
+google-genai
