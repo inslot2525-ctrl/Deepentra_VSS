@@ -46,7 +46,7 @@ export default function AppShell() {
           <Link to="/" className={clsx('flex items-center gap-3 rounded-xl px-3 py-2.5 text-[15px] font-medium text-slate-700 hover:bg-slate-50', collapsed && 'justify-center px-0')}>
             <Home className="size-5" />{!collapsed && 'About Avlokan Setu'}
           </Link>
-          <a href="http://localhost:8000/docs" target="_blank" rel="noreferrer" className={clsx('flex items-center gap-3 rounded-xl px-3 py-2.5 text-[15px] font-medium text-slate-700 hover:bg-slate-50', collapsed && 'justify-center px-0')}>
+          <a href={import.meta.env.DEV ? 'http://localhost:8000/docs' : '/api/docs'} target="_blank" rel="noreferrer" className={clsx('flex items-center gap-3 rounded-xl px-3 py-2.5 text-[15px] font-medium text-slate-700 hover:bg-slate-50', collapsed && 'justify-center px-0')}>
             <HelpCircle className="size-5" />{!collapsed && 'API docs'}
           </a>
         </div>
